@@ -19,6 +19,7 @@ jobs:
       - name: Generate daily blog post, social pack, and build-in-public posts
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
         run: python3 scripts/generate_daily_content.py
       - name: Commit generated content
         run: |

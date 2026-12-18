@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-import os, re, json, datetime, urllib.request
+import os, re, json, datetime, urllib.request, urllib.error
 
 GROQ_KEY = os.environ.get("GROQ_API_KEY", "").strip()
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+SERPER_KEY = os.environ.get("SERPER_API_KEY", "").strip()
+GROQ_MODELS = [
+    os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+]
+UA = "Mozilla/5.0 (compatible; OpenGTM-Bot/1.0)"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOW_UTC = datetime.datetime.now(datetime.timezone.utc)
 TODAY = NOW_UTC.strftime("%Y-%m-%d")
@@ -29,23 +35,69 @@ BUILD_IN_PUBLIC_ANGLES = [
     "Keeping our private working OpenGTM separate from the clean MIT open-source repo",
 ]
 
+def serper_research(query):
+    if not SERPER_KEY:
+        return "No live SERP key provided; rely on general operational best practices without inventing stats."
+    try:
+        req = urllib.request.Request(
+            "https://google.serper.dev/search",
+            data=json.dumps({"q": query, "num": 6}).encode("utf-8"),
+            headers={"X-API-KEY": SERPER_KEY, "Content-Type": "application/json", "User-Agent": UA},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        lines = []
+        organic = data.get("organic", [])[:5]
+        if organic:
+            lines.append("Top-ranking pages:")
+            for o in organic:
+                lines.append("- " + str(o.get("title", "")) + ": " + str(o.get("snippet", "")))
+        paa = data.get("peopleAlsoAsk", [])[:5]
+        if paa:
+            lines.append("People Also Ask:")
+            for q in paa:
+                lines.append("- " + str(q.get("question", "")))
+        rel = data.get("relatedSearches", [])[:6]
+        if rel:
+            lines.append("Related keywords: " + ", ".join(str(r.get("query", "")) for r in rel))
+        return "\n".join(lines) if lines else "No SERP items returned."
+    except Exception as e:
+        print("SERPER_WARN:", e)
+        return "SERP lookup unavailable for this run."
+
 def groq_call(prompt, max_tokens=2000):
     if not GROQ_KEY:
         raise RuntimeError("Missing GROQ_API_KEY environment variable")
-    req = urllib.request.Request(
-        "https://api.groq.com/openai/v1/chat/completions",
-        data=json.dumps({
-            "model": GROQ_MODEL,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.4,
-            "max_tokens": max_tokens,
-        }).encode("utf-8"),
-        headers={"Authorization": "Bearer " + GROQ_KEY, "Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        raw = resp.read().decode("utf-8")
-    return json.loads(raw)["choices"][0]["message"]["content"].strip()
+    last_err = None
+    for model in dict.fromkeys([m for m in GROQ_MODELS if m]):
+        try:
+            req = urllib.request.Request(
+                "https://api.groq.com/openai/v1/chat/completions",
+                data=json.dumps({
+                    "model": model,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0.4,
+                    "max_tokens": max_tokens,
+                }).encode("utf-8"),
+                headers={
+                    "Authorization": "Bearer " + GROQ_KEY,
+                    "Content-Type": "application/json",
+                    "User-Agent": UA,
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                raw = resp.read().decode("utf-8")
+            return json.loads(raw)["choices"][0]["message"]["content"].strip()
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", errors="ignore")[:300]
+            last_err = f"{model} HTTP {e.code}: {body}"
+            print("GROQ_RETRY:", last_err)
+        except Exception as e:
+            last_err = f"{model}: {e}"
+            print("GROQ_RETRY:", last_err)
+    raise RuntimeError("All Groq models failed: " + str(last_err))
 
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
@@ -55,16 +107,23 @@ def main():
     topic = TOPICS[day_idx % len(TOPICS)]
     bip_angle = BUILD_IN_PUBLIC_ANGLES[day_idx % len(BUILD_IN_PUBLIC_ANGLES)]
     slug = TODAY + "-" + slugify(topic)
-    site_url = os.environ.get("SITE_BASE_URL", "https://CarlGrantAcquah.github.io/OpenGTM-Site")
+    site_url = os.environ.get("SITE_BASE_URL", "https://carlgrantacquah.github.io/OpenGTM-Site")
     post_url = site_url.rstrip("/") + "/blog/posts/" + slug + ".html"
 
-    # STAGE 1: Operational Intelligence Brief
+    # LIVE SERP / COMPETITOR / KEYWORD RESEARCH (via Serper)
+    serp_notes = serper_research(topic)
+
+    # STAGE 1: Operational Intelligence & Fact Brief
     brief = groq_call(
-        "You are a B2B outbound and SEO researcher. Prepare an honest, evidence-grounded brief for: "
+        "You are a B2B outbound and SEO researcher. Prepare an honest, evidence-grounded brief to outrank current page-1 results for: "
         + topic
-        + "\nInclude: (1) primary search intent, (2) 4 concrete operational steps with no fake statistics, "
-        "(3) 2 common pitfalls/contradictions, (4) 3 real FAQs, and (5) where an open-source tool like OpenGTM fits.",
-        max_tokens=900,
+        + "\n\nLIVE GOOGLE SERP DATA:\n" + serp_notes
+        + "\n\nInclude: (1) primary search intent & target keywords from the SERP data, "
+        "(2) 4 concrete operational steps (no invented statistics), "
+        "(3) 2 gaps/contradictions the top-ranking posts miss, "
+        "(4) 3 real FAQs (prefer People Also Ask above), and "
+        "(5) where an open-source tool like OpenGTM (https://github.com/CarlGrantAcquah/OpenGTM) fits naturally.",
+        max_tokens=1000,
     )
 
     # STAGE 2: Value-Add SEO Article HTML Body
@@ -72,9 +131,10 @@ def main():
         "Write a clean, publish-ready HTML article body (NO html/head/body tags) for: " + topic
         + "\nGround every claim in this brief:\n" + brief
         + "\nRequired structure: <blockquote><strong>TL;DR:</strong> 2-sentence takeaway.</blockquote>, "
-        "clear <h2> sections, one compact HTML <table> comparing approaches, a 10-point Before You Launch <ul> checklist, "
-        "a Limits and Human Verification section, a 3-question <h2>FAQ</h2>, and a 1-sentence CTA linking to OpenGTM on GitHub.",
-        max_tokens=2000,
+        "clear <h2> sections covering what competing pages miss, one compact HTML <table> comparing approaches, "
+        "a 10-point Before You Launch <ul> checklist, a Limits and Human Verification section, "
+        "a 3-question <h2>FAQ</h2>, and a 1-sentence CTA linking to https://github.com/CarlGrantAcquah/OpenGTM.",
+        max_tokens=2200,
     )
 
     post_path = os.path.join(ROOT, "blog", "posts", slug + ".html")
@@ -105,7 +165,7 @@ def main():
         with open(idx_path, "w", encoding="utf-8") as f:
             f.write(idx_html)
 
-    # Social Queue (adapted from today's blog post)
+    # Adapted Social Posts
     soc_dir = os.path.join(ROOT, "social-queue", TODAY)
     os.makedirs(soc_dir, exist_ok=True)
     soc_raw = groq_call(
@@ -120,7 +180,7 @@ def main():
         with open(os.path.join(soc_dir, fname), "w", encoding="utf-8") as f:
             f.write(str(soc.get(key, "")).strip() + "\n")
 
-    # Build-in-Public Queue (separate founder journey posts)
+    # Build-in-Public Founder Journey Posts
     bip_dir = os.path.join(ROOT, "build-in-public", TODAY)
     os.makedirs(bip_dir, exist_ok=True)
     bip_raw = groq_call(
