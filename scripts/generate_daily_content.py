@@ -66,7 +66,7 @@ def serper_research(query):
         print("SERPER_WARN:", e)
         return "SERP lookup unavailable for this run."
 
-def groq_call(prompt, max_tokens=2000):
+def groq_call(prompt, max_tokens=2000, json_mode=False):
     if not GROQ_KEY:
         raise RuntimeError("Missing GROQ_API_KEY environment variable")
     last_err = None
@@ -78,7 +78,7 @@ def groq_call(prompt, max_tokens=2000):
                     "model": model,
                     "messages": [{"role": "user", "content": prompt}],
                     "temperature": 0.4,
-                    "max_tokens": max_tokens,
+                    "max_tokens": max_tokens, **({"response_format": {"type": "json_object"}} if json_mode else {}),
                 }).encode("utf-8"),
                 headers={
                     "Authorization": "Bearer " + GROQ_KEY,
@@ -123,7 +123,8 @@ def main():
         "(3) 2 gaps/contradictions the top-ranking posts miss, "
         "(4) 3 real FAQs (prefer People Also Ask above), and "
         "(5) where an open-source tool like OpenGTM (https://github.com/CarlGrantAcquah/OpenGTM) fits naturally.",
-        max_tokens=1000,
+        max_tokens=1100,
+        json_mode=True,
     )
 
     # STAGE 2: Value-Add SEO Article HTML Body
@@ -173,7 +174,8 @@ def main():
         "Adapt this blog topic into 4 ready-to-paste social posts. Warm, practical founder tone, zero hype.\n"
         "Topic: " + topic + "\nPost URL: " + post_url + "\nBrief:\n" + brief + "\n"
         "Return ONLY valid JSON with keys: x_thread, linkedin_post, reddit_post, hn_note",
-        max_tokens=1200,
+        max_tokens=1400,
+        json_mode=True,
     )
     m = re.search(r"\{.*\}", soc_raw, re.S)
     soc = json.loads(m.group(0)) if m else {"x_thread": soc_raw, "linkedin_post": "", "reddit_post": "", "hn_note": ""}
@@ -189,7 +191,8 @@ def main():
         "(open-source local-first B2B outbound engine, zero $30 card wall, Resource-Aware AI Auto-Reply Pipeline).\n"
         "Today angle: " + bip_angle + "\nNo buzzwords. Return ONLY valid JSON with keys: "
         "x_build_in_public, linkedin_build_in_public, reddit_build_in_public",
-        max_tokens=1000,
+        max_tokens=1100,
+        json_mode=True,
     )
     mb = re.search(r"\{.*\}", bip_raw, re.S)
     bip = json.loads(mb.group(0)) if mb else {"x_build_in_public": bip_raw, "linkedin_build_in_public": "", "reddit_build_in_public": ""}

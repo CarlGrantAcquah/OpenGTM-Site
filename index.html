@@ -3,72 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenGTM — Open-Source AI Outbound & Reply Engine</title>
-<meta name="description" content="Find real businesses, verify emails, send round-robin, and convert hot replies in one click — open-source, local-first, zero $30 card wall.">
+<title>OpenGTM — Open-Source AI Outbound &amp; 1-Click Reply Engine</title>
+<meta name="description" content="Find real businesses, verify published emails, send round-robin, and convert hot replies in one click — open-source, local-first, zero $30 card wall.">
 <style>
-  :root{--bg:#0b0d14;--card:#131724;--border:rgba(255,255,255,.09);--text:#eef2ff;--muted:#9aa4bf;--accent:#6366f1;}
-  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#1c1f3a 0%,var(--bg) 45%);color:var(--text);line-height:1.6}
-  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
-  nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
-  .logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
-  .navlinks a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}
+  :root{--bg:#07090f;--card:#101423;--card2:#141a2d;--border:rgba(255,255,255,.09);--text:#eef2ff;--muted:#9aa4bf;--accent:#6366f1;--accent2:#8b5cf6;--green:#22c55e;--amber:#f59e0b;}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  .orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.38;transition:transform .15s linear}
+  .orb1{width:520px;height:520px;background:#4f46e5;top:-140px;left:-120px}
+  .orb2{width:460px;height:460px;background:#0ea5e9;bottom:-160px;right:-100px;opacity:.22}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:24px 20px 68px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;margin-bottom:46px;border:1px solid var(--border);background:rgba(16,20,35,.68);backdrop-filter:blur(12px);border-radius:14px;position:sticky;top:14px;z-index:20}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#22d3ee);display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff;box-shadow:0 6px 20px rgba(99,102,241,.45)}
+  .navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .navlinks a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500}
   .navlinks a:hover{color:#fff}
-  .badge{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(99,102,241,.18);color:#c7d2fe;font-size:12px;font-weight:600;margin-bottom:18px}
-  h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 18px;letter-spacing:-.03em}
-  .lead{font-size:18px;color:var(--muted);max-width:680px;margin:0 0 28px}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
-  .btn{padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;display:inline-block}
-  .btn-primary{background:linear-gradient(90deg,#6366f1,#4f46e5);color:#fff}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(99,102,241,.16);border:1px solid rgba(99,102,241,.35);color:#c7d2fe;font-size:12px;font-weight:600;margin-bottom:20px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:32px;align-items:center;margin-bottom:68px}
+  @media(max-width:860px){.hero{grid-template-columns:1fr}}
+  h1{font-size:clamp(34px,4.8vw,54px);line-height:1.06;margin:0 0 16px;letter-spacing:-.035em}
+  .grad{background:linear-gradient(90deg,#c7d2fe,#818cf8,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:16.5px;color:var(--muted);margin:0 0 26px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{padding:11px 19px;border-radius:10px;text-decoration:none;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:7px;border:none;cursor:pointer;transition:transform .18s ease,opacity .18s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 26px rgba(99,102,241,.35)}
+  .btn-green{background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff}
   .btn-ghost{border:1px solid var(--border);color:#e2e8f0;background:rgba(255,255,255,.03)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:52px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
+  /* Interactive UI walkthrough mock */
+  .mock{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;box-shadow:0 28px 60px rgba(0,0,0,.55)}
+  .mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:12px;color:var(--muted)}
+  .lights span{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:rgba(255,255,255,.18)}
+  .step-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+  .sbox{padding:8px 6px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.02);font-size:11px;text-align:center;color:var(--muted);transition:all .3s ease}
+  .sbox.active{border-color:#818cf8;background:rgba(99,102,241,.18);color:#fff}
+  .sbox.done{border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.14);color:#86efac}
+  .mock-screen{min-height:175px;border-radius:11px;background:#0a0d18;border:1px solid var(--border);padding:14px;font-size:12.5px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600}
+  .pill-ok{background:rgba(34,197,94,.16);color:#86efac}
+  .pill-warn{background:rgba(245,158,11,.16);color:#fcd34d}
+  .pill-hot{background:rgba(99,102,241,.24);color:#c7d2fe}
+  .section-title{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.025em;margin:0 0 10px}
+  .section-sub{color:var(--muted);margin:0 0 26px;max-width:660px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:15px;margin-bottom:62px}
+  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:62px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:22px}
   .card h3{margin:0 0 8px;font-size:16px}
   .card p{margin:0;color:var(--muted);font-size:14px}
-  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:24px}
-  footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  input,textarea{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:#090c15;color:#fff;font-size:13.5px;margin-bottom:10px}
+  .author{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;flex-shrink:0;border:2px solid rgba(255,255,255,.22);overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+  .reveal.in{opacity:1;transform:none}
+  footer{margin-top:46px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </style>
 </head>
 <body>
+<div class="orb orb1" id="orb1"></div>
+<div class="orb orb2" id="orb2"></div>
 <div class="wrap">
   <nav>
-    <div class="logo">OpenGTM</div>
+    <a class="brand" href="#"><span class="logo-mark">O</span><span>OpenGTM</span></a>
     <div class="navlinks">
       <a href="#features">Features</a>
-      <a href="blog/index.html">Blog</a>
-      <a href="#waitlist">$2 Hosted Waitlist</a>
-      <a href="https://github.com/CarlGrantAcquah/OpenGTM">GitHub</a>
+      <a href="blog/index.html">Daily Blog</a>
+      <a href="#waitlist">$2 Waitlist</a>
+      <a href="#author">About</a>
+      <a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">&#9733; GitHub</a>
     </div>
   </nav>
-  <span class="badge">MIT Open Source &bull; Local-First &bull; Zero $30 Card Wall</span>
-  <h1>Real B2B outbound &amp; 1-click AI replies — right from your laptop.</h1>
-  <p class="lead">Paste your domain. OpenGTM discovers real operating businesses, scrapes verified same-domain emails, sends round-robin from your own mailboxes, catches opt-outs and bounces automatically, and drafts grounded hot-lead replies with zero hallucinated links.</p>
-  <div class="cta">
-    <a class="btn btn-primary" href="https://github.com/CarlGrantAcquah/OpenGTM">Get OpenGTM Free (GitHub)</a>
-    <a class="btn btn-ghost" href="blog/index.html">Read the Daily SEO Blog</a>
-    <a class="btn btn-ghost" href="#waitlist">Join $2 Micro-Credit Waitlist</a>
-  </div>
-  <div id="features" class="grid">
-    <div class="card"><h3>Repeat-Until-Target Loop</h3><p>Rotates search queries, pages, and countries until it reaches your exact count of verified emails — zero fake domains.</p></div>
-    <div class="card"><h3>Resource-Aware Auto-Reply</h3><p>Save your booking link, pricing, and demo once. OpenGTM flags missing resources instead of inventing them, then sends hot replies in 1 click.</p></div>
-    <div class="card"><h3>AI Sentiment &amp; Bounce Shield</h3><p>Auto-detects natural-language opt-outs ("please remove me") and hard bounces (550), suppressing dead or unwilling addresses automatically.</p></div>
-    <div class="card"><h3>2-Account Round-Robin</h3><p>Splits sending volume evenly across your own SMTP mailboxes with configurable daily caps and Day-5 follow-ups.</p></div>
-  </div>
-  <div id="waitlist" class="split">
-    <div class="card">
-      <h3>$2 Micro-Credit Hosted Version (Coming Soon)</h3>
-      <p>Prefer zero setup? Join the waitlist for a pay-as-you-go hosted OpenGTM starting at $2 — no card wall, no forced monthly subscription.</p>
-      <p style="margin-top:12px;"><a class="btn btn-primary" href="mailto:acquahgrantcarl@gmail.com?subject=OpenGTM%20%242%20Waitlist">Join Waitlist</a></p>
+
+  <section class="hero">
+    <div class="reveal in">
+      <span class="badge"><span class="dot"></span> MIT Open Source &bull; Local-First &bull; Zero $30 Card Wall</span>
+      <h1>Real B2B outbound &amp; <span class="grad">1-click AI replies</span> from your laptop.</h1>
+      <p class="lead">Paste your domain. OpenGTM discovers real operating businesses, scrapes verified same-domain emails, sends round-robin from your own mailboxes, suppresses opt-outs &amp; bounces automatically, and drafts grounded hot-lead replies with zero hallucinated links.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">&#9733; Star &amp; Clone Free</a>
+        <a class="btn btn-ghost" href="blog/index.html">Read the Daily Blog</a>
+        <a class="btn btn-ghost" href="#waitlist">Join $2 Waitlist</a>
+      </div>
     </div>
-    <div class="card">
-      <h3>Support &amp; Sponsor OpenGTM</h3>
-      <p>If OpenGTM saves you $30+/month on cold outbound tools, consider starring the repo or sponsoring development so it stays free and MIT-licensed.</p>
-      <p style="margin-top:12px;"><a class="btn btn-ghost" href="https://github.com/sponsors/CarlGrantAcquah">Sponsor on GitHub</a></p>
+
+    <div class="mock reveal in" id="uiDemo">
+      <div class="mock-top">
+        <span class="lights"><span></span><span></span><span></span></span>
+        <span>Live Pipeline Preview</span>
+      </div>
+      <div class="step-row">
+        <div class="sbox active" id="sb1">1. Analyze</div>
+        <div class="sbox" id="sb2">2. Discover</div>
+        <div class="sbox" id="sb3">3. Replies</div>
+        <div class="sbox" id="sb4">4. Send</div>
+      </div>
+      <div class="mock-screen" id="mockScreen"></div>
     </div>
-  </div>
+  </section>
+
+  <section id="features" class="reveal">
+    <h2 class="section-title">Everything you need for honest cold outreach.</h2>
+    <p class="section-sub">Built clean-room under MIT after hitting a credit card wall on paid "$30 free credit" outreach tools. Bring your own free keys, keep full ownership of your data.</p>
+    <div class="grid">
+      <div class="card"><h3>Repeat-Until-Target Loop</h3><p>Rotates queries, pages, and regions across waves until it hits your exact count of verified emails — zero fake domains.</p></div>
+      <div class="card"><h3>Resource-Aware Auto-Reply</h3><p>Save your booking link, pricing, and demo once. OpenGTM flags missing resources instead of inventing them, then sends hot replies in 1 click.</p></div>
+      <div class="card"><h3>AI Sentiment &amp; Bounce Shield</h3><p>Catches natural-language opt-outs ("please remove me") and hard bounces (550), suppressing dead or unwilling addresses automatically.</p></div>
+      <div class="card"><h3>2-Account Round-Robin</h3><p>Splits sending volume evenly across your own SMTP mailboxes with configurable daily caps and Day-5 follow-ups.</p></div>
+    </div>
+  </section>
+
+  <section id="waitlist" class="split reveal">
+    <div class="card">
+      <h3>Join the $2 Micro-Credit Waitlist &amp; Newsletter</h3>
+      <p style="margin-bottom:14px;">Prefer zero local setup? Get early access to our hosted pay-as-you-go OpenGTM starting at $2 — no card wall, no forced subscription. Plus practical outbound notes.</p>
+      <form id="waitlistForm">
+        <input type="text" id="wlName" placeholder="Your name" required>
+        <input type="email" id="wlEmail" placeholder="you@company.com" required>
+        <input type="text" id="wlUse" placeholder="What are you promoting? (optional)">
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Join Waitlist &amp; Get Updates</button>
+      </form>
+      <div id="wlMsg" style="font-size:12.5px;color:#86efac;margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <h3>Support, Sponsor or Partner</h3>
+      <p style="margin-bottom:14px;">OpenGTM is free and MIT-licensed. Help keep the public version affordable and fund managed sending domains, better email verification, and hosting.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a class="btn btn-green" style="justify-content:center;" href="https://paystack.com/pay/YOUR_PAYSTACK_LINK" target="_blank" rel="noopener">Support via Paystack (Card / MoMo)</a>
+        <a class="btn btn-ghost" style="justify-content:center;" href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">&#9733; Star OpenGTM on GitHub</a>
+        <a class="btn btn-ghost" style="justify-content:center;" href="mailto:acquahgrantcarl@gmail.com?subject=OpenGTM%20Sponsorship%20or%20Partnership">Partner or Sponsor OpenGTM</a>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px;">Tip: Replace <code>YOUR_PAYSTACK_LINK</code> and the Google Sheet webhook URL below when ready.</p>
+    </div>
+  </section>
+
+  <section id="author" class="card reveal">
+    <div class="author">
+      <!-- Replace inner text with <img src="author.jpg" alt="Carl Grant-Acquah"> when you add your headshot -->
+      <div class="avatar">CG</div>
+      <div style="flex:1;min-width:240px;">
+        <h3 style="margin:0 0 4px;">Built by Carl Grant-Acquah &bull; Grant Studios</h3>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:14px;">Founder &amp; independent builder based in Accra, Ghana. Building transparent, local-first growth and SEO tools for solo founders, small agencies, and bootstrapped teams.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;">
+          <a style="color:#a5b4fc" href="mailto:acquahgrantcarl@gmail.com">acquahgrantcarl@gmail.com</a>
+          <a style="color:#a5b4fc" href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book a 30-min chat</a>
+          <a style="color:#a5b4fc" href="https://carlgrantacquah.github.io/GrantStudios/seo-blog-starter/" target="_blank" rel="noopener">SEO Blog Starter</a>
+          <a style="color:#a5b4fc" href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    <span>Built in public by Grant Studios &bull; MIT License</span>
-    <span><a style="color:#c7d2fe" href="blog/index.html">Blog</a> &bull; <a style="color:#c7d2fe" href="https://github.com/CarlGrantAcquah/OpenGTM">Open-Source Repo</a></span>
+    <span>&copy; 2026 OpenGTM by Grant Studios &bull; MIT License</span>
+    <span><a style="color:#c7d2fe" href="blog/index.html">Daily SEO Blog</a> &bull; <a style="color:#c7d2fe" href="https://github.com/CarlGrantAcquah/OpenGTM">Open-Source Repo</a></span>
   </footer>
 </div>
+
+<script>
+// Subtle parallax orbs on scroll
+window.addEventListener('scroll', () => {
+  const y = window.scrollY || 0;
+  const o1 = document.getElementById('orb1');
+  const o2 = document.getElementById('orb2');
+  if (o1) o1.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
+  if (o2) o2.style.transform = `translate3d(0, ${-y * 0.1}px, 0)`;
+}, {passive:true});
+
+// Scroll-reveal animation
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Animated interactive UI walkthrough
+const frames = [
+  `<div style="margin-bottom:8px;"><span class="pill pill-hot">Step 1/4 &bull; Domain Analysis</span></div><strong>yourcompany.com</strong><p style="color:#9aa4bf;margin:6px 0 0;">ICP: B2B agencies &amp; SaaS founders<br>Offer: Verified from your live homepage — zero fake trials.</p>`,
+  `<div style="margin-bottom:8px;"><span class="pill pill-ok">Step 2/4 &bull; Wave Discovery</span></div><strong>50 / 50 real verified emails</strong><p style="color:#9aa4bf;margin:6px 0 0;">Same-domain published emails only &bull; DNS MX checked &bull; Auto-rotates regions &amp; pages until target is hit.</p>`,
+  `<div style="margin-bottom:8px;"><span class="pill pill-warn">Step 3/4 &bull; Resource Vault</span></div><strong>pgiinternational@&hellip; &bull; hot &bull; positive</strong><p style="color:#fcd34d;margin:6px 0 0;">Flags missing booking link / pricing instead of hallucinating. Opt-outs like "remove me" auto-suppressed.</p>`,
+  `<div style="margin-bottom:8px;"><span class="pill pill-ok">Step 4/4 &bull; 1-Click Auto-Reply</span></div><strong>&checkmark; Replied with verified facts</strong><p style="color:#9aa4bf;margin:6px 0 0;">Threaded Re: email sent with your Calendly link, sample URL, and exact launch pricing.</p>`,
+];
+let step = 0;
+function showFrame(){
+  const sc = document.getElementById('mockScreen');
+  if (sc) sc.innerHTML = frames[step];
+  for (let i = 1; i <= 4; i++) {
+    const b = document.getElementById('sb' + i);
+    if (!b) continue;
+    b.classList.remove('active', 'done');
+    if (i < step + 1) b.classList.add('done');
+    else if (i === step + 1) b.classList.add('active');
+  }
+  step = (step + 1) % frames.length;
+}
+showFrame();
+setInterval(showFrame, 3200);
+
+// Google Sheet Waitlist Webhook (paste your Apps Script Web App URL below)
+const SHEET_WEBHOOK_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+document.getElementById('waitlistForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('wlMsg');
+  const payload = {
+    name: document.getElementById('wlName').value.trim(),
+    email: document.getElementById('wlEmail').value.trim(),
+    use_case: document.getElementById('wlUse').value.trim(),
+    source: window.location.href,
+    created_at: new Date().toISOString()
+  };
+  if (SHEET_WEBHOOK_URL.includes("PASTE_YOUR")) {
+    msg.textContent = "Almost live! Connect your Google Sheet URL from docs/GOOGLE_SHEET_WAITLIST.md — or email acquahgrantcarl@gmail.com to join now.";
+    return;
+  }
+  try {
+    await fetch(SHEET_WEBHOOK_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    msg.textContent = "✓ You're on the waitlist! We'll email you when the $2 hosted version opens.";
+    e.target.reset();
+  } catch (err) {
+    msg.textContent = "Could not submit right now. Please email acquahgrantcarl@gmail.com.";
+  }
+});
+</script>
 </body>
 </html>
