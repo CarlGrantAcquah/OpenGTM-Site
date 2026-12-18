@@ -79,7 +79,7 @@ def groq_call(prompt, max_tokens=2000, json_mode=False):
                 "temperature": 0.4,
                 "max_tokens": max_tokens,
             }
-            if json_mode:
+            if json_mode and "json" in prompt.lower():
                 body["response_format"] = {"type": "json_object"}
             req = _ur.Request(
                 "https://api.groq.com/openai/v1/chat/completions",
