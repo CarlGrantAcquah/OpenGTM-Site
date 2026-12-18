@@ -1,1 +1,10 @@
+**How to handle cold‑email replies with AI without hallucinating pricing or links** – a concise, technical rundown:
 
+- **Prompt gating** – force the model to use only supplied data (pricing CSV, approved URL list) by embedding that data in the system prompt and requiring an explicit “I’ll get back to you” fallback when a value isn’t present.
+- **Post‑generation validation** – run a lightweight micro‑service that regex‑extracts numbers and URLs from the LLM output, then cross‑checks them against the source tables. Auto‑replace mismatches or flag for manual review.
+- **OpenGTM integration** – use the open‑source OpenGTM tool to inject verified links and tracking parameters into the email body, ensuring every URL is whitelisted and measurable.
+- **Workflow glue** – chain the prompt, LLM call, validation service, and OpenGTM step in a serverless function (e.g., AWS Lambda or Cloudflare Workers) before sending the reply through your email provider.
+
+The article walks through each step with code snippets (Python/Node) and a ready‑to‑deploy repo.
+
+[Read the full guide](https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html)

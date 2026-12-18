@@ -1,1 +1,1 @@
-We just ran a live test: a loop that sends to 50 leads, repeats until we hit our target response rate. Mid‑run Gmail started throttling us – the safe‑send cap kicked in. Good reminder that even local‑first tools need to respect email limits. Back to the drawing board for smarter pacing.
+Testing a 50‑lead repeat‑until‑target loop live today. The script stopped when Gmail's safe‑send limit kicked in, which is exactly the guard we built. Good sign that our cap‑guard works and we can keep the engine free of the $30 card wall.

@@ -1,1 +1,21 @@
+I’ve been wrestling with the same thing many of you face: using an LLM to answer cold‑email replies, but ending up with invented prices or dead links. The fix isn’t magic—it’s a few disciplined steps that keep the AI honest.
 
+**1️⃣ Give the model a “fact‑gate” prompt**  
+Start every request with a template that forces the LLM to pull from a known source.  
+```
+You are a rep for {Company}. Use only the pricing table below and the approved URL list. If you can’t find the exact figure, say “I’ll get back to you with the exact price.”
+```  
+Store the pricing CSV and URL whitelist in a secure place (Google Sheet, JSON file, etc.) and pass them as context rather than relying on the model’s internal knowledge.
+
+**2️⃣ Add a real‑time validation layer**  
+After the draft is generated, run a quick regex to pull out any numbers or URLs. Compare each token against your source data. If something doesn’t match, auto‑replace it or flag the email for a human review. A tiny micro‑service (Python Flask or Node) can sit between the LLM API and your email platform to do this automatically.
+
+**3️⃣ Use OpenGTM for inline checks and tracking**  
+OpenGTM can ingest the same source files, expose a simple API for price look‑ups, and attach tracking parameters to the links you send. It gives you a single source of truth and lets you audit every outbound reply.
+
+**4️⃣ Keep the loop tight**  
+If the validation layer catches a mismatch, feed that back into the prompt template so the model learns the boundary. Over time you’ll see fewer “hallucinations” and more reliable replies.
+
+**Takeaway:** Treat the LLM as a fast writer, not a data store. By front‑loading the prompt with explicit sources and back‑ending every draft with a lightweight fact‑check, you keep your replies accurate without sacrificing speed.
+
+If you want the full walk‑through, see the article I wrote: https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html

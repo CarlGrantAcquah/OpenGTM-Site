@@ -1,1 +1,41 @@
+**Title:**  
+How I stopped my AI‑written cold‑email replies from inventing prices and dead links  
 
+**Post:**  
+
+When we first added a language model to our outbound‑sales workflow, the speed boost was obvious—but so were the mistakes. The model would occasionally “hallucinate” a price that didn’t exist in our price sheet or paste a generic link that led nowhere. In a sales context that’s more than just an embarrassment; it can erode trust and even expose you to compliance risk.
+
+Below are the concrete steps that got our AI replies back to being fact‑checked, repeatable, and safe to send at scale. I’m sharing them here in the hope they help anyone who’s trying to combine AI with cold‑email outreach.
+
+---
+
+### 1. Build a “Fact‑Gate” prompt template  
+
+Instead of letting the model draw on its internal knowledge, I force it to use only the data we provide:
+
+```text
+You are a sales rep for {Company}. Use only the pricing table below and the approved URL list.
+Draft a reply to {ProspectName} that includes the exact price for {Product} and a verified link to the product page.
+If you cannot find the requested info, say “I’ll get back to you with the exact figure.”
+```
+
+* **Why it works:** The model can’t guess a number if the prompt tells it to pull from a supplied source.  
+* **Implementation tip:** Keep the pricing table and URL whitelist in a version‑controlled JSON or Google Sheet and inject that file as the “system” message when you call the LLM API.
+
+### 2. Add a real‑time fact‑check layer  
+
+Even with a strict prompt, it’s easy for a stray token to slip through. I set up a thin micro‑service that:
+
+1. **Extracts** any numeric values or URLs from the generated email (simple regex works).  
+2. **Cross‑references** each token against the source data (our price DB and whitelist).  
+3. **Auto‑corrects** mismatches or flags the draft for a quick human review.
+
+Because the service runs in milliseconds, it doesn’t add noticeable latency to the reply flow, but it catches the errors that would otherwise reach a prospect.
+
+### 3. Use OpenGTM for inline validation and tracking  
+
+OpenGTM is an open‑source toolkit we built for exactly this kind of workflow. It gives us:
+
+* **Schema‑based validation** – define the shape of a “valid” email (price field must be a number from our price list, URL must match a whitelist pattern). OpenGTM validates the LLM output against that schema before the email is sent.  
+* **Audit logs** – every generated reply, the raw LLM output, and the post‑validation version are stored together. If a prospect asks “where did that price come from?” we have a traceable record.  
+* **Simple integration** – a single HTTP endpoint that accepts the LLM response and returns either a clean email

@@ -1,38 +1,7 @@
-**Post 1 – LinkedIn**  
-🚀 When a prospect replies to a cold‑email, the fastest way to keep the conversation moving is to let the AI work off the exact original message.  
-✅ Pull the inbound email (subject, body, any attachment) into a tiny JSON payload and feed that to the model.  
-✅ This “retrieval‑augmented” step grounds the LLM in real data, so it can reference the exact question you’re answering.  
+1/ Start with a “Fact‑Gate” prompt. Tell the LLM to pull pricing and URLs only from a supplied data file (CSV/JSON). If the info isn’t in the file, have it reply “I’ll get back to you with the exact figure.” This forces the model to stay within known facts.  
 
-🔗 Want the full step‑by‑step? https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html  
+2/ After the draft is generated, run a quick validation micro‑service. Regex‑extract numbers and links, then cross‑check them against your pricing table and approved‑URL list. Auto‑replace mismatches or flag the email for manual review.  
 
----
+3/ Integrate OpenGTM into the workflow. Use its “email‑track” endpoint to embed a verification token in every outbound reply. OpenGTM logs opens, clicks, and can alert you if a link is dead or a price field was altered after send.  
 
-**Post 2 – Twitter**  
-💡 Prompt‑guardrails are the secret sauce for accurate AI replies.  
-Tell the model: “Only use numbers you see in the source. If you don’t have a price or link, say you’ll follow‑up.”  
-A single line like that cuts hallucinations dramatically.  
-
-Read the exact template I use → https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html  
-
----
-
-**Post 3 – Reddit (r/Entrepreneur)**  
-I’ve been using a tiny validation script after the LLM spits out a reply.  
-1️⃣ Generate the email text.  
-2️⃣ Run a regex check for numbers, URLs, and placeholders.  
-3️⃣ If anything is missing or looks fabricated, fallback to a “I’ll get the correct figure and send it shortly” line.  
-
-It’s a cheap safety net that keeps prospects from seeing bogus pricing. Full walkthrough here: https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html  
-
----
-
-**Post 4 – Hacker News**  
-When I first let ChatGPT draft sales replies, I kept getting invented pricing links. The fix? Combine three things:  
-
-1️⃣ Retrieve the original email into a structured payload.  
-2️⃣ Use a “no‑fabrication” prompt that forces the model to admit missing data.  
-3️⃣ Validate the output before hitting send.  
-
-The result is a reply that feels personal, accurate, and safe—no hallucinations.  
-
-Details and code snippets: https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html
+4/ Tie it together with a fallback: if the validation layer flags any issue, route the email to a human reviewer before sending. This keeps credibility high and eliminates hallucinated pricing or broken links. Full guide 👉 https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html
