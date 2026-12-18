@@ -138,6 +138,7 @@ def main():
     )
 
     post_path = os.path.join(ROOT, "blog", "posts", slug + ".html")
+    os.makedirs(os.path.dirname(post_path), exist_ok=True)
     page = (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width,initial-scale=1'>"
