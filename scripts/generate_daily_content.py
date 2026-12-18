@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+import os, re, json, datetime, urllib.request
+
+GROQ_KEY = os.environ.get("GROQ_API_KEY", "").strip()
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NOW_UTC = datetime.datetime.now(datetime.timezone.utc)
+TODAY = NOW_UTC.strftime("%Y-%m-%d")
+
+TOPICS = [
+    "How to verify cold email addresses without paying for expensive SaaS tools",
+    "Why personal Gmail accounts throttle cold outreach and safe daily limits",
+    "How to handle cold email replies with AI without hallucinating pricing or links",
+    "Open-source alternatives to Explee for solo founders and small agencies",
+    "DNS MX vs SMTP verification: what actually lowers bounce rate",
+    "How to write a Day-5 cold email follow-up that gets replies without being pushy",
+    "Natural-language unsubscribe detection: protecting sender reputation automatically",
+    "Building a local-first B2B outbound engine with Python and SQLite",
+    "Round-robin email sending across two mailboxes: setup and safety rules",
+    "Why invented email patterns like info@ and sales@ hurt cold email deliverability",
+]
+
+BUILD_IN_PUBLIC_ANGLES = [
+    "Why I refused a $30 card wall for free credits and built OpenGTM locally instead",
+    "Fixing a 4-space indentation bug that quietly threw away 90 percent of search leads",
+    "Why I replaced exact-word unsubscribe checks with Groq AI sentiment analysis",
+    "Building a Resource Vault so AI replies flag missing links instead of inventing pricing",
+    "Testing a 50-lead repeat-until-target loop live and hitting the safe Gmail cap guard",
+    "Keeping our private working OpenGTM separate from the clean MIT open-source repo",
+]
+
+def groq_call(prompt, max_tokens=2000):
+    if not GROQ_KEY:
+        raise RuntimeError("Missing GROQ_API_KEY environment variable")
+    req = urllib.request.Request(
+        "https://api.groq.com/openai/v1/chat/completions",
+        data=json.dumps({
+            "model": GROQ_MODEL,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.4,
+            "max_tokens": max_tokens,
+        }).encode("utf-8"),
+        headers={"Authorization": "Bearer " + GROQ_KEY, "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        raw = resp.read().decode("utf-8")
+    return json.loads(raw)["choices"][0]["message"]["content"].strip()
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
+
+def main():
+    day_idx = NOW_UTC.timetuple().tm_yday
+    topic = TOPICS[day_idx % len(TOPICS)]
+    bip_angle = BUILD_IN_PUBLIC_ANGLES[day_idx % len(BUILD_IN_PUBLIC_ANGLES)]
+    slug = TODAY + "-" + slugify(topic)
+    site_url = os.environ.get("SITE_BASE_URL", "https://CarlGrantAcquah.github.io/OpenGTM-Site")
+    post_url = site_url.rstrip("/") + "/blog/posts/" + slug + ".html"
+
+    # STAGE 1: Operational Intelligence Brief
+    brief = groq_call(
+        "You are a B2B outbound and SEO researcher. Prepare an honest, evidence-grounded brief for: "
+        + topic
+        + "\nInclude: (1) primary search intent, (2) 4 concrete operational steps with no fake statistics, "
+        "(3) 2 common pitfalls/contradictions, (4) 3 real FAQs, and (5) where an open-source tool like OpenGTM fits.",
+        max_tokens=900,
+    )
+
+    # STAGE 2: Value-Add SEO Article HTML Body
+    article_html = groq_call(
+        "Write a clean, publish-ready HTML article body (NO html/head/body tags) for: " + topic
+        + "\nGround every claim in this brief:\n" + brief
+        + "\nRequired structure: <blockquote><strong>TL;DR:</strong> 2-sentence takeaway.</blockquote>, "
+        "clear <h2> sections, one compact HTML <table> comparing approaches, a 10-point Before You Launch <ul> checklist, "
+        "a Limits and Human Verification section, a 3-question <h2>FAQ</h2>, and a 1-sentence CTA linking to OpenGTM on GitHub.",
+        max_tokens=2000,
+    )
+
+    post_path = os.path.join(ROOT, "blog", "posts", slug + ".html")
+    page = (
+        "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+        "<title>" + topic + " | OpenGTM</title>"
+        "<meta name='description' content='" + topic + " — practical guide from OpenGTM.'>"
+        "<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0d14;color:#eef2ff;line-height:1.7}"
+        ".wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}"
+        "blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}"
+        "table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}"
+        "th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style></head>"
+        "<body><div class='wrap'><p><a href='../index.html'>&larr; All Posts</a> &bull; <a href='../../index.html'>OpenGTM</a></p>"
+        "<p style='color:#9aa4bf;font-size:13px'>" + TODAY + "</p>"
+        "<h1>" + topic + "</h1>" + article_html + "</div></body></html>"
+    )
+    with open(post_path, "w", encoding="utf-8") as f:
+        f.write(page)
+
+    # Update blog/index.html
+    idx_path = os.path.join(ROOT, "blog", "index.html")
+    with open(idx_path, "r", encoding="utf-8") as f:
+        idx_html = f.read()
+    entry = "<div class='post'><div style='font-size:12px;color:#9aa4bf'>" + TODAY + "</div><h2 style='margin:6px 0'><a href='posts/" + slug + ".html'>" + topic + "</a></h2></div>\n  <!-- POSTS_LIST -->"
+    if ("posts/" + slug + ".html") not in idx_html:
+        idx_html = idx_html.replace("<!-- POSTS_LIST -->", entry, 1)
+        with open(idx_path, "w", encoding="utf-8") as f:
+            f.write(idx_html)
+
+    # Social Queue (adapted from today's blog post)
+    soc_dir = os.path.join(ROOT, "social-queue", TODAY)
+    os.makedirs(soc_dir, exist_ok=True)
+    soc_raw = groq_call(
+        "Adapt this blog topic into 4 ready-to-paste social posts. Warm, practical founder tone, zero hype.\n"
+        "Topic: " + topic + "\nPost URL: " + post_url + "\nBrief:\n" + brief + "\n"
+        "Return ONLY valid JSON with keys: x_thread, linkedin_post, reddit_post, hn_note",
+        max_tokens=1200,
+    )
+    m = re.search(r"\{.*\}", soc_raw, re.S)
+    soc = json.loads(m.group(0)) if m else {"x_thread": soc_raw, "linkedin_post": "", "reddit_post": "", "hn_note": ""}
+    for fname, key in (("x-thread.txt", "x_thread"), ("linkedin-post.txt", "linkedin_post"), ("reddit-post.txt", "reddit_post"), ("hn-note.txt", "hn_note")):
+        with open(os.path.join(soc_dir, fname), "w", encoding="utf-8") as f:
+            f.write(str(soc.get(key, "")).strip() + "\n")
+
+    # Build-in-Public Queue (separate founder journey posts)
+    bip_dir = os.path.join(ROOT, "build-in-public", TODAY)
+    os.makedirs(bip_dir, exist_ok=True)
+    bip_raw = groq_call(
+        "Write 3 authentic build-in-public posts sharing our real journey building OpenGTM "
+        "(open-source local-first B2B outbound engine, zero $30 card wall, Resource-Aware AI Auto-Reply Pipeline).\n"
+        "Today angle: " + bip_angle + "\nNo buzzwords. Return ONLY valid JSON with keys: "
+        "x_build_in_public, linkedin_build_in_public, reddit_build_in_public",
+        max_tokens=1000,
+    )
+    mb = re.search(r"\{.*\}", bip_raw, re.S)
+    bip = json.loads(mb.group(0)) if mb else {"x_build_in_public": bip_raw, "linkedin_build_in_public": "", "reddit_build_in_public": ""}
+    for fname, key in (("x-build-in-public.txt", "x_build_in_public"), ("linkedin-build-in-public.txt", "linkedin_build_in_public"), ("reddit-build-in-public.txt", "reddit_build_in_public")):
+        with open(os.path.join(bip_dir, fname), "w", encoding="utf-8") as f:
+            f.write(str(bip.get(key, "")).strip() + "\n")
+
+    print("GENERATED_OK", slug)
+
+if __name__ == "__main__":
+    main()
