@@ -67,37 +67,57 @@ def serper_research(query):
         return "SERP lookup unavailable for this run."
 
 def groq_call(prompt, max_tokens=2000, json_mode=False):
-    if not GROQ_KEY:
-        raise RuntimeError("Missing GROQ_API_KEY environment variable")
+    import re as _re, time as _time, json as _json, urllib.request as _ur, urllib.error as _ue
+    api_key = os.environ["GROQ_API_KEY"].strip()
+    models = ["openai/gpt-oss-120b"]
     last_err = None
-    for model in dict.fromkeys([m for m in GROQ_MODELS if m]):
-        try:
-            req = urllib.request.Request(
+    for model in models:
+        for attempt in range(6):
+            body = {
+                "model": model,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.4,
+                "max_tokens": max_tokens,
+            }
+            if json_mode:
+                body["response_format"] = {"type": "json_object"}
+            req = _ur.Request(
                 "https://api.groq.com/openai/v1/chat/completions",
-                data=json.dumps({
-                    "model": model,
-                    "messages": [{"role": "user", "content": prompt}],
-                    "temperature": 0.4,
-                    "max_tokens": max_tokens,
-                }).encode("utf-8"),
+                data=_json.dumps(body).encode("utf-8"),
                 headers={
-                    "Authorization": "Bearer " + GROQ_KEY,
+                    "Authorization": "Bearer " + api_key,
                     "Content-Type": "application/json",
-                    "User-Agent": UA,
+                    "User-Agent": "Mozilla/5.0 (compatible; OpenGTM-Bot/1.0)",
                 },
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                raw = resp.read().decode("utf-8")
-            return json.loads(raw)["choices"][0]["message"]["content"].strip()
-        except urllib.error.HTTPError as e:
-            body = e.read().decode("utf-8", errors="ignore")[:300]
-            last_err = f"{model} HTTP {e.code}: {body}"
-            print("GROQ_RETRY:", last_err)
-        except Exception as e:
-            last_err = f"{model}: {e}"
-            print("GROQ_RETRY:", last_err)
+            try:
+                with _ur.urlopen(req, timeout=90) as resp:
+                    data = _json.loads(resp.read().decode("utf-8"))
+                out = data["choices"][0]["message"]["content"]
+                _time.sleep(2)
+                return out
+            except _ue.HTTPError as e:
+                err_txt = e.read().decode("utf-8", errors="replace")
+                last_err = f"{model} HTTP {e.code}: {err_txt[:300]}"
+                print("GROQ_RETRY:", last_err, flush=True)
+                if e.code == 429:
+                    m = _re.search(r"try again in ([0-9.]+)s", err_txt)
+                    wait = (float(m.group(1)) + 2.5) if m else 18.0
+                    print(f"GROQ_WAIT: sleeping {wait:.1f}s (attempt {attempt + 1}/6)", flush=True)
+                    _time.sleep(wait)
+                    continue
+                if e.code >= 500:
+                    _time.sleep(5)
+                    continue
+                break
+            except Exception as e:
+                last_err = f"{model} {e}"
+                print("GROQ_RETRY:", last_err, flush=True)
+                _time.sleep(4)
     raise RuntimeError("All Groq models failed: " + str(last_err))
+
+
 
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
