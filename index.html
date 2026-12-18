@@ -576,7 +576,7 @@
         body: JSON.stringify({ email, source: "opengtm-site", ts: new Date().toISOString() }),
       });
       msg.style.color = "#34d399";
-      msg.textContent = "You're on the waitlist! Check your inbox for your welcome note.";
+      msg.textContent = "You're on the waitlist! Check your inbox (or Spam/Promotions folder) for your welcome note.";
       document.getElementById("wlForm").reset();
     } catch (err) {
       msg.style.color = "#f87171";
