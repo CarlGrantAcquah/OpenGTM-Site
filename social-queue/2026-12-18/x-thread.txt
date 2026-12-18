@@ -1,0 +1,38 @@
+**Post 1 – LinkedIn**  
+🚀 When a prospect replies to a cold‑email, the fastest way to keep the conversation moving is to let the AI work off the exact original message.  
+✅ Pull the inbound email (subject, body, any attachment) into a tiny JSON payload and feed that to the model.  
+✅ This “retrieval‑augmented” step grounds the LLM in real data, so it can reference the exact question you’re answering.  
+
+🔗 Want the full step‑by‑step? https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html  
+
+---
+
+**Post 2 – Twitter**  
+💡 Prompt‑guardrails are the secret sauce for accurate AI replies.  
+Tell the model: “Only use numbers you see in the source. If you don’t have a price or link, say you’ll follow‑up.”  
+A single line like that cuts hallucinations dramatically.  
+
+Read the exact template I use → https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html  
+
+---
+
+**Post 3 – Reddit (r/Entrepreneur)**  
+I’ve been using a tiny validation script after the LLM spits out a reply.  
+1️⃣ Generate the email text.  
+2️⃣ Run a regex check for numbers, URLs, and placeholders.  
+3️⃣ If anything is missing or looks fabricated, fallback to a “I’ll get the correct figure and send it shortly” line.  
+
+It’s a cheap safety net that keeps prospects from seeing bogus pricing. Full walkthrough here: https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html  
+
+---
+
+**Post 4 – Hacker News**  
+When I first let ChatGPT draft sales replies, I kept getting invented pricing links. The fix? Combine three things:  
+
+1️⃣ Retrieve the original email into a structured payload.  
+2️⃣ Use a “no‑fabrication” prompt that forces the model to admit missing data.  
+3️⃣ Validate the output before hitting send.  
+
+The result is a reply that feels personal, accurate, and safe—no hallucinations.  
+
+Details and code snippets: https://carlgrantacquah.github.io/OpenGTM-Site/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html

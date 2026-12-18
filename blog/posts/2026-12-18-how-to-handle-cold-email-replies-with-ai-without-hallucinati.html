@@ -1,0 +1,112 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>How to handle cold email replies with AI without hallucinating pricing or links | OpenGTM</title><meta name='description' content='How to handle cold email replies with AI without hallucinating pricing or links — practical guide from OpenGTM.'><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0d14;color:#eef2ff;line-height:1.7}.wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style></head><body><div class='wrap'><p><a href='../index.html'>&larr; All Posts</a> &bull; <a href='../../index.html'>OpenGTM</a></p><p style='color:#9aa4bf;font-size:13px'>2026-12-18</p><h1>How to handle cold email replies with AI without hallucinating pricing or links</h1><h1>How to Handle Cold‑Email Replies with AI without Hallucinating Pricing or Links</h1>
+
+<blockquote><strong>TL;DR:</strong> Use retrieval‑augmented generation, a “no‑fabrication” prompt, and a quick validation step to draft safe, accurate replies—never guess a price or URL.</blockquote>
+
+<h2>Why Most Guides Miss the Mark</h2>
+<p>Many tutorials focus on “getting the tone right” while ignoring the core risk: AI hallucinations. A typical article will show a polished reply, but it rarely explains how to <em>prevent</em> the model from inventing numbers or dead‑link URLs. As a result, sales teams end up sending inaccurate quotes, damaging credibility and wasting time on follow‑ups.</p>
+
+<h2>Four Concrete Operational Steps</h2>
+
+<h3>1️⃣ Retrieve the Exact Context</h3>
+<p>Start by pulling the inbound email (subject, body, attachments) into a structured JSON payload. This grounding data becomes the only source the LLM can reference.</p>
+<pre><code>{
+  "subject": "Re: SaaS pricing",
+  "body": "Can you share your tiered pricing?",
+  "attachments": []
+}
+</code></pre>
+
+<h3>2️⃣ Prompt with Explicit “No‑Fabrication” Guardrails</h3>
+<p>Craft a prompt that tells the model what it may and may not do. Include statements such as:</p>
+<ul>
+  <li>“Only use the numbers you see in the source.”</li>
+  <li>“If a price or link is missing, reply with ‘I’ll follow‑up with the correct figure.’”</li>
+  <li>“Never invent a URL; say you’ll send it shortly instead.”</li>
+</ul>
+<p>Example prompt:</p>
+<pre><code>You are a sales representative. Respond to the prospect using ONLY the information provided. 
+If a price or link is missing, acknowledge and promise to follow‑up. 
+Do NOT make up any numbers or URLs.
+</code></pre>
+
+<h3>3️⃣ Generate the Reply</h3>
+<p>Run the LLM (ChatGPT, Claude, or any open‑source model) with the JSON payload and the guarded prompt. The output will be a draft reply that respects the “no‑fabrication” rule.</p>
+
+<h3>4️⃣ Post‑Generation Validation Loop</h3>
+<p>Before hitting send, run a lightweight script that scans the draft for:</p>
+<ul>
+  <li>Numeric patterns that weren’t in the source (e.g., <code>\$[0-9]+</code>)</li>
+  <li>URL patterns that don’t match a whitelist of approved domains</li>
+</ul>
+<p>If any violations are found, flag the draft for human review. This final check reduces accidental hallucinations to near‑zero.</p>
+
+<h2>What Competing Pages Miss</h2>
+<p>Most “how‑to” pages stop at step 2, assuming the LLM will obey the prompt. They overlook the necessity of a validation loop (step 4) and the value of a structured JSON context (step 1). Without these, the risk of fabricated pricing or dead links remains high.</p>
+
+<h2>Approach Comparison</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Approach</th>
+      <th>Grounding Method</th>
+      <th>Hallucination Risk</th>
+      <th>Implementation Effort</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Prompt‑Only (no guardrails)</td>
+      <td>None</td>
+      <td>High</td>
+      <td>Low</td>
+    </tr>
+    <tr>
+      <td>Guardrail Prompt Only</td>
+      <td>Explicit “no‑fabricate” wording</td>
+      <td>Medium</td>
+      <td>Low‑Medium</td>
+    </tr>
+    <tr>
+      <td>Retrieval‑Augmented Generation (RAG)</td>
+      <td>Structured JSON + vector store</td>
+      <td>Low</td>
+      <td>Medium‑High</td>
+    </tr>
+    <tr>
+      <td>RAG + Validation Loop (Best Practice)</td>
+      <td>JSON + post‑generation regex check</td>
+      <td>Very Low</td>
+      <td>Medium</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Before You Launch – 10‑Point Checklist</h2>
+<ul>
+  <li>✅ Extract the full inbound email into a clean JSON payload.</li>
+  <li>✅ Store any referenced pricing tables in a searchable vector store.</li>
+  <li>✅ Write a prompt that explicitly forbids hallucination.</li>
+  <li>✅ Include a fallback sentence like “I’ll follow‑up with the exact figure shortly.”</li>
+  <li>✅ Test the prompt with a sample that lacks pricing to confirm the fallback works.</li>
+  <li>✅ Run the LLM and capture the raw draft.</li>
+  <li>✅ Apply a regex validation script for numbers and URLs.</li>
+  <li>✅ Flag any draft that fails validation for manual review.</li>
+  <li>✅ Log the validation outcome for continuous improvement.</li>
+  <li>✅ Deploy the workflow behind a simple UI or API endpoint for your sales team.</li>
+</ul>
+
+<h2>Limits & Human Verification</h2>
+<p>Even with RAG and guardrails, LLMs can misinterpret ambiguous phrasing or overlook edge‑case data. A brief human verification step—ideally a quick glance by the account executive—remains essential before the email leaves the inbox. This hybrid approach balances speed with accuracy.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. What if the prospect asks for a price that isn’t in my knowledge base?</h3>
+<p>Reply with a courteous “I’ll check with our pricing team and get back to you shortly.” Avoid guessing; the validation script will catch any accidental number insertion.</p>
+
+<h3>2. Can I use open‑source LLMs for this workflow?</h3>
+<p>Yes. Models like Llama 3 or Mistral can be paired with a local vector store and the same prompt/validation logic. The core steps are model‑agnostic.</p>
+
+<h3>3. How do I keep the validation script up‑to‑date with new pricing tiers?</h3>
+<p>Automate a nightly sync that pulls the latest pricing CSV into the vector store and updates the whitelist of allowed numeric patterns.</p>
+
+<p>Ready to implement a safe, AI‑powered cold‑email reply system? <a href="https://github.com/CarlGrantAcquah/OpenGTM">Grab the starter kit on GitHub now</a>.</p></div></body></html>
