@@ -78,7 +78,7 @@ def groq_call(prompt, max_tokens=2000, json_mode=False):
                     "model": model,
                     "messages": [{"role": "user", "content": prompt}],
                     "temperature": 0.4,
-                    "max_tokens": max_tokens, **({"response_format": {"type": "json_object"}} if json_mode else {}),
+                    "max_tokens": max_tokens,
                 }).encode("utf-8"),
                 headers={
                     "Authorization": "Bearer " + GROQ_KEY,
@@ -167,21 +167,22 @@ def main():
         with open(idx_path, "w", encoding="utf-8") as f:
             f.write(idx_html)
 
-    # Adapted Social Posts
+    # Adapted Social Posts (reliable per-platform generation — zero JSON breakage)
     soc_dir = os.path.join(ROOT, "social-queue", TODAY)
     os.makedirs(soc_dir, exist_ok=True)
-    soc_raw = groq_call(
-        "Adapt this blog topic into 4 ready-to-paste social posts. Warm, practical founder tone, zero hype.\n"
-        "Topic: " + topic + "\nPost URL: " + post_url + "\nBrief:\n" + brief + "\n"
-        "Return ONLY valid JSON with keys: x_thread, linkedin_post, reddit_post, hn_note",
-        max_tokens=1400,
-        json_mode=True,
-    )
-    m = re.search(r"\{.*\}", soc_raw, re.S)
-    soc = json.loads(m.group(0)) if m else {"x_thread": soc_raw, "linkedin_post": "", "reddit_post": "", "hn_note": ""}
-    for fname, key in (("x-thread.txt", "x_thread"), ("linkedin-post.txt", "linkedin_post"), ("reddit-post.txt", "reddit_post"), ("hn-note.txt", "hn_note")):
+    for fname, label, rule in (
+        ("x-thread.txt", "X / Twitter 4-tweet thread", "Number tweets 1/ to 4/, crisp and practical, include Post URL in tweet 4."),
+        ("linkedin-post.txt", "LinkedIn post", "Warm founder voice, short paragraphs, practical takeaway, end with Post URL."),
+        ("reddit-post.txt", "Reddit post (r/SaaS or r/entrepreneur)", "Helpful, non-salesy title + body sharing concrete lessons, mention Post URL naturally at the end."),
+        ("hn-note.txt", "Hacker News short note", "Concise, technical, matter-of-fact summary with Post URL."),
+    ):
+        post_txt = groq_call(
+            "Write a ready-to-paste " + label + " adapting this article. Zero hype.\n"
+            "Rule: " + rule + "\nTopic: " + topic + "\nPost URL: " + post_url + "\nBrief:\n" + brief,
+            max_tokens=700,
+        )
         with open(os.path.join(soc_dir, fname), "w", encoding="utf-8") as f:
-            f.write(str(soc.get(key, "")).strip() + "\n")
+            f.write(post_txt.strip() + "\n")
 
     # Build-in-Public Founder Journey Posts
     bip_dir = os.path.join(ROOT, "build-in-public", TODAY)
