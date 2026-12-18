@@ -174,6 +174,9 @@ def main():
         "<p style='color:#9aa4bf;font-size:13px'>" + TODAY + "</p>"
         "<h1>" + topic + "</h1>" + article_html + "</div></body></html>"
     )
+    AUTHOR_BOX_HTML = '\n<div class="author-box" style="margin-top:40px;padding:22px;border:1px solid #e2e8f0;border-radius:16px;background:#ffffff;color:#0f172a;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;">\n  <img src="../../author.png" alt="Carl Grant-Acquah" style="width:72px;height:72px;border-radius:999px;object-fit:cover;border:3px solid #eef2ff;flex-shrink:0;" />\n  <div style="flex:1;min-width:220px;">\n    <div style="font-size:16px;font-weight:700;margin-bottom:4px;">Written by Carl Grant-Acquah</div>\n    <p style="margin:0 0 10px;font-size:14px;color:#475569;line-height:1.5;">Builder of OpenGTM — a local-first, MIT-licensed B2B outbound and AI reply engine. Based in Accra, Ghana. Questions, feedback, or want to collaborate? Connect directly below.</p>\n    <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:600;">\n      <a href="mailto:acquahgrantcarl@gmail.com" style="color:#4f46e5;text-decoration:none;">Email</a>\n      <a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener" style="color:#4f46e5;text-decoration:none;">Book a 30-min call</a>\n      <a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener" style="color:#4f46e5;text-decoration:none;">GitHub Repo</a>\n      <a href="../../index.html#waitlist" style="color:#059669;text-decoration:none;">Join Waitlist</a>\n    </div>\n  </div>\n</div>\n'
+    if 'class="author-box"' not in html:
+        html = html.replace('</body>', AUTHOR_BOX_HTML + '\n</body>', 1) if '</body>' in html else (html + AUTHOR_BOX_HTML)
     with open(post_path, "w", encoding="utf-8") as f:
         f.write(page)
 
