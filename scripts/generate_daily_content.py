@@ -174,47 +174,7 @@ def main():
         "<p style='color:#9aa4bf;font-size:13px'>" + TODAY + "</p>"
         "<h1>" + topic + "</h1>" + article_html + "</div></body></html>"
     )
-    AUTHOR_BOX_HTML = '
-<style id="opengtm-blog-fix">
-  body { background: #060913 !important; color: #e2e8f0 !important; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
-  main, article, .container, .post, .content { max-width: 780px !important; margin-left: auto !important; margin-right: auto !important; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
-  pre, code { white-space: pre-wrap !important; word-break: break-word !important; overflow-wrap: anywhere !important; max-width: 100% !important; box-sizing: border-box; }
-  pre { overflow-x: auto !important; padding: 14px 16px !important; border-radius: 12px !important; background: rgba(15,23,42,0.85) !important; border: 1px solid rgba(148,163,184,0.2) !important; }
-  table { display: block; width: 100% !important; overflow-x: auto !important; border-collapse: collapse; }
-  img { max-width: 100%; height: auto; }
-  .author-box {
-    max-width: 780px !important; margin: 44px auto 40px !important; padding: 26px !important;
-    border: 1px solid rgba(148,163,184,0.2) !important; border-radius: 20px !important;
-    background: rgba(15,23,42,0.88) !important; color: #e2e8f0 !important;
-    display: flex !important; gap: 20px !important; align-items: center !important; flex-wrap: wrap !important;
-    box-sizing: border-box !important;
-  }
-  .author-box a {
-    padding: 6px 12px; border-radius: 8px; background: rgba(148,163,184,0.12);
-    color: #e2e8f0 !important; border: 1px solid rgba(148,163,184,0.2); text-decoration: none !important;
-    font-size: 13px; font-weight: 600;
-  }
-  .author-box a:hover { background: rgba(99,102,241,0.25); color: #fff !important; }
-  @media (max-width: 680px) {
-    .author-box { flex-direction: column !important; text-align: center !important; }
-    .author-box .ab-links { justify-content: center !important; }
-  }
-</style>
-
-<div class="author-box">
-  <img src="../../author.png" alt="Carl Grant-Acquah" style="width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid rgba(129,140,248,0.45);flex-shrink:0;" />
-  <div style="flex:1;min-width:220px;">
-    <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Built by Carl Grant-Acquah</div>
-    <p style="margin:0 0 12px;font-size:14px;color:#94a3b8;line-height:1.55;">Independent builder based in Accra, Ghana. I built OpenGTM so solo founders and small teams can run honest, verifiable B2B outbound and AI reply workflows without hitting a $30 card wall.</p>
-    <div class="ab-links" style="display:flex;gap:10px;flex-wrap:wrap;">
-      <a href="mailto:acquahgrantcarl@gmail.com">acquahgrantcarl@gmail.com</a>
-      <a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book a 30-min call</a>
-      <a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">GitHub Repo</a>
-      <a href="../../index.html#waitlist">Join Waitlist</a>
-    </div>
-  </div>
-</div>
-'
+    AUTHOR_BOX_HTML = "<style id=\"opengtm-blog-fix\">body{background:#060913!important;color:#e2e8f0!important;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;}main,article,.container,.post,.content{max-width:780px!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px;padding-right:20px;box-sizing:border-box;}pre,code{white-space:pre-wrap!important;word-break:break-word!important;overflow-wrap:anywhere!important;max-width:100%!important;box-sizing:border-box;}pre{overflow-x:auto!important;padding:14px 16px!important;border-radius:12px!important;background:rgba(15,23,42,0.85)!important;border:1px solid rgba(148,163,184,0.2)!important;}table{display:block;width:100%!important;overflow-x:auto!important;border-collapse:collapse;}img{max-width:100%;height:auto;}.author-box{max-width:780px!important;margin:44px auto 40px!important;padding:26px!important;border:1px solid rgba(148,163,184,0.2)!important;border-radius:20px!important;background:rgba(15,23,42,0.88)!important;color:#e2e8f0!important;display:flex!important;gap:20px!important;align-items:center!important;flex-wrap:wrap!important;box-sizing:border-box!important;}.author-box a{padding:6px 12px;border-radius:8px;background:rgba(148,163,184,0.12);color:#e2e8f0!important;border:1px solid rgba(148,163,184,0.2);text-decoration:none!important;font-size:13px;font-weight:600;}.author-box a:hover{background:rgba(99,102,241,0.25);color:#fff!important;}@media(max-width:680px){.author-box{flex-direction:column!important;text-align:center!important;}.author-box .ab-links{justify-content:center!important;}}</style><div class=\"author-box\"><img src=\"../../author.png\" alt=\"Carl Grant-Acquah\" style=\"width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid rgba(129,140,248,0.45);flex-shrink:0;\" /><div style=\"flex:1;min-width:220px;\"><div style=\"font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;\">Built by Carl Grant-Acquah</div><p style=\"margin:0 0 12px;font-size:14px;color:#94a3b8;line-height:1.55;\">Independent builder based in Accra, Ghana. I built OpenGTM so solo founders and small teams can run honest, verifiable B2B outbound and AI reply workflows without hitting a $30 card wall.</p><div class=\"ab-links\" style=\"display:flex;gap:10px;flex-wrap:wrap;\"><a href=\"mailto:acquahgrantcarl@gmail.com\">acquahgrantcarl@gmail.com</a><a href=\"https://calendly.com/acquahgrantcarl/30min\" target=\"_blank\" rel=\"noopener\">Book a 30-min call</a><a href=\"https://github.com/CarlGrantAcquah/OpenGTM\" target=\"_blank\" rel=\"noopener\">GitHub Repo</a><a href=\"../../index.html#waitlist\">Join Waitlist</a></div></div></div>"
     if 'class="author-box"' not in html:
         html = html.replace('</body>', AUTHOR_BOX_HTML + '\n</body>', 1) if '</body>' in html else (html + AUTHOR_BOX_HTML)
     with open(post_path, "w", encoding="utf-8") as f:
