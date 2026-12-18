@@ -1,4 +1,31 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>How to handle cold email replies with AI without hallucinating pricing or links | OpenGTM</title><meta name='description' content='How to handle cold email replies with AI without hallucinating pricing or links — practical guide from OpenGTM.'><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0d14;color:#eef2ff;line-height:1.7}.wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style></head><body><div class='wrap'><p><a href='../index.html'>&larr; All Posts</a> &bull; <a href='../../index.html'>OpenGTM</a></p><p style='color:#9aa4bf;font-size:13px'>2026-12-18</p><h1>How to handle cold email replies with AI without hallucinating pricing or links</h1><blockquote><strong>TL;DR:</strong> Use a “Fact‑Gate” prompt, add a real‑time validation micro‑service, and let the open‑source OpenGTM layer verify URLs and pricing before the email leaves your outbox.</blockquote>
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>How to handle cold email replies with AI without hallucinating pricing or links | OpenGTM</title><meta name='description' content='How to handle cold email replies with AI without hallucinating pricing or links — practical guide from OpenGTM.'><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0d14;color:#eef2ff;line-height:1.7}.wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style>
+<style id="opengtm-blog-fix">
+  body { background: #060913 !important; color: #e2e8f0 !important; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+  main, article, .container, .post, .content { max-width: 780px !important; margin-left: auto !important; margin-right: auto !important; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  pre, code { white-space: pre-wrap !important; word-break: break-word !important; overflow-wrap: anywhere !important; max-width: 100% !important; box-sizing: border-box; }
+  pre { overflow-x: auto !important; padding: 14px 16px !important; border-radius: 12px !important; background: rgba(15,23,42,0.85) !important; border: 1px solid rgba(148,163,184,0.2) !important; }
+  table { display: block; width: 100% !important; overflow-x: auto !important; border-collapse: collapse; }
+  img { max-width: 100%; height: auto; }
+  .author-box {
+    max-width: 780px !important; margin: 44px auto 40px !important; padding: 26px !important;
+    border: 1px solid rgba(148,163,184,0.2) !important; border-radius: 20px !important;
+    background: rgba(15,23,42,0.88) !important; color: #e2e8f0 !important;
+    display: flex !important; gap: 20px !important; align-items: center !important; flex-wrap: wrap !important;
+    box-sizing: border-box !important;
+  }
+  .author-box a {
+    padding: 6px 12px; border-radius: 8px; background: rgba(148,163,184,0.12);
+    color: #e2e8f0 !important; border: 1px solid rgba(148,163,184,0.2); text-decoration: none !important;
+    font-size: 13px; font-weight: 600;
+  }
+  .author-box a:hover { background: rgba(99,102,241,0.25); color: #fff !important; }
+  @media (max-width: 680px) {
+    .author-box { flex-direction: column !important; text-align: center !important; }
+    .author-box .ab-links { justify-content: center !important; }
+  }
+</style>
+
+</head><body><div class='wrap'><p><a href='../index.html'>&larr; All Posts</a> &bull; <a href='../../index.html'>OpenGTM</a></p><p style='color:#9aa4bf;font-size:13px'>2026-12-18</p><h1>How to handle cold email replies with AI without hallucinating pricing or links</h1><blockquote><strong>TL;DR:</strong> Use a “Fact‑Gate” prompt, add a real‑time validation micro‑service, and let the open‑source OpenGTM layer verify URLs and pricing before the email leaves your outbox.</blockquote>
 
 <h1>How to Handle Cold‑Email Replies with AI Without Hallucinating Pricing or Links</h1>
 
@@ -106,16 +133,19 @@
   <li><strong>Data freshness:</strong> If the pricing CSV isn’t updated daily, the system will propagate stale numbers.</li>
   <li><strong>Contextual nuance:</strong> AI may need to explain discounts, bundles, or regional taxes—information that a simple numeric check can’t validate.</li>
   <li><strong>Legal language:</strong> Certain</div>
-<div class="author-box" style="margin-top:40px;padding:22px;border:1px solid #e2e8f0;border-radius:16px;background:#ffffff;color:#0f172a;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;">
-  <img src="../../author.png" alt="Carl Grant-Acquah" style="width:72px;height:72px;border-radius:999px;object-fit:cover;border:3px solid #eef2ff;flex-shrink:0;" />
+
+
+
+<div class="author-box">
+  <img src="../../author.png" alt="Carl Grant-Acquah" style="width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid rgba(129,140,248,0.45);flex-shrink:0;" />
   <div style="flex:1;min-width:220px;">
-    <div style="font-size:16px;font-weight:700;margin-bottom:4px;">Written by Carl Grant-Acquah</div>
-    <p style="margin:0 0 10px;font-size:14px;color:#475569;line-height:1.5;">Builder of OpenGTM — a local-first, MIT-licensed B2B outbound and AI reply engine. Based in Accra, Ghana. Questions, feedback, or want to collaborate? Connect directly below.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:600;">
-      <a href="mailto:acquahgrantcarl@gmail.com" style="color:#4f46e5;text-decoration:none;">Email</a>
-      <a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener" style="color:#4f46e5;text-decoration:none;">Book a 30-min call</a>
-      <a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener" style="color:#4f46e5;text-decoration:none;">GitHub Repo</a>
-      <a href="../../index.html#waitlist" style="color:#059669;text-decoration:none;">Join Waitlist</a>
+    <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Built by Carl Grant-Acquah</div>
+    <p style="margin:0 0 12px;font-size:14px;color:#94a3b8;line-height:1.55;">Independent builder based in Accra, Ghana. I built OpenGTM so solo founders and small teams can run honest, verifiable B2B outbound and AI reply workflows without hitting a $30 card wall.</p>
+    <div class="ab-links" style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="mailto:acquahgrantcarl@gmail.com">acquahgrantcarl@gmail.com</a>
+      <a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+      <a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">GitHub Repo</a>
+      <a href="../../index.html#waitlist">Join Waitlist</a>
     </div>
   </div>
 </div>
