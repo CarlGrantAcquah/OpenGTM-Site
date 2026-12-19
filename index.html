@@ -465,6 +465,7 @@
 
 </style>
 <link rel="icon" type="image/png" href="favicon.png" />
+<link rel="canonical" href="https://opengtm.online/" />
 </head>
 <body>
 <canvas id="cosmos"></canvas>
@@ -648,9 +649,9 @@
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <a class="btn btn-green" id="paystackBtn" href="https://paystack.shop/pay/supportopengtm" target="_blank" rel="noopener">Support via Paystack</a>
           <a class="btn btn-outline" href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">★ Star on GitHub</a>
-          <a class="btn btn-outline" href="mailto:acquahgrantcarl@gmail.com?subject=Sponsoring%20OpenGTM">Sponsor / Partner</a>
+          <a class="btn btn-outline" href="mailto:carl@opengtm.online?subject=Sponsoring%20OpenGTM">Sponsor / Partner</a>
         </div>
-        <div style="font-size:12.5px;color:var(--muted);margin-top:12px;">For partnerships or sponsorship, email <a href="mailto:acquahgrantcarl@gmail.com" style="text-decoration:underline;color:#c7d2fe;">acquahgrantcarl@gmail.com</a> or <a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener" style="text-decoration:underline;color:#c7d2fe;">book a 30-min call</a>.</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:12px;">For partnerships or sponsorship, email <a href="mailto:carl@opengtm.online" style="text-decoration:underline;color:#c7d2fe;">carl@opengtm.online</a> or <a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener" style="text-decoration:underline;color:#c7d2fe;">book a 30-min call</a>.</div>
       </div>
     </div>
   </section>
@@ -690,7 +691,7 @@
           <h3>Built by Carl Grant-Acquah</h3>
           <p>Independent builder based in Accra, Ghana. I built OpenGTM so solo founders and small teams can run honest, verifiable B2B outbound and reply workflows without hitting a $30 card wall. Reach out directly if you have questions, feedback, or want to collaborate.</p>
           <div class="author-links">
-            <a href="mailto:acquahgrantcarl@gmail.com">acquahgrantcarl@gmail.com</a>
+            <a href="mailto:carl@opengtm.online">carl@opengtm.online</a>
             <a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book a 30-min call</a>
             <a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">GitHub Repo</a>
             <a href="blog/">Read Blog</a>
@@ -709,7 +710,7 @@
       <a href="blog/">Blog</a>
       <a href="#waitlist">Waitlist</a>
       <a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book Call</a>
-      <a href="mailto:acquahgrantcarl@gmail.com">Email</a>
+      <a href="mailto:carl@opengtm.online">Email</a>
     </div>
   </div>
 </footer>
@@ -798,7 +799,7 @@
     if (!email) return;
     if (SHEET_WEBHOOK_URL.includes("PASTE_YOUR")) {
       msg.style.color = "#fbbf24";
-      msg.textContent = "Waitlist endpoint not connected yet — email acquahgrantcarl@gmail.com to join now.";
+      msg.textContent = "Waitlist endpoint not connected yet — email carl@opengtm.online to join now.";
       return;
     }
     try {
@@ -813,7 +814,7 @@
       document.getElementById("wlForm").reset();
     } catch (err) {
       msg.style.color = "#f87171";
-      msg.textContent = "Could not save right now — please email acquahgrantcarl@gmail.com.";
+      msg.textContent = "Could not save right now — please email carl@opengtm.online.";
     }
   });
 </script>
