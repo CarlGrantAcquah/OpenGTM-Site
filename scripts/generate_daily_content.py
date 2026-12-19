@@ -127,7 +127,7 @@ def main():
     topic = TOPICS[day_idx % len(TOPICS)]
     bip_angle = BUILD_IN_PUBLIC_ANGLES[day_idx % len(BUILD_IN_PUBLIC_ANGLES)]
     slug = TODAY + "-" + slugify(topic)
-    site_url = os.environ.get("SITE_BASE_URL", "https://carlgrantacquah.github.io/OpenGTM-Site")
+    site_url = os.environ.get("SITE_BASE_URL", "https://opengtm.online")
     post_url = site_url.rstrip("/") + "/blog/posts/" + slug + ".html"
 
     # LIVE SERP / COMPETITOR / KEYWORD RESEARCH (via Serper)
