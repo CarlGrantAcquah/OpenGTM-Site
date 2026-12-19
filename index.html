@@ -339,6 +339,57 @@
     .stack-card:nth-child(4) { top: 192px !important; z-index: 10 !important; }
   }
 
+
+  /* --- Hero-to-Preview & Demo Shell Mobile Polish --- */
+  @media (max-width: 820px) {
+    .hero-cta {
+      gap: 12px !important;
+      margin-bottom: 34px !important;
+    }
+    .demo-shell {
+      border-radius: 16px !important;
+      margin-top: 4px !important;
+    }
+    .demo-top {
+      padding: 11px 14px !important;
+      font-size: 11px !important;
+      gap: 10px !important;
+    }
+    .demo-top span:nth-child(2) {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      text-align: center;
+    }
+    .demo-top span:nth-child(3) {
+      display: none !important;
+    }
+    .demo-tabs {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+      padding: 12px 14px !important;
+    }
+    .dtab {
+      text-align: center !important;
+      font-size: 12px !important;
+      padding: 8px 10px !important;
+      white-space: nowrap;
+    }
+    .demo-body {
+      padding: 16px 14px !important;
+      min-height: 140px !important;
+    }
+    .mock-row {
+      padding: 11px 13px !important;
+      margin-bottom: 10px !important;
+    }
+    .mock-row:last-child {
+      margin-bottom: 0 !important;
+    }
+  }
+
 </style>
 <link rel="icon" type="image/png" href="favicon.png" />
 </head>
@@ -369,7 +420,7 @@
     <p class="lead">Paste your domain. OpenGTM discovers real operating businesses, extracts verified same-domain emails, sends round-robin from your own mailboxes, suppresses opt-outs automatically, and drafts grounded hot-lead replies with zero invented links.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">Get OpenGTM Free (GitHub)</a>
-      <a class="btn btn-outline" href="#waitlist">Join Free Waitlist</a>
+      <a class="btn btn-outline" href="#waitlist">Join Hosted Waitlist</a>
       <a class="btn btn-outline" href="blog/">Read Daily SEO Blog</a>
     </div>
 
@@ -510,8 +561,8 @@
   <section id="waitlist">
     <div class="wrap dual-grid">
       <div class="panel reveal">
-        <h3>Join the free hosted waitlist</h3>
-        <p>No payment required to join. Drop your email and you&rsquo;ll get an instant welcome note with early access info for the $2 micro-credit hosted OpenGTM beta.</p>
+        <h3>Join the hosted beta waitlist</h3>
+        <p>No payment needed to reserve your spot. When the hosted beta opens, it runs on simple $2 pay-as-you-go micro-credits (or run the MIT repo locally for free).</p>
         <form class="wl-form" id="wlForm">
           <input type="email" id="wlEmail" placeholder="you@company.com" required />
           <button type="submit" class="btn btn-primary">Join Waitlist</button>
