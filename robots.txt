@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://opengtm.online/sitemap.xml
