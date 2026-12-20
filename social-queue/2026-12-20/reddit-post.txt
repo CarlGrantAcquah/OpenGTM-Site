@@ -1,54 +1,44 @@
 **Title:**  
-How DNS MX look‑ups and SMTP verification each impact email bounce rates (and what you can do about it)
-
----
+How DNS MX and SMTP verification differ – practical steps that actually reduce email bounces  
 
 **Post:**  
 
-When I started cleaning our outbound list for a SaaS product, I kept hearing two different recommendations:
+I’ve been cleaning mailing lists for a few years and keep seeing the same confusion: *should I start with a DNS MX lookup or jump straight to an SMTP “RCPT TO” check?*  
 
-1. **Run a DNS MX lookup** on every address first.  
-2. **Do an SMTP “RCPT TO” check** before you hit send.
-
-Both sound reasonable, but they solve different problems. Below is a concise rundown of what each step actually verifies, why it matters for bounce rates, and a practical workflow you can adopt today.
+Both checks have a role, but they catch different problems. Below are the concrete steps that have consistently lowered hard‑bounce rates in the campaigns I manage.
 
 ---
 
-### 1. What the two checks do (and don’t do)
+### 1. Start with a DNS MX lookup for every domain  
 
-| Check | What it validates | Typical bounce type it prevents |
-|-------|-------------------|---------------------------------|
-| **DNS MX lookup** | That the domain has at least one MX record (i.e., a mail server is advertised). | **Hard bounce** – “Domain does not accept mail” (RFC 5321 §5.1). |
-| **SMTP “RCPT TO” verification** | That the specific mailbox exists and is currently accepting mail on the MX host. | **Hard bounce** – “Mailbox not found” (550‑type codes) **and** many **soft bounces** – temporary rejections (450‑type codes). |
+1. Extract the domain from each address (e.g., `example.com`).  
+2. Query its MX records (`dig MX example.com` or use a DNS library).  
+3. **No MX record → the domain can’t receive mail.** Flag or drop the address immediately; it will always hard‑bounce.  
+4. Keep the list of MX hosts – you’ll need it for the next step.
 
-A missing MX record guarantees a hard bounce, but a domain can have MX records and still reject the address (full mailbox, disabled account, etc.). Conversely, a successful MX lookup says nothing about the mailbox itself.
+*Why it matters:* MX records are the first gatekeeper. If they’re missing, the SMTP handshake will never happen, so there’s no point spending time on a later check.
 
 ---
 
-### 2. A minimal, repeatable workflow
+### 2. Perform an SMTP “RCPT TO” verification  
 
-1. **Pull MX records**  
-   ```bash
-   dig MX example.com +short
-   ```  
-   *If the query returns nothing or a null MX (`0 .`), drop the address immediately.*  
+1. Open a TCP connection to the highest‑priority MX host (port 25, or 587/465 if TLS is required).  
+2. Send `EHLO <your‑domain>` and read the server’s capabilities.  
+3. Issue `MAIL FROM:<verification@yourdomain.com>` (use a dedicated, monitored address).  
+4. Send `RCPT TO:<target@example.com>`.  
+5. **Interpret the response:**  
+   * `250` – mailbox exists (good).  
+   * `550` – mailbox does not exist (hard bounce).  
+   * `450/451/452` – temporary failure (soft bounce); schedule a re‑check.  
+6. Close politely with `QUIT`.
 
-2. **SMTP pre‑flight** (no DATA, just RCPT)  
-   ```text
-   CONNECT to mx1.example.com:25
-   EHLO verifier.yourdomain.com
-   MAIL FROM:<verifier@yourdomain.com>
-   RCPT TO:<target@example.com>
-   ```  
-   *Interpret the response:*  
-   * `250` – likely deliverable (accept).  
-   * `550/551/552/553` – hard bounce; remove.  
-   * `450/451/452` – soft bounce; flag for retry or secondary verification.  
+*Why it matters:* This step tells you whether the specific mailbox exists, something MX lookup alone can’t confirm.
 
-3. **Detect catch‑all domains** (optional but useful)  
-   *Send the same RCPT command to a random address (`random1234@example.com`).*  
-   *If the server replies `250`, treat the domain as catch‑all.*  
-   *Mark those contacts as low‑confidence and either (a) send a double‑opt‑in email first, or (b) exclude them from high‑value campaigns.*  
+---
 
-4. **Log and act**  
-   *Store the
+### 3. Detect catch‑all domains and triage soft bounces  
+
+1. After the MX check, test a deliberately invalid address on the same domain (e.g., `nonexistent12345@example.com`).  
+2. If the server replies `250`, the domain is a **catch‑all**.  
+3. Flag catch‑all addresses as “high‑risk” – they pass SMTP but often generate soft bounces later.  
+4. For soft‑bounce responses (`450/451/452`), add the address to a retry queue with exponential back‑off

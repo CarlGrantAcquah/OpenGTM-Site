@@ -1,7 +1,21 @@
-1/ DNS MX lookup is the first gate. If a domain has no MX (or a null MX) it can’t receive mail at all – that’s a guaranteed hard bounce. Run a quick `dig MX example.com` and drop any address lacking a valid MX record.  
+**1/** DNS MX vs SMTP verification – the two checks that actually cut email‑bounce rates. MX lookup tells you if a domain can receive mail; SMTP “RCPT TO” confirms the specific mailbox. Use both, in order.  
 
-2/ SMTP “RCPT TO” pre‑flight confirms the mailbox exists. Open a non‑blocking connection to the MX host, issue `HELO/EHLO`, `MAIL FROM:<verifier@yourdomain.com>` and then `RCPT TO:<target@example.com>`. Keep only addresses that return 250; treat 550‑553 as hard bounces, 450‑452 as soft‑bounce candidates for retry.  
+**2/** **Step 1 – MX validation**  
+- Extract the domain from each address.  
+- Query its MX records (`dig MX example.com`).  
+- No MX → hard‑bounce guarantee. Flag/remove the address immediately and store the MX hosts for the next step.  
 
-3/ Detect catch‑all domains to avoid false positives. After the MX/SMTP checks, probe a random address (e.g., `random1234@example.com`). If the server replies 250, flag the domain as catch‑all and either require a double‑opt‑in or exclude it from high‑value sends.  
+**3/** **Step 2 – SMTP verification**  
+- Connect to the highest‑priority MX host (port 25/587).  
+- Issue `EHLO`, `MAIL FROM:<verify@yourdomain.com>`, then `RCPT TO:<target@example.com>`.  
+- 250 = mailbox exists (keep).  
+- 550 = hard bounce (suppress).  
+- 450/451/452 = soft bounce (retry later).  
+- Test a bogus address on the same domain; a 250 response means a catch‑all – mark as high‑risk.  
 
-4/ Combining MX validation, SMTP verification, and catch‑all filtering consistently drives hard‑bounce rates below 2 % and soft‑bounce rates under 5 %. Details and code snippets: https://opengtm.online/blog/posts/2026-12-20-dns-mx-vs-smtp-verification-what-actually-lowers-bounce-rate.html
+**4/** **Step 3 – Hygiene pipeline**  
+- Log results (mx_status, smtp_status, catch‑all flag).  
+- Suppress hard‑bounce rows; schedule retries for soft‑bounces.  
+- Export the clean list to your ESP and monitor bounce metrics.  
+
+Read the full guide: https://opengtm.online/blog/posts/2026-12-20-dns-mx-vs-smtp-verification-what-actually-lowers-bounce-rate.html

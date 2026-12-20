@@ -1,16 +1,10 @@
-**DNS MX vs. SMTP verification – what actually lowers bounce rate**
+DNS MX vs SMTP verification – which actually lowers bounce rate?  
 
-A simple two‑step filter cuts most hard bounces:
+- **MX lookup** is a cheap first filter: if a domain has no MX record it can’t receive mail, so drop it immediately (hard‑bounce guarantee).  
+- **SMTP RCPT TO** checks the mailbox existence. A 250 response means the address is likely deliverable; 550 is a hard bounce, 450‑452 are soft‑bounce signals that should be retried later.  
+- **Catch‑all detection** (sending RCPT TO to a known‑invalid address) helps flag domains that accept any address but still generate soft bounces.  
+- **Pipeline**: run MX → SMTP → catch‑all → store results, suppress hard bounces, schedule retries for soft bounces, and feed the clean list into your ESP.
 
-1. **MX lookup** – discard any address whose domain has no MX record (or only a null MX). Without an MX the RFC 5321 delivery path is dead, guaranteeing a hard bounce.
-
-2. **SMTP “RCPT TO” probe** – open a non‑blocking connection to the MX host, issue `HELO/EHLO`, `MAIL FROM`, then `RCPT TO:<address>`.  
-   * `250` → mailbox likely reachable.  
-   * `550‑553` → hard bounce (invalid, disabled, full).  
-   * `450‑452` → soft bounce (temporary); flag for retry.
-
-A third, optional step is **catch‑all detection**: test a random address on the same domain; a `250` response marks the domain as catch‑all, so treat its addresses as low‑confidence until they engage.
-
-Together these checks remove the majority of addresses that would generate hard bounces and let you separate temporary soft bounces from permanent failures.  
+Bottom line: MX verification removes impossible targets cheaply; SMTP verification catches most hard bounces; combining both with catch‑all logic gives the lowest bounce rates.
 
 Read the full write‑up: https://opengtm.online/blog/posts/2026-12-20-dns-mx-vs-smtp-verification-what-actually-lowers-bounce-rate.html
