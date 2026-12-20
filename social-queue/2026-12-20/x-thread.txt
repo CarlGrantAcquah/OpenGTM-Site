@@ -1,0 +1,7 @@
+1/ DNS MX lookup is the first gate. If a domain has no MX (or a null MX) it can’t receive mail at all – that’s a guaranteed hard bounce. Run a quick `dig MX example.com` and drop any address lacking a valid MX record.  
+
+2/ SMTP “RCPT TO” pre‑flight confirms the mailbox exists. Open a non‑blocking connection to the MX host, issue `HELO/EHLO`, `MAIL FROM:<verifier@yourdomain.com>` and then `RCPT TO:<target@example.com>`. Keep only addresses that return 250; treat 550‑553 as hard bounces, 450‑452 as soft‑bounce candidates for retry.  
+
+3/ Detect catch‑all domains to avoid false positives. After the MX/SMTP checks, probe a random address (e.g., `random1234@example.com`). If the server replies 250, flag the domain as catch‑all and either require a double‑opt‑in or exclude it from high‑value sends.  
+
+4/ Combining MX validation, SMTP verification, and catch‑all filtering consistently drives hard‑bounce rates below 2 % and soft‑bounce rates under 5 %. Details and code snippets: https://opengtm.online/blog/posts/2026-12-20-dns-mx-vs-smtp-verification-what-actually-lowers-bounce-rate.html

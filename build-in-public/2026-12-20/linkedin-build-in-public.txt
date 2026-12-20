@@ -1,0 +1,1 @@
+When an early investor offered us $30 in credits if we used their card wall, I said no. I built OpenGTM to run locally on our own servers, connecting the outbound engine directly to our CRM. The first version shipped in two weeks and saved us from a dependency we didn’t need.

@@ -1,0 +1,54 @@
+**Title:**  
+How DNS MX look‑ups and SMTP verification each impact email bounce rates (and what you can do about it)
+
+---
+
+**Post:**  
+
+When I started cleaning our outbound list for a SaaS product, I kept hearing two different recommendations:
+
+1. **Run a DNS MX lookup** on every address first.  
+2. **Do an SMTP “RCPT TO” check** before you hit send.
+
+Both sound reasonable, but they solve different problems. Below is a concise rundown of what each step actually verifies, why it matters for bounce rates, and a practical workflow you can adopt today.
+
+---
+
+### 1. What the two checks do (and don’t do)
+
+| Check | What it validates | Typical bounce type it prevents |
+|-------|-------------------|---------------------------------|
+| **DNS MX lookup** | That the domain has at least one MX record (i.e., a mail server is advertised). | **Hard bounce** – “Domain does not accept mail” (RFC 5321 §5.1). |
+| **SMTP “RCPT TO” verification** | That the specific mailbox exists and is currently accepting mail on the MX host. | **Hard bounce** – “Mailbox not found” (550‑type codes) **and** many **soft bounces** – temporary rejections (450‑type codes). |
+
+A missing MX record guarantees a hard bounce, but a domain can have MX records and still reject the address (full mailbox, disabled account, etc.). Conversely, a successful MX lookup says nothing about the mailbox itself.
+
+---
+
+### 2. A minimal, repeatable workflow
+
+1. **Pull MX records**  
+   ```bash
+   dig MX example.com +short
+   ```  
+   *If the query returns nothing or a null MX (`0 .`), drop the address immediately.*  
+
+2. **SMTP pre‑flight** (no DATA, just RCPT)  
+   ```text
+   CONNECT to mx1.example.com:25
+   EHLO verifier.yourdomain.com
+   MAIL FROM:<verifier@yourdomain.com>
+   RCPT TO:<target@example.com>
+   ```  
+   *Interpret the response:*  
+   * `250` – likely deliverable (accept).  
+   * `550/551/552/553` – hard bounce; remove.  
+   * `450/451/452` – soft bounce; flag for retry or secondary verification.  
+
+3. **Detect catch‑all domains** (optional but useful)  
+   *Send the same RCPT command to a random address (`random1234@example.com`).*  
+   *If the server replies `250`, treat the domain as catch‑all.*  
+   *Mark those contacts as low‑confidence and either (a) send a double‑opt‑in email first, or (b) exclude them from high‑value campaigns.*  
+
+4. **Log and act**  
+   *Store the

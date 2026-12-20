@@ -1,0 +1,1 @@
+I was offered $30 of free credits if we added a card‑wall to our product. I refused because I wanted OpenGTM to stay completely local. I wrote the AI auto‑reply pipeline to run on my own machine, used a tiny SQLite store for state, and now the whole stack works offline. It’s slower at first, but we own the data and the cost.

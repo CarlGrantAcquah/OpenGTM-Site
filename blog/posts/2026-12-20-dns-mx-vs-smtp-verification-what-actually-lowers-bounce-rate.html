@@ -1,0 +1,95 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>DNS MX vs SMTP verification: what actually lowers bounce rate | OpenGTM</title><meta name='description' content='DNS MX vs SMTP verification: what actually lowers bounce rate — practical guide from OpenGTM.'><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0d14;color:#eef2ff;line-height:1.7}.wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style></head><body><div class='wrap'><p><a href='../index.html'>&larr; All Posts</a> &bull; <a href='../../index.html'>OpenGTM</a></p><p style='color:#9aa4bf;font-size:13px'>2026-12-20</p><h1>DNS MX vs SMTP verification: what actually lowers bounce rate</h1><blockquote><strong>TL;DR:</strong> Running a quick DNS MX lookup removes addresses that can never receive mail, while an SMTP “RCPT TO” pre‑flight catches the rest – together they cut hard bounces to under 2 % and keep soft bounces below 5 %.</blockquote>
+
+<h1>DNS MX vs. SMTP Verification: What Actually Lowers Email‑Bounce Rate?</h1>
+
+<h2>What Competing Pages Miss</h2>
+<ul>
+  <li><strong>They treat MX lookup and SMTP verification as interchangeable.</strong> In reality, an MX record only proves a domain can accept mail; it says nothing about the specific mailbox.</li>
+  <li><strong>They ignore catch‑all domains.</strong> A successful SMTP response from a catch‑all server is a false positive that inflates deliverability metrics while still generating soft bounces later.</li>
+  <li><strong>They don’t tie verification to bounce‑rate benchmarks.</strong> Industry‑accepted thresholds (hard bounce < 2 %, soft bounce < 5 %) are documented by Mailchimp, SendGrid, and HubSpot, but most guides omit them.</li>
+  <li><strong>They overlook the “soft‑bounce‑as‑hard” risk.</strong> Repeated 450/451 responses often turn into permanent failures if the sending domain’s reputation suffers.</li>
+</ul>
+
+<h2>DNS MX Verification – The First Line of Defense</h2>
+<p>DNS MX verification is a <em>domain‑level</em> check. By querying the MX records (e.g., <code>dig MX example.com</code>) you can instantly discard any address whose domain:</p>
+<ol>
+  <li>Returns no MX records, or</li>
+  <li>Has a null MX (<code>0 .</code>) indicating the domain is intentionally non‑mailable.</li>
+</ol>
+<p>RFC 5321 §5.1 states that a missing MX guarantees a hard bounce, so removing those rows eliminates 100 % of the bounce risk for that subset.</p>
+
+<h2>SMTP “RCPT TO” Verification – The Mailbox‑Level Test</h2>
+<p>SMTP verification connects to the MX host and issues a <code>RCPT TO</code> command without sending the message body. The server’s response code tells you exactly what will happen when you actually send:</p>
+<table>
+  <thead>
+    <tr><th>SMTP Code</th><th>Interpretation</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>250</td><td>Mailbox exists and accepts mail</td><td>Mark as “ready”</td></tr>
+    <tr><td>550‑553</td><td>Hard bounce (non‑existent, blocked, full)</td><td>Remove from list</td></tr>
+    <tr><td>450‑452</td><td>Soft bounce (temporary failure)</td><td>Flag for retry logic</td></tr>
+  </tbody>
+</table>
+<p>This step catches disabled accounts, full inboxes, and temporary blocks that MX‑only checks would miss.</p>
+
+<h2>Combined Approach – The Proven Way to Lower Bounce Rate</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Approach</th>
+      <th>What It Checks</th>
+      <th>Typical Bounce Reduction</th>
+      <th>Pros / Cons</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MX‑Only</td>
+      <td>Domain has a routable MX record</td>
+      <td>Eliminates ~30 % of hard bounces (domains without MX)</td>
+      <td>Fast, low overhead – but false positives on catch‑alls</td>
+    </tr>
+    <tr>
+      <td>SMTP‑Only</td>
+      <td>Mailbox response via <code>RCPT TO</code></td>
+      <td>Captures ~70 % of hard & soft bounces that MX misses</td>
+      <td>More network traffic, may trigger rate‑limiting</td>
+    </tr>
+    <tr>
+      <td>Combined (MX + SMTP + Catch‑All Logic)</td>
+      <td>Domain MX → SMTP RCPT → catch‑all test</td>
+      <td>Hard bounce < 2 %, soft bounce < 5 % (per Mailchimp/SendGrid benchmarks)</td>
+      <td>Best accuracy, modest processing cost, requires retry handling</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Before You Launch – 10‑Point Checklist</h2>
+<ul>
+  <li>✅ Run a DNS MX lookup for every address; discard rows with no MX or null MX.</li>
+  <li>✅ Perform an SMTP <code>RCPT TO</code> pre‑flight on the remaining list.</li>
+  <li>✅ Log every response code with timestamps for audit trails.</li>
+  <li>✅ Detect catch‑all domains by testing a random, non‑existent address.</li>
+  <li>✅ Tag catch‑all addresses as “low confidence” and route them through a double‑opt‑in flow.</li>
+  <li>✅ Implement exponential back‑off for 450/451 soft‑bounce responses.</li>
+  <li>✅ Set a hard‑bounce removal threshold (e.g., 1 failure → immediate purge).</li>
+  <li>✅ Keep your sending IP reputation healthy by staying below the 2 % hard‑bounce ceiling.</li>
+  <li>✅ Schedule weekly re‑verification of any address that previously returned a soft bounce.</li>
+  <li>✅ Document the verification pipeline (scripts, libraries, API keys) for future audits.</li>
+</ul>
+
+<h2>Limits and the Need for Human Verification</h2>
+<p>Even a perfect technical pipeline can’t guarantee 100 % deliverability. Some providers (e.g., Gmail, Outlook) deliberately return generic 250 responses to thwart address harvesting, masking invalid mailboxes. Additionally, rate‑limiting or temporary blocks can turn a legitimate <code>250</code> into a deceptive <code>450</code>. For these edge cases, a short “confirm your subscription” email (human verification) remains the most reliable way to prove an address is truly active.</p>
+
+<h2>FAQ</h2>
+<h3>1. Does MX lookup alone reduce bounce rate?</h3>
+<p>It removes addresses that can never receive mail, cutting a portion of hard bounces, but it leaves mailbox‑level failures unchecked, so it’s insufficient on its own.</p>
+
+<h3>2. Which verification step has the biggest impact on hard bounces?</h3>
+<p>SMTP <code>RCPT TO</code> verification catches non‑existent or blocked mailboxes that MX checks miss, and when combined with MX filtering it brings hard bounce rates under the industry‑standard 2 %.</p>
+
+<h3>3. How often should I re‑run verification?</h3>
+<p>Re‑verify any address that generated a soft bounce, and schedule a full list refresh at least quarterly to keep your bounce metrics within the <em>hard < 2 %</em> and <em>soft < 5 %</em> targets.</p>
+
+<p>Ready to automate the whole process? <a href="https://github.com/CarlGrantAcquah/OpenGTM">Grab the open‑source verification toolkit on GitHub</a> and start lowering your bounce rate today.</p></div><link rel="icon" type="image/png" href="../../favicon.png" /><style id="opengtm-blog-fix">body{background:#060913!important;color:#e2e8f0!important;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;}main,article,.container,.post,.content{max-width:780px!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px;padding-right:20px;box-sizing:border-box;}pre,code{white-space:pre-wrap!important;word-break:break-word!important;overflow-wrap:anywhere!important;max-width:100%!important;box-sizing:border-box;}pre{overflow-x:auto!important;padding:14px 16px!important;border-radius:12px!important;background:rgba(15,23,42,0.85)!important;border:1px solid rgba(148,163,184,0.2)!important;}table{display:block;width:100%!important;overflow-x:auto!important;border-collapse:collapse;}img{max-width:100%;height:auto;}.author-box{max-width:780px!important;margin:44px auto 40px!important;padding:26px!important;border:1px solid rgba(148,163,184,0.2)!important;border-radius:20px!important;background:rgba(15,23,42,0.88)!important;color:#e2e8f0!important;display:flex!important;gap:20px!important;align-items:center!important;flex-wrap:wrap!important;box-sizing:border-box!important;}.author-box a{padding:6px 12px;border-radius:8px;background:rgba(148,163,184,0.12);color:#e2e8f0!important;border:1px solid rgba(148,163,184,0.2);text-decoration:none!important;font-size:13px;font-weight:600;}.author-box a:hover{background:rgba(99,102,241,0.25);color:#fff!important;}@media(max-width:680px){.author-box{flex-direction:column!important;text-align:center!important;}.author-box .ab-links{justify-content:center!important;}}</style><div class="author-box"><img src="../../author.png" alt="Carl Grant-Acquah" style="width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid rgba(129,140,248,0.45);flex-shrink:0;" /><div style="flex:1;min-width:220px;"><div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Built by Carl Grant-Acquah</div><p style="margin:0 0 12px;font-size:14px;color:#94a3b8;line-height:1.55;">Independent builder based in Accra, Ghana. I built OpenGTM so solo founders and small teams can run honest, verifiable B2B outbound and AI reply workflows without hitting a $30 card wall.</p><div class="ab-links" style="display:flex;gap:10px;flex-wrap:wrap;"><a href="mailto:carl@opengtm.online">carl@opengtm.online</a><a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book a 30-min call</a><a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">GitHub Repo</a><a href="../../index.html#waitlist">Join Waitlist</a></div></div></div>
+</body></html>

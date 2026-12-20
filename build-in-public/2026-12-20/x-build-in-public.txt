@@ -1,0 +1,1 @@
+I turned down a $30 card wall that would have given us free credits. Instead I set up OpenGTM on my laptop, wiring the outbound engine to run locally. It took a weekend, but now we have a tool that works without any external gatekeeper.

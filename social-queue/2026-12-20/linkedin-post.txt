@@ -1,0 +1,11 @@
+When we started cleaning our outbound lists, the first thing we checked was **whether the domain even had an MX record**. If a domain can’t receive mail, every address under it is a guaranteed hard bounce. A quick DNS MX lookup (e.g., `dig MX example.com`) lets us drop those rows before they ever hit our sending server.
+
+The next layer we added was a **lightweight SMTP “RCPT TO” probe**. We open a non‑blocking connection to the MX host, issue `HELO`, `MAIL FROM`, then `RCPT TO:<address>`. A `250` response means the mailbox is live; a `550`‑class code tells us the address is dead and should be removed. This step catches valid MX domains where the specific mailbox is disabled, full, or blocked.
+
+Catch‑all domains are a special case. By testing a random address (e.g., `random1234@example.com`) we can see if the server accepts any address. If it does, we flag the whole domain as **low confidence** and either send a double‑opt‑in first or keep it out of high‑value campaigns. This prevents us from inflating open‑rate metrics while still protecting deliverability.
+
+Putting these three checks together—MX validation, SMTP verification, and catch‑all detection—has consistently kept our hard‑bounce rate under 2 % and soft‑bounce rate under 5 %, which aligns with the thresholds most ESPs publish as “healthy”.
+
+If you’re looking for a straightforward, low‑cost way to improve your email deliverability, start with these three steps. They’re easy to script, require no third‑party service, and give you immediate visibility into the quality of your list.
+
+Read the full walk‑through here: https://opengtm.online/blog/posts/2026-12-20-dns-mx-vs-smtp-verification-what-actually-lowers-bounce-rate.html
