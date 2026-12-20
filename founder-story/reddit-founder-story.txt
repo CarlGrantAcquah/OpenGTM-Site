@@ -1,0 +1,18 @@
+Title: I hit a $30 card wall testing an AI outbound tool, so I built an open-source local-first alternative (MIT)
+
+Hey everyone,
+
+Recently I wanted to test a paid AI outbound tool (Explee) for a small B2B campaign. Before I could even send one real test email, it required putting a card behind a $30 minimum wall.
+
+Instead of paying for another black-box SaaS just to test outbound, I built OpenGTM from Accra, Ghana — a local-first Python + SQLite tool (MIT license) that runs on your own laptop with your own API keys and mailboxes.
+
+What it does today:
+- Repeat-until-target company discovery + real same-domain email extraction + DNS MX/SMTP verification (tested at 50/50 verified leads on Wave 1)
+- Round-robin sending across your own SMTP mailboxes with daily cap guards & Day-5 follow-ups
+- Header-first IMAP reply watcher that auto-suppresses natural-language opt-outs ("please remove me") and 550 hard bounces
+- Resource Vault for 1-click grounded AI replies (flags missing booking links, pricing, or demos instead of hallucinating URLs)
+
+Repo (MIT, free to run locally): https://github.com/CarlGrantAcquah/OpenGTM
+Site & daily SEO notes: https://opengtm.online/
+
+Happy to answer any technical questions or hear what you would change.

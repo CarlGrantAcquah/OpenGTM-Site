@@ -25,6 +25,6 @@ jobs:
         run: |
           git config user.name "opengtm-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add blog/ social-queue/ build-in-public/
+          git add sitemap.xml blog/ social-queue/ build-in-public/
           git diff --cached --quiet || git commit -m "chore: daily blog + social + build-in-public pack"
           git push
