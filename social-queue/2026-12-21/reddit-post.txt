@@ -1,0 +1,75 @@
+**Title:**  
+Day‑5 cold‑email follow‑up: a low‑pressure template that actually gets replies  
+
+---  
+
+**Post:**  
+
+I’ve been tweaking my outbound cadence for a while and found that the “Day‑5 follow‑up” is a sweet spot – it’s late enough for the prospect to have processed the first email, but early enough that the conversation is still fresh. Below are the concrete pieces that have consistently helped me get replies without feeling pushy.  
+
+---
+
+### 1. Keep the reminder razor‑thin  
+
+> *Goal:* Re‑establish context in one sentence so the prospect doesn’t have to dig through their inbox.  
+
+**Copy‑ready line:**  
+```
+Hi [FirstName], just circling back on my note from last week about [brief value prop].
+```  
+
+Why it works: Most of the top‑ranking guides stress a short reminder; a single sentence avoids “cold‑call fatigue” and signals respect for the reader’s time.  
+
+---
+
+### 2. Add a micro‑value nugget  
+
+> *Goal:* Give the prospect something new that isn’t a sales pitch.  
+
+**Copy‑ready line (example):**  
+```
+Did you know that 73 % of [industry] teams cut onboarding time by 30 % after adopting [your solution]?
+```  
+
+A fresh statistic, a quick tip, or a link to a relevant case study shows you’re trying to help, not just sell.  
+
+---
+
+### 3. Use a low‑commitment CTA  
+
+> *Goal:* Make it easy for the prospect to say “yes,” “no,” or “later.”  
+
+**Copy‑ready line:**  
+```
+Would a 15‑minute call next Tuesday or Thursday work for you? If now isn’t the right time, just reply “not now” and I’ll check back later.
+```  
+
+Giving a “no” or “later” option paradoxically raises reply rates – the prospect feels in control and is more likely to respond.  
+
+---
+
+### 4. End with a soft, credibility‑based signature  
+
+> *Goal:* Provide social proof without a hard sell.  
+
+**Copy‑ready line:**  
+```
+Best,
+[Your Name] – Head of Growth @ [Company]
+Helping X companies like [Notable Client] achieve Y.
+```  
+
+A single line of credibility (title + a well‑known client) reinforces relevance while keeping the email focused on one clear ask.  
+
+---
+
+### 5. Formatting & length  
+
+* Keep the whole email under 120 words (≈ 2‑3 short paragraphs).  
+* Use line breaks or bullet points for readability on mobile.  
+
+---
+
+### What I’ve seen in the wild  
+
+*Many articles
