@@ -1,0 +1,38 @@
+**Title:** How we automated unsubscribe detection with NLP to keep our sender reputation intact  
+
+**Post:**  
+
+When we started scaling outbound email campaigns we hit a familiar wall: every “reply‑to” mailbox eventually filled with unsubscribe requests that were hidden in normal conversations, forwarded threads, or plain‑text replies. Manually scanning them was impossible, and missing even a few opt‑outs started hurting our IP reputation and deliverability.
+
+Below are the concrete steps we took to build a fully automated, low‑maintenance pipeline that flags unsubscribe intent using natural‑language processing (NLP) and then safely suppresses the address. The approach is deliberately lightweight—no heavy‑duty ML infrastructure, just a few open‑source tools you can spin up on a modest server.
+
+---
+
+### 1. Centralise every inbound reply  
+
+1. **Dedicated mailbox** – All outbound emails use a single `reply@yourdomain.com` address.  
+2. **Fetcher** – A small script (Python `imaplib`, Node `mailparser`, or a service like Mailgun inbound routes) pulls every incoming message into a queue (AWS SQS, RabbitMQ, or even a simple Redis list).  
+3. **Persist raw payload** – Store the full MIME content plus metadata (From, Subject, Message‑ID, Received‑Date) in a relational table. This gives you an audit trail and makes debugging easier later.
+
+> *Why:* If a reply lands anywhere else it never gets processed, creating blind spots for opt‑outs.
+
+---
+
+### 2. Clean the email body before feeding it to any model  
+
+* Strip HTML tags (`BeautifulSoup` or `html2text`).  
+* Remove quoted text using heuristics (`> ` lines, “On … wrote:” patterns).  
+* Normalise case, expand contractions (`can’t → cannot`), and tokenise with spaCy (or any language‑agnostic tokenizer).  
+* Keep the cleaned version alongside the raw one for compliance logs.
+
+> *Why:* Signatures, previous threads, and HTML markup add noise that can cause false negatives.
+
+---
+
+### 3. Detect opt‑out intent with a hybrid rule‑plus‑model approach  
+
+1. **Rule baseline** – Compile a dictionary of ~30 common unsubscribe phrases (e.g., “unsubscribe”, “remove me”, “stop emailing”, plus multilingual equivalents).  
+2. **Fine‑tune a small transformer** – Use `distilbert-base-uncased` from Hugging Face and train it on a modest in‑house dataset (≈500–1 000 manually labelled replies).  
+3. **Inference logic** – For each cleaned reply:  
+   * If a rule matches → flag immediately.  
+   * Else run the model; if confidence > 0

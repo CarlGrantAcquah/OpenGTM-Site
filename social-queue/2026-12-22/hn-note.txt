@@ -1,0 +1,10 @@
+Natural‑language unsubscribe detection is a simple pipeline you can add to any outbound‑email stack:
+
+1. **Collect inbound replies** – funnel all reply‑to addresses into a single mailbox and push each raw MIME message into a queue (e.g., SQS, RabbitMQ).  
+2. **Clean the payload** – strip HTML, drop quoted threads, normalize case, and tokenise with a library like spaCy.  
+3. **Detect opt‑out intent** – start with a dictionary of ~30 common unsubscribe phrases, then run a lightweight model (e.g., a fine‑tuned DistilBERT) on the cleaned text. Flag a message if a rule matches or the model’s confidence exceeds a set threshold (≈0.85).  
+4. **Enforce suppression** – automatically add the sender’s address to a central suppression list (Redis/DynamoDB) and ensure all future campaigns query it before sending.
+
+The result is real‑time, automated handling of unsubscribe requests, which keeps your IP reputation clean and satisfies CAN‑SPAM/GDPR requirements without manual triage.
+
+Read the full write‑up: https://opengtm.online/blog/posts/2026-12-22-natural-language-unsubscribe-detection-protecting-sender-rep.html

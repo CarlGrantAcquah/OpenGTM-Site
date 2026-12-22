@@ -1,0 +1,12 @@
+**1/** Natural‑language unsubscribe detection lets you spot opt‑out requests hidden in reply emails (plain text, forwards, quoted threads). Catching them early protects your IP reputation and keeps you compliant.  
+
+**2/** **Capture & clean inbound replies**  
+- Route all replies to a dedicated mailbox and pull them into a queue (IMAP → SQS/RabbitMQ).  
+- Strip HTML, remove quoted text, normalise case, and tokenise (e.g., spaCy). Store the cleaned body for audit.  
+
+**3/** **Detect intent & act**  
+- Start with a rule list of ~30 common opt‑out phrases (multilingual).  
+- Fine‑tune a lightweight transformer (e.g., distilbert) on 500‑1 000 labelled replies. Flag a message if a rule matches **or** model confidence > 0.85.  
+- Immediately add the address to a suppression list (Redis/DynamoDB) and halt future sends.  
+
+**4/** Automate the whole loop (queue → preprocess → NLP → suppression) to keep your sender reputation clean without manual triage. Details & code snippets: https://opengtm.online/blog/posts/2026-12-22-natural-language-unsubscribe-detection-protecting-sender-rep.html

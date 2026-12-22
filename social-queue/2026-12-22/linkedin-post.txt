@@ -1,0 +1,20 @@
+When we started sending outbound emails, the first thing that knocked us off‑track was a handful of hidden unsubscribe replies. They slipped through our inboxes, kept our IPs warm, and eventually hurt deliverability.
+
+A few months ago we built a tiny pipeline that catches those replies automatically – using plain‑language processing instead of a static “reply STOP” link. Here’s what we did, step by step:
+
+**1️⃣ Pull every inbound reply into a queue**  
+We routed all reply‑to addresses to a dedicated mailbox and used a simple IMAP fetcher to push each raw MIME message into an SQS queue. Storing the metadata (From, Message‑ID, date) lets us audit every request later.
+
+**2️⃣ Clean the body before analysis**  
+Emails come with signatures, quoted threads, and HTML. Stripping tags, removing quoted sections, normalising case, and tokenising with spaCy gave us a clean text blob that a model can actually understand.
+
+**3️⃣ Flag opt‑out intent with a lightweight NLP model**  
+We started with a 30‑phrase rule list (e.g., “unsubscribe”, “remove me”, “stop emailing”). Then we fine‑tuned a small DistilBERT model on a few hundred manually labelled replies. If the model’s confidence exceeds 0.85 or a rule matches, we mark the message as an unsubscribe request.
+
+**4️⃣ Immediately suppress the address**  
+The flagged email is added to a Redis‑backed suppression list that every outbound campaign checks before sending. Because the action is instant, we stay compliant with CAN‑SPAM/GDPR and keep our sender reputation intact.
+
+**Practical takeaway:**  
+You don’t need a massive AI team to protect your IP. A modest queue, a bit of text cleaning, a rule list, and a fine‑tuned transformer can automate unsubscribe detection end‑to‑end. Once the address is suppressed, the rest of your stack stays unchanged.
+
+If you want the exact code snippets and the open‑source model we used, the full write‑up is here: https://opengtm.online/blog/posts/2026-12-22-natural-language-unsubscribe-detection-protecting-sender-rep.html

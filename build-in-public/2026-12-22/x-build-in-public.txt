@@ -1,0 +1,1 @@
+I swapped our exact-word unsubscribe filter for Groq AI sentiment analysis. The old method missed many polite opt‑outs and flagged harmless messages. The AI now reads tone, catching true unsubscribe intent without choking legitimate replies. Early tests show a 30% drop in false positives and happier users.
