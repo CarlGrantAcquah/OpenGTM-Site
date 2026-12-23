@@ -3,23 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OpenGTM — Local-First MIT B2B Outbound & 1-Click AI Replies</title>
-  <meta name="description" content="Official site for OpenGTM (opengtm.online) — a local-first, MIT-licensed B2B outbound engine built in Python and SQLite with MX/SMTP verification and grounded AI replies." />
+  <title>OpenGTM — Official Guide to the Local-First MIT Outbound Engine</title>
+  <meta name="description" content="The complete guide to OpenGTM (opengtm.online), an MIT-licensed local-first B2B outbound, MX/SMTP verification, and 1-click AI reply engine built in Python and SQLite." />
   <link rel="canonical" href="https://opengtm.online/opengtm/" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <style>
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#060913; color:#e5e7eb; line-height:1.65; }
-    .wrap { max-width:780px; margin:0 auto; padding:48px 20px 72px; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#060913; color:#e5e7eb; line-height:1.72; }
+    .wrap { max-width:780px; margin:0 auto; padding:42px 20px 80px; }
     nav a { color:#94a3b8; text-decoration:none; font-size:14px; margin-right:16px; }
     nav a:hover { color:#fff; }
-    h1 { font-size:clamp(28px,5vw,42px); line-height:1.15; margin:28px 0 14px; color:#fff; }
-    p.lead { font-size:18px; color:#cbd5e1; margin:0 0 24px; }
-    .card { background:rgba(15,23,42,.82); border:1px solid rgba(148,163,184,.2); border-radius:14px; padding:24px; margin:24px 0; }
-    ul { margin:0; padding-left:20px; }
-    li { margin:10px 0; color:#e2e8f0; }
-    .cta { display:inline-block; background:#7c3aed; color:#fff; text-decoration:none; font-weight:700; padding:12px 20px; border-radius:10px; margin:8px 10px 0 0; }
+    h1 { font-size:clamp(28px,5vw,40px); line-height:1.18; margin:26px 0 10px; color:#fff; }
+    .meta { color:#94a3b8; font-size:13px; margin-bottom:28px; }
+    h2 { font-size:24px; color:#fff; margin:34px 0 12px; line-height:1.25; }
+    p, li { color:#cbd5e1; font-size:16px; }
+    ul, ol { padding-left:22px; }
+    li { margin:8px 0; }
+    a { color:#a78bfa; }
+    pre { background:#0f172a; border:1px solid rgba(148,163,184,.2); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:14px; color:#e2e8f0; }
+    code { background:#0f172a; padding:2px 6px; border-radius:5px; font-size:14px; color:#e2e8f0; }
+    table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; display:block; overflow-x:auto; }
+    th, td { border:1px solid rgba(148,163,184,.2); padding:10px 12px; text-align:left; }
+    th { background:#0f172a; color:#fff; }
+    .author-box { margin-top:44px; padding:20px; border:1px solid rgba(148,163,184,.2); border-radius:14px; background:rgba(15,23,42,.75); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+    .author-box img { width:56px; height:56px; border-radius:50%; object-fit:cover; }
+    .author-box strong { color:#fff; display:block; }
+    .author-box p { margin:4px 0 0; font-size:14px; color:#94a3b8; }
+    .cta { display:inline-block; background:#7c3aed; color:#fff; text-decoration:none; font-weight:700; padding:12px 20px; border-radius:10px; margin:16px 10px 0 0; }
     .cta.alt { background:transparent; border:1px solid rgba(148,163,184,.35); }
-    footer { margin-top:42px; font-size:13px; color:#64748b; }
   </style>
 </head>
 <body>
@@ -29,21 +39,44 @@
       <a href="/blog/">Blog</a>
       <a href="https://github.com/CarlGrantAcquah/OpenGTM">GitHub (MIT)</a>
     </nav>
-    <h1>OpenGTM</h1>
-    <p class="lead"><strong>OpenGTM (opengtm.online)</strong> is a free, open-source (MIT) B2B outbound and 1-click AI reply engine built by Carl Grant-Acquah in Accra, Ghana. Run it locally with zero credit-card wall.</p>
-    <div class="card">
-      <ul>
-        <li><strong>100% local-first &amp; MIT licensed:</strong> Python + SQLite backend with full source code on GitHub.</li>
-        <li><strong>No $30 card wall:</strong> bring your own API keys and Gmail/SMTP mailboxes to test real campaigns immediately.</li>
-        <li><strong>Built-in safety rails:</strong> daily sending caps, duplicate-send guards, and automatic 550 bounce/opt-out suppression.</li>
-        <li><strong>Hosted beta waitlist:</strong> optional managed option for teams who prefer not to self-host keys.</li>
-      </ul>
-    </div>
+    <h1>OpenGTM: What It Is, How It Works, and How It Differs</h1>
+    <div class="meta">Updated 2026-12-23 · By Carl Grant-Acquah · OpenGTM</div>
+    
+<p><strong>OpenGTM</strong> (hosted at <a href="https://opengtm.online/">opengtm.online</a>) is a free, open-source (MIT) B2B outbound and AI reply engine built by Carl Grant-Acquah in Accra, Ghana. If you searched for “OpenGTM,” note that several unrelated projects share similar names—this page explains the local-first Python + SQLite outbound tool at <strong>opengtm.online</strong>.</p>
+
+<h2>Why OpenGTM Was Built</h2>
+<p>OpenGTM started after hitting a $30 credit-card wall just to send a single real test email on a paid AI outbound tool. Solo founders and small agencies needed a simple way to verify leads, protect inbox health, and test real B2B campaigns locally without renting another black-box subscription.</p>
+
+<h2>The 4-Stage OpenGTM Pipeline</h2>
+<ol>
+  <li><strong>Discover:</strong> analyzes your website URL (preserving exact URL paths and stripping navigation/CSS noise) and finds real operating businesses matching your offer.</li>
+  <li><strong>Verify Emails:</strong> extracts same-domain emails and runs DNS MX + SMTP checks before any lead enters a send queue.</li>
+  <li><strong>Round-Robin Send:</strong> rotates campaigns across your own Gmail/SMTP accounts with configurable per-inbox daily caps and duplicate-send guards.</li>
+  <li><strong>1-Click AI Reply &amp; Suppression:</strong> polls IMAP replies, strips quoted history, auto-suppresses unsubscribes and <code>550</code> hard bounces, and drafts grounded replies using your local Resource Vault (pricing, demo URL, booking link).</li>
+</ol>
+
+<h2>Key Technical Details</h2>
+<ul>
+  <li><strong>Stack:</strong> Python 3 + SQLite + lightweight local web UI (<code>localhost:4317</code>).</li>
+  <li><strong>License:</strong> MIT — inspect, fork, and modify freely on <a href="https://github.com/CarlGrantAcquah/OpenGTM">GitHub</a>.</li>
+  <li><strong>Privacy:</strong> your leads, suppression list, and campaign history stay inside your own local SQLite file.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Is OpenGTM really free to run?</strong> Yes—the repository is MIT-licensed. You only bring your own search/LLM keys and SMTP accounts (free tiers work for small tests).</p>
+<p><strong>How is opengtm.online different from other OpenGTM projects?</strong> <code>opengtm.online</code> is specifically the local-first Python + SQLite outbound and AI reply engine with round-robin Gmail caps and grounded Resource Vault replies.</p>
+
     <div>
-      <a class="cta" href="https://github.com/CarlGrantAcquah/OpenGTM">Get OpenGTM Free on GitHub</a>
-      <a class="cta alt" href="/blog/">Read the Daily GTM Blog</a>
+      <a class="cta" href="https://github.com/CarlGrantAcquah/OpenGTM">Clone OpenGTM on GitHub (MIT)</a>
+      <a class="cta alt" href="/blog/">More GTM Guides</a>
     </div>
-    <footer>OpenGTM · Built by Carl Grant-Acquah · Contact: <a style="color:#94a3b8" href="mailto:carl@opengtm.online">carl@opengtm.online</a></footer>
+    <div class="author-box">
+      <img src="/author.png" alt="Carl Grant-Acquah" />
+      <div>
+        <strong>Carl Grant-Acquah</strong>
+        <p>Creator of OpenGTM (MIT, local-first B2B outbound &amp; AI reply engine). Building practical, low-cost GTM tools from Accra, Ghana. Contact: <a href="mailto:carl@opengtm.online">carl@opengtm.online</a></p>
+      </div>
+    </div>
   </div>
 </body>
 </html>

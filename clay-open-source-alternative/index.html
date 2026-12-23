@@ -3,23 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Clay Open Source Alternative — OpenGTM (Local-First, MIT)</title>
-  <meta name="description" content="Looking for a Clay open source alternative? OpenGTM is a local-first MIT B2B outbound, MX/SMTP email verification, and 1-click AI reply engine running on Python and SQLite." />
+  <title>Clay Open Source Alternative: Run Local B2B Outbound Free (OpenGTM)</title>
+  <meta name="description" content="A practical guide to using OpenGTM as a Clay open source alternative—Python + SQLite, local email verification, round-robin sending, and grounded AI replies." />
   <link rel="canonical" href="https://opengtm.online/clay-open-source-alternative/" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <style>
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#060913; color:#e5e7eb; line-height:1.65; }
-    .wrap { max-width:780px; margin:0 auto; padding:48px 20px 72px; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#060913; color:#e5e7eb; line-height:1.72; }
+    .wrap { max-width:780px; margin:0 auto; padding:42px 20px 80px; }
     nav a { color:#94a3b8; text-decoration:none; font-size:14px; margin-right:16px; }
     nav a:hover { color:#fff; }
-    h1 { font-size:clamp(28px,5vw,42px); line-height:1.15; margin:28px 0 14px; color:#fff; }
-    p.lead { font-size:18px; color:#cbd5e1; margin:0 0 24px; }
-    .card { background:rgba(15,23,42,.82); border:1px solid rgba(148,163,184,.2); border-radius:14px; padding:24px; margin:24px 0; }
-    ul { margin:0; padding-left:20px; }
-    li { margin:10px 0; color:#e2e8f0; }
-    .cta { display:inline-block; background:#7c3aed; color:#fff; text-decoration:none; font-weight:700; padding:12px 20px; border-radius:10px; margin:8px 10px 0 0; }
+    h1 { font-size:clamp(28px,5vw,40px); line-height:1.18; margin:26px 0 10px; color:#fff; }
+    .meta { color:#94a3b8; font-size:13px; margin-bottom:28px; }
+    h2 { font-size:24px; color:#fff; margin:34px 0 12px; line-height:1.25; }
+    p, li { color:#cbd5e1; font-size:16px; }
+    ul, ol { padding-left:22px; }
+    li { margin:8px 0; }
+    a { color:#a78bfa; }
+    pre { background:#0f172a; border:1px solid rgba(148,163,184,.2); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:14px; color:#e2e8f0; }
+    code { background:#0f172a; padding:2px 6px; border-radius:5px; font-size:14px; color:#e2e8f0; }
+    table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; display:block; overflow-x:auto; }
+    th, td { border:1px solid rgba(148,163,184,.2); padding:10px 12px; text-align:left; }
+    th { background:#0f172a; color:#fff; }
+    .author-box { margin-top:44px; padding:20px; border:1px solid rgba(148,163,184,.2); border-radius:14px; background:rgba(15,23,42,.75); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+    .author-box img { width:56px; height:56px; border-radius:50%; object-fit:cover; }
+    .author-box strong { color:#fff; display:block; }
+    .author-box p { margin:4px 0 0; font-size:14px; color:#94a3b8; }
+    .cta { display:inline-block; background:#7c3aed; color:#fff; text-decoration:none; font-weight:700; padding:12px 20px; border-radius:10px; margin:16px 10px 0 0; }
     .cta.alt { background:transparent; border:1px solid rgba(148,163,184,.35); }
-    footer { margin-top:42px; font-size:13px; color:#64748b; }
   </style>
 </head>
 <body>
@@ -29,21 +39,59 @@
       <a href="/blog/">Blog</a>
       <a href="https://github.com/CarlGrantAcquah/OpenGTM">GitHub (MIT)</a>
     </nav>
-    <h1>Clay Open Source Alternative: OpenGTM</h1>
-    <p class="lead">If you searched for a <strong>Clay open source alternative</strong> without expensive monthly credits or cloud lock-in, <strong>OpenGTM</strong> runs locally on your own laptop under the MIT license.</p>
-    <div class="card">
-      <ul>
-        <li><strong>Repeat-until-target discovery:</strong> finds real operating businesses with bring-your-own search keys.</li>
-        <li><strong>Same-domain email extraction + MX/SMTP verification:</strong> filters bad addresses before you ever hit send.</li>
-        <li><strong>Round-robin multi-inbox sending:</strong> rotates across your own Gmail/SMTP accounts with per-inbox daily caps.</li>
-        <li><strong>Auto-suppression &amp; grounded AI replies:</strong> catches hard bounces (550) and unsubscribes automatically, and drafts replies from your local Resource Vault.</li>
-      </ul>
-    </div>
+    <h1>Clay Open Source Alternative: How to Run B2B Outbound Locally for Free</h1>
+    <div class="meta">Updated 2026-12-23 · By Carl Grant-Acquah · OpenGTM</div>
+    
+<p>If you are searching for a <strong>Clay open source alternative</strong>, you probably ran into the same wall most solo founders and small agencies hit: paid GTM platforms lock basic lead discovery, enrichment, and outreach behind expensive monthly credits and credit-card paywalls.</p>
+<p>You do not need a complex enterprise spreadsheet or a recurring SaaS subscription just to find real businesses, verify their email addresses, send small targeted campaigns, and answer interested replies.</p>
+
+<h2>What Makes a Good Clay Open Source Alternative?</h2>
+<p>Clay is powerful for large RevOps teams stitching together dozens of enrichment waterfalls. Most small teams only need four core jobs done reliably:</p>
+<ul>
+  <li><strong>Real business discovery:</strong> find operating companies matching a clear offer and location.</li>
+  <li><strong>Email extraction &amp; verification:</strong> pull same-domain addresses and run DNS MX + SMTP checks before sending.</li>
+  <li><strong>Safe sending:</strong> rotate sends across your own mailboxes with strict daily caps and bounce/opt-out suppression.</li>
+  <li><strong>Accurate reply handling:</strong> classify replies and draft answers using your real pricing and booking link—never hallucinated offers.</li>
+</ul>
+
+<h2>Clay vs. OpenGTM (Local-First MIT Alternative)</h2>
+<table>
+  <tr><th>Feature</th><th>Clay (Paid SaaS)</th><th>OpenGTM (MIT, Local)</th></tr>
+  <tr><td>License &amp; hosting</td><td>Closed SaaS (cloud)</td><td>MIT open source (runs on your laptop)</td></tr>
+  <tr><td>Data storage</td><td>Vendor cloud</td><td>Local SQLite database you own</td></tr>
+  <tr><td>Email verification</td><td>Credit-based / integrations</td><td>Built-in DNS MX + SMTP checks</td></tr>
+  <tr><td>Multi-inbox sending</td><td>Requires external sequencer</td><td>Built-in round-robin Gmail/SMTP with caps</td></tr>
+  <tr><td>AI reply drafting</td><td>Custom setup</td><td>1-click grounded replies via Resource Vault</td></tr>
+  <tr><td>Starting cost</td><td>Paid credits / subscription</td><td>Free (bring your own API keys)</td></tr>
+</table>
+
+<h2>How to Set Up OpenGTM in 5 Minutes</h2>
+<ol>
+  <li>Clone the public MIT repository from <a href="https://github.com/CarlGrantAcquah/OpenGTM">github.com/CarlGrantAcquah/OpenGTM</a>.</li>
+  <li>Copy <code>.env.example</code> to <code>.env</code> and add your own search key, LLM key, and Gmail App Passwords.</li>
+  <li>Start the local app with <code>python3 -u app.py</code> and open <code>http://localhost:4317</code>.</li>
+  <li>Paste any business URL, run discovery &amp; MX/SMTP verification, review the drafted campaign, and launch with daily caps enabled.</li>
+</ol>
+
+<h2>When You Should Use Clay vs. OpenGTM</h2>
+<p><strong>Choose Clay</strong> if you have a dedicated RevOps budget and need 50+ commercial data providers chained together inside one cloud table.</p>
+<p><strong>Choose OpenGTM</strong> if you want a transparent, MIT-licensed, local-first outbound engine where you own your SQLite database, protect your sender reputation with automatic <code>550</code> bounce and opt-out suppression, and avoid paying for monthly credits while testing offers.</p>
+
+<h2>FAQ</h2>
+<p><strong>Does OpenGTM require Docker or a cloud server?</strong> No. It runs directly with Python 3 and SQLite on macOS, Linux, or Windows.</p>
+<p><strong>Can I use multiple Gmail accounts?</strong> Yes. OpenGTM supports round-robin rotation across up to 20 configured SMTP accounts with per-inbox daily caps.</p>
+
     <div>
-      <a class="cta" href="https://github.com/CarlGrantAcquah/OpenGTM">Get OpenGTM Free on GitHub</a>
-      <a class="cta alt" href="/blog/">Read the Daily GTM Blog</a>
+      <a class="cta" href="https://github.com/CarlGrantAcquah/OpenGTM">Clone OpenGTM on GitHub (MIT)</a>
+      <a class="cta alt" href="/blog/">More GTM Guides</a>
     </div>
-    <footer>OpenGTM · Built by Carl Grant-Acquah · Contact: <a style="color:#94a3b8" href="mailto:carl@opengtm.online">carl@opengtm.online</a></footer>
+    <div class="author-box">
+      <img src="/author.png" alt="Carl Grant-Acquah" />
+      <div>
+        <strong>Carl Grant-Acquah</strong>
+        <p>Creator of OpenGTM (MIT, local-first B2B outbound &amp; AI reply engine). Building practical, low-cost GTM tools from Accra, Ghana. Contact: <a href="mailto:carl@opengtm.online">carl@opengtm.online</a></p>
+      </div>
+    </div>
   </div>
 </body>
 </html>

@@ -3,23 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Open GTM — Open-Source Go-To-Market & Outbound Engine | OpenGTM</title>
-  <meta name="description" content="Open GTM tooling for solo founders and small teams. OpenGTM (opengtm.online) automates lead discovery, MX/SMTP email verification, round-robin sending, and AI reply drafting locally." />
+  <title>Open GTM Explained: Building an Open-Source Outbound Stack</title>
+  <meta name="description" content="A practical breakdown of Open GTM principles and how OpenGTM (opengtm.online) combines discovery, email verification, safe sending, and AI replies locally." />
   <link rel="canonical" href="https://opengtm.online/open-gtm/" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <style>
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#060913; color:#e5e7eb; line-height:1.65; }
-    .wrap { max-width:780px; margin:0 auto; padding:48px 20px 72px; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#060913; color:#e5e7eb; line-height:1.72; }
+    .wrap { max-width:780px; margin:0 auto; padding:42px 20px 80px; }
     nav a { color:#94a3b8; text-decoration:none; font-size:14px; margin-right:16px; }
     nav a:hover { color:#fff; }
-    h1 { font-size:clamp(28px,5vw,42px); line-height:1.15; margin:28px 0 14px; color:#fff; }
-    p.lead { font-size:18px; color:#cbd5e1; margin:0 0 24px; }
-    .card { background:rgba(15,23,42,.82); border:1px solid rgba(148,163,184,.2); border-radius:14px; padding:24px; margin:24px 0; }
-    ul { margin:0; padding-left:20px; }
-    li { margin:10px 0; color:#e2e8f0; }
-    .cta { display:inline-block; background:#7c3aed; color:#fff; text-decoration:none; font-weight:700; padding:12px 20px; border-radius:10px; margin:8px 10px 0 0; }
+    h1 { font-size:clamp(28px,5vw,40px); line-height:1.18; margin:26px 0 10px; color:#fff; }
+    .meta { color:#94a3b8; font-size:13px; margin-bottom:28px; }
+    h2 { font-size:24px; color:#fff; margin:34px 0 12px; line-height:1.25; }
+    p, li { color:#cbd5e1; font-size:16px; }
+    ul, ol { padding-left:22px; }
+    li { margin:8px 0; }
+    a { color:#a78bfa; }
+    pre { background:#0f172a; border:1px solid rgba(148,163,184,.2); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:14px; color:#e2e8f0; }
+    code { background:#0f172a; padding:2px 6px; border-radius:5px; font-size:14px; color:#e2e8f0; }
+    table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; display:block; overflow-x:auto; }
+    th, td { border:1px solid rgba(148,163,184,.2); padding:10px 12px; text-align:left; }
+    th { background:#0f172a; color:#fff; }
+    .author-box { margin-top:44px; padding:20px; border:1px solid rgba(148,163,184,.2); border-radius:14px; background:rgba(15,23,42,.75); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+    .author-box img { width:56px; height:56px; border-radius:50%; object-fit:cover; }
+    .author-box strong { color:#fff; display:block; }
+    .author-box p { margin:4px 0 0; font-size:14px; color:#94a3b8; }
+    .cta { display:inline-block; background:#7c3aed; color:#fff; text-decoration:none; font-weight:700; padding:12px 20px; border-radius:10px; margin:16px 10px 0 0; }
     .cta.alt { background:transparent; border:1px solid rgba(148,163,184,.35); }
-    footer { margin-top:42px; font-size:13px; color:#64748b; }
   </style>
 </head>
 <body>
@@ -29,21 +39,48 @@
       <a href="/blog/">Blog</a>
       <a href="https://github.com/CarlGrantAcquah/OpenGTM">GitHub (MIT)</a>
     </nav>
-    <h1>Open GTM: Open-Source Outbound Without SaaS Lock-In</h1>
-    <p class="lead"><strong>Open GTM</strong> means owning your outbound data, prompts, and sending reputation instead of renting another black-box subscription. <strong>OpenGTM</strong> packs the full loop into a clean local app.</p>
-    <div class="card">
-      <ul>
-        <li><strong>Lead discovery to reply in one local UI:</strong> analyze a domain, discover matching businesses, verify emails, send, and handle replies.</li>
-        <li><strong>Transparent code &amp; zero vendor lock-in:</strong> inspect, fork, and customize everything in SQLite and Python.</li>
-        <li><strong>Grounded AI reply drafting:</strong> pulls approved pricing, demo links, and booking URLs from your own Resource Vault.</li>
-        <li><strong>Daily open GTM guides:</strong> read practical deliverability and outbound posts on the OpenGTM blog.</li>
-      </ul>
-    </div>
+    <h1>Open GTM: How to Build an Open-Source Outbound Stack Without SaaS Lock-In</h1>
+    <div class="meta">Updated 2026-12-23 · By Carl Grant-Acquah · OpenGTM</div>
+    
+<p><strong>Open GTM</strong> is the shift away from closed, credit-gated sales platforms toward transparent, self-hosted workflows where you own your lead list, prompts, suppression rules, and sending reputation.</p>
+
+<h2>Why Founders Are Moving to Open GTM Tools</h2>
+<ul>
+  <li><strong>Zero lock-in:</strong> your leads and reply history live in a portable database like SQLite instead of inside a vendor’s dashboard.</li>
+  <li><strong>Lower testing cost:</strong> validate a new offer or target niche with your own API keys before paying for heavy monthly SaaS seats.</li>
+  <li><strong>Clear deliverability rules:</strong> you can see exactly how MX/SMTP verification, daily inbox caps, and bounce suppression run—no black-box guessing.</li>
+</ul>
+
+<h2>The Minimum Viable Open GTM Stack</h2>
+<p>You don’t need six different tools connected by fragile webhooks. A reliable local stack covers four steps in one place:</p>
+<ol>
+  <li><strong>Target discovery:</strong> search real businesses by niche and location while excluding already-contacted domains.</li>
+  <li><strong>Pre-send verification:</strong> reject missing MX records and hard SMTP failures before emailing anyone.</li>
+  <li><strong>Capped round-robin sending:</strong> spread low daily volume across aged mailboxes to protect inbox placement.</li>
+  <li><strong>Grounded reply handling:</strong> auto-suppress opt-outs and hard bounces (<code>550</code>), and draft replies strictly from approved facts (pricing, demo URL, booking link).</li>
+</ol>
+
+<h2>How OpenGTM Implements This Locally</h2>
+<p><a href="https://opengtm.online/">OpenGTM</a> packages all four stages into a single MIT-licensed Python + SQLite app you run locally at <code>localhost:4317</code>. Clone it from <a href="https://github.com/CarlGrantAcquah/OpenGTM">GitHub</a>, add your own keys in <code>.env</code>, and test your first verified campaign in minutes.</p>
+
+<h2>Related Guides</h2>
+<ul>
+  <li><a href="/clay-open-source-alternative/">Clay Open Source Alternative (Comparison &amp; Setup)</a></li>
+  <li><a href="/opengtm/">What Is OpenGTM (opengtm.online)?</a></li>
+  <li><a href="/blog/">Daily OpenGTM Deliverability &amp; Outbound Blog</a></li>
+</ul>
+
     <div>
-      <a class="cta" href="https://github.com/CarlGrantAcquah/OpenGTM">Get OpenGTM Free on GitHub</a>
-      <a class="cta alt" href="/blog/">Read the Daily GTM Blog</a>
+      <a class="cta" href="https://github.com/CarlGrantAcquah/OpenGTM">Clone OpenGTM on GitHub (MIT)</a>
+      <a class="cta alt" href="/blog/">More GTM Guides</a>
     </div>
-    <footer>OpenGTM · Built by Carl Grant-Acquah · Contact: <a style="color:#94a3b8" href="mailto:carl@opengtm.online">carl@opengtm.online</a></footer>
+    <div class="author-box">
+      <img src="/author.png" alt="Carl Grant-Acquah" />
+      <div>
+        <strong>Carl Grant-Acquah</strong>
+        <p>Creator of OpenGTM (MIT, local-first B2B outbound &amp; AI reply engine). Building practical, low-cost GTM tools from Accra, Ghana. Contact: <a href="mailto:carl@opengtm.online">carl@opengtm.online</a></p>
+      </div>
+    </div>
   </div>
 </body>
 </html>
