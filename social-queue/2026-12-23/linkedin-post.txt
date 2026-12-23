@@ -1,0 +1,17 @@
+Building a local‑first outbound engine isn’t about chasing the newest SaaS stack—it’s about giving your sales team a reliable, private data store they can run anywhere.
+
+**What we did**  
+1️⃣ **Schema first** – We modeled the whole funnel in SQLite (accounts, contacts, lead_status, sequence_step, last_touch). A few tables let us query “who hasn’t been contacted in 7 days” without any external service.  
+2️⃣ **Python‑only stack** – Using SQLAlchemy Core we create and migrate the DB with a handful of lines. No ORM magic, just plain SQL that anyone on the team can read.  
+3️⃣ **Scheduler & email** – A simple `schedule` loop pulls the next batch, renders a Jinja template, and hands the payload to `smtplib`. All credentials stay on‑prem, and the same script can run on a laptop, a Raspberry Pi, or a cheap VM.  
+4️⃣ **Analytics in‑process** – After each send we log opens/clicks back into SQLite. A quick `SELECT` gives you conversion rates per sequence step, letting you iterate fast without a separate analytics platform.
+
+**Why it matters**  
+- No recurring cloud fees, so the cost scales with the number of leads, not the number of users.  
+- Data never leaves your network, which satisfies strict privacy policies for many B2B verticals.  
+- The whole pipeline can be version‑controlled and deployed with a single `git pull` – perfect for small teams that need reproducibility.
+
+**Takeaway**  
+If you’re looking for a lightweight, auditable outbound system, start with a SQLite DB and a few Python scripts. You’ll get the core functionality you need, keep costs low, and retain full control over your prospect data.
+
+Read the full walk‑through here: https://opengtm.online/blog/posts/2026-12-23-building-a-local-first-b2b-outbound-engine-with-python-and-s.html

@@ -1,0 +1,1 @@
+Working on a Resource Vault for our AI auto-reply pipeline. When the bot sees a missing link in a prospect's email, it now flags the gap instead of guessing a price. It’s a tiny change but saves us from sending nonsense and keeps the conversation honest.

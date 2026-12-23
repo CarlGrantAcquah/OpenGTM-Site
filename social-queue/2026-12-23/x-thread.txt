@@ -1,0 +1,7 @@
+1/ Building a local‑first B2B outbound engine? Start with a single‑file SQLite DB. It keeps all prospect data on‑prem, avoids SaaS lock‑in, and works offline.  
+
+2/ Define a minimal schema: `accounts`, `contacts`, `lead_status`, `sequence_step`, `last_touch_ts`. Use SQL‑Alchemy Core to create tables programmatically – no heavy ORM needed.  
+
+3/ Load leads via CSV or API into the DB, then drive outreach with `schedule` or `APScheduler`. Pull the next contact by `WHERE lead_status='new' ORDER BY last_touch_ts ASC LIMIT 1`, send the email, and update `lead_status` and timestamps in one transaction.  
+
+4/ Log every action back to SQLite for analytics (open rates, replies) and iterate locally. Full walkthrough: https://opengtm.online/blog/posts/2026-12-23-building-a-local-first-b2b-outbound-engine-with-python-and-s.html

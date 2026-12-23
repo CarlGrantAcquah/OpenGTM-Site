@@ -1,0 +1,1 @@
+We just pushed a new feature to our local‑first outbound tool: a Resource Vault that the AI consults before sending a reply. If it can’t find the right link or pricing info, it marks the response as incomplete rather than making something up. It’s a small tweak, but it’s already cutting down on weird replies in our tests.

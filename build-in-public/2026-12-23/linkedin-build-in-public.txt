@@ -1,0 +1,1 @@
+Today we added a Resource Vault to our open‑source outbound engine. The AI now checks if it has the right reference before replying. If a needed link or pricing detail is missing, it flags the issue instead of fabricating a number. This feels like a step toward more reliable automation and fewer awkward follow‑ups.

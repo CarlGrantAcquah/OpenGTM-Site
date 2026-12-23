@@ -1,0 +1,8 @@
+Building a local‑first B2B outbound engine with Python & SQLite  
+- Store prospect data in a single SQLite file (accounts, contacts, lead status, sequence steps).  
+- Use SQL‑Alchemy Core for schema creation and CRUD operations, avoiding ORM overhead.  
+- Run outbound sequences with `schedule` or `APScheduler`, sending emails via SMTP or an API key‑less service (e.g., Mailgun sandbox).  
+- Track touches and outcomes in SQLite; generate simple CSV or JSON reports for analysis.  
+- The whole stack runs offline, no SaaS dependencies, and can be containerized for reproducibility.
+
+Full walkthrough: https://opengtm.online/blog/posts/2026-12-23-building-a-local-first-b2b-outbound-engine-with-python-and-s.html

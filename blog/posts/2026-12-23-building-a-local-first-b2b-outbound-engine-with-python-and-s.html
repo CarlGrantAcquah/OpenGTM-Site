@@ -1,0 +1,123 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Building a local-first B2B outbound engine with Python and SQLite | OpenGTM</title><meta name='description' content='Building a local-first B2B outbound engine with Python and SQLite — practical guide from OpenGTM.'><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0d14;color:#eef2ff;line-height:1.7}.wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style></head><body><div class='wrap'><p><a href='../index.html'>&larr; All Posts</a> &bull; <a href='../../index.html'>OpenGTM</a></p><p style='color:#9aa4bf;font-size:13px'>2026-12-23</p><h1>Building a local-first B2B outbound engine with Python and SQLite</h1><blockquote><strong>TL;DR:</strong> A local‑first B2B outbound engine built with Python + SQLite lets you run fully offline, keep lead data under your control, and scale from a single laptop to a small sales team without paying SaaS fees.</blockquote>
+
+<h2>What Competing Pages Miss</h2>
+<p>Most tutorials on “Python + SQLite” focus on generic CRUD apps or data‑science notebooks. They rarely address the <em>sales‑oriented</em> workflow that B2B teams need:</p>
+<ul>
+  <li><strong>Pipeline‑aware schema:</strong> A sales funnel isn’t just a flat table; you need <code>accounts</code>, <code>contacts</code>, <code>lead_status</code>, and <code>sequence_step</code> to drive multi‑touch outreach.</li>
+  <li><strong>Offline scheduling &amp; rate‑limiting:</strong> Cloud‑centric guides ignore the need for a local scheduler (e.g., <code>APScheduler</code>) that respects email provider limits without an internet‑based queue.</li>
+  <li><strong>Human‑in‑the‑loop verification:</strong> Pure automation triggers spam filters. Successful outbound engines embed a lightweight “human check” step before each batch send.</li>
+  <li><strong>Open‑source analytics:</strong> Instead of proprietary dashboards, a local‑first engine can log opens, clicks, and replies directly into SQLite for GDPR‑friendly reporting.</li>
+</ul>
+
+<h2>Step‑by‑Step Build Guide</h2>
+<h3>1️⃣ Model the Prospect Pipeline in SQLite</h3>
+<p>Use <a href="https://www.sqlalchemy.org/" target="_blank">SQLAlchemy Core</a> to keep the code lightweight and avoid the overhead of a full ORM.</p>
+<pre><code>import sqlalchemy as sa
+
+engine = sa.create_engine('sqlite:///outbound.db')
+metadata = sa.MetaData()
+
+accounts = sa.Table('accounts', metadata,
+    sa.Column('id', sa.Integer, primary_key=True),
+    sa.Column('company_name', sa.String, nullable=False),
+    sa.Column('industry', sa.String),
+    sa.Column('created_at', sa.DateTime, server_default=sa.func.now())
+)
+
+contacts = sa.Table('contacts', metadata,
+    sa.Column('id', sa.Integer, primary_key=True),
+    sa.Column('account_id', sa.Integer, sa.ForeignKey('accounts.id')),
+    sa.Column('full_name', sa.String, nullable=False),
+    sa.Column('email', sa.String, unique=True, nullable=False),
+    sa.Column('title', sa.String),
+    sa.Column('last_touch', sa.DateTime)
+)
+
+lead_status = sa.Table('lead_status', metadata,
+    sa.Column('contact_id', sa.Integer, sa.ForeignKey('contacts.id'), primary_key=True),
+    sa.Column('status', sa.Enum('new','prospecting','qualified','lost'), default='new'),
+    sa.Column('sequence_step', sa.Integer, default=0)
+)
+
+metadata.create_all(engine)
+</code></pre>
+
+<h3>2️⃣ Load & Enrich Leads</h3>
+<p>Import CSVs, enrich with <a href="https://clearbit.com/" target="_blank">Clearbit</a> (or any free enrichment API), and upsert into the <code>accounts</code> and <code>contacts</code> tables.</p>
+
+<h3>3️⃣ Schedule Offline Email Sequences</h3>
+<p>APScheduler runs locally, respects <a href="https://sendgrid.com/docs/for-developers/sending-email/rate-limits/" target="_blank">provider rate limits</a>, and pauses automatically when the machine goes offline.</p>
+<pre><code>from apscheduler.schedulers.blocking import BlockingScheduler
+from datetime import datetime, timedelta
+
+def send_batch():
+    # Pull next 50 contacts with status='new' and sequence_step=0
+    # Run human verification (see step 4) before sending
+    ...
+
+scheduler = BlockingScheduler()
+scheduler.add_job(send_batch, 'interval', minutes=15, start_date=datetime.now())
+scheduler.start()
+</code></pre>
+
+<h3>4️⃣ Human‑in‑the‑Loop Verification</h3>
+<p>Before each batch, render a simple HTML preview (or a terminal table) and require a <code>y/n</code> confirmation. This tiny step reduces bounce‑rate and keeps your domain reputation healthy.</p>
+
+<h3>5️⃣ Log Interactions & Generate Reports</h3>
+<p>When a reply lands in your inbox, a lightweight webhook (e.g., <a href="https://mailgun.com/" target="_blank">Mailgun routes</a>) writes the event back to SQLite. Use <code>pandas</code> or <code>sqlite3</code> queries to produce weekly “touch‑per‑lead” dashboards.</p>
+
+<h2>Local‑First vs Cloud‑Based Outbound Engines</h2>
+<table style="width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">
+  <thead>
+    <tr style="background:#f2f2f2;">
+      <th style="border:1px solid #ddd;padding:8px;">Aspect</th>
+      <th style="border:1px solid #ddd;padding:8px;">Local‑First (Python + SQLite)</th>
+      <th style="border:1px solid #ddd;padding:8px;">Cloud‑Based SaaS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Data Ownership</td>
+      <td style="border:1px solid #ddd;padding:8px;">100 % on‑prem, GDPR‑ready</td>
+      <td style="border:1px solid #ddd;padding:8px;">Stored on vendor servers</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Cost (per user / month)</td>
+      <td style="border:1px solid #ddd;padding:8px;">≈ $0 (hosting on a laptop)</td>
+      <td style="border:1px solid #ddd;padding:8px;">$30‑$150 + per‑seat</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Scalability</td>
+      <td style="border:1px solid #ddd;padding:8px;">Up to ~10 k contacts before needing sharding</td>
+      <td style="border:1px solid #ddd;padding:8px;">Virtually unlimited, auto‑sharded</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Offline Capability</td>
+      <td style="border:1px solid #ddd;padding:8px;">Full operation without internet</td>
+      <td style="border:1px solid #ddd;padding:8px;">Requires constant connectivity</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Customization</td>
+      <td style="border:1px solid #ddd;padding:8px;">Code‑first – add any business rule</td>
+      <td style="border:1px solid #ddd;padding:8px;">Limited to UI/low‑code options</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Before You Launch – 10‑Point Checklist</h2>
+<ul>
+  <li>✅ Define a clear prospect schema (accounts, contacts, status, sequence).</li>
+  <li>✅ Validate email addresses with a regex or an API before insertion.</li>
+  <li>✅ Set provider‑specific rate limits in APScheduler (e.g., 100 emails/15 min for Gmail).</li>
+  <li>✅ Implement a “human‑verify” prompt for every outbound batch.</li>
+  <li>✅ Store all outbound logs (sent, opened, replied) in SQLite for auditability.</li>
+  <li>✅ Back up <code>outbound.db</code> nightly to an encrypted external drive.</li>
+  <li>✅ Test the webhook that records inbound replies (use a sandbox mailbox).</li>
+  <li>✅ Review GDPR/CCPA compliance – ensure you have consent flags per contact.</li>
+  <li>✅ Conduct a spam‑score check on your email template (use <a href="https://mail-tester.com/" target="_blank">mail‑tester.com</a>).</li>
+  <li>✅ Document the run‑book for onboarding new SDRs (how to add leads, run the scheduler, verify batches).</li>
+</ul>
+
+<h2>Limits & Human Verification</h2>
+<p>While a local‑first engine eliminates SaaS lock‑in, it also inherits the limitations of a single</div><link rel="icon" type="image/png" href="../../favicon.png" /><style id="opengtm-blog-fix">body{background:#060913!important;color:#e2e8f0!important;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;}main,article,.container,.post,.content{max-width:780px!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px;padding-right:20px;box-sizing:border-box;}pre,code{white-space:pre-wrap!important;word-break:break-word!important;overflow-wrap:anywhere!important;max-width:100%!important;box-sizing:border-box;}pre{overflow-x:auto!important;padding:14px 16px!important;border-radius:12px!important;background:rgba(15,23,42,0.85)!important;border:1px solid rgba(148,163,184,0.2)!important;}table{display:block;width:100%!important;overflow-x:auto!important;border-collapse:collapse;}img{max-width:100%;height:auto;}.author-box{max-width:780px!important;margin:44px auto 40px!important;padding:26px!important;border:1px solid rgba(148,163,184,0.2)!important;border-radius:20px!important;background:rgba(15,23,42,0.88)!important;color:#e2e8f0!important;display:flex!important;gap:20px!important;align-items:center!important;flex-wrap:wrap!important;box-sizing:border-box!important;}.author-box a{padding:6px 12px;border-radius:8px;background:rgba(148,163,184,0.12);color:#e2e8f0!important;border:1px solid rgba(148,163,184,0.2);text-decoration:none!important;font-size:13px;font-weight:600;}.author-box a:hover{background:rgba(99,102,241,0.25);color:#fff!important;}@media(max-width:680px){.author-box{flex-direction:column!important;text-align:center!important;}.author-box .ab-links{justify-content:center!important;}}</style><div class="author-box"><img src="../../author.png" alt="Carl Grant-Acquah" style="width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid rgba(129,140,248,0.45);flex-shrink:0;" /><div style="flex:1;min-width:220px;"><div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Built by Carl Grant-Acquah</div><p style="margin:0 0 12px;font-size:14px;color:#94a3b8;line-height:1.55;">Independent builder based in Accra, Ghana. I built OpenGTM so solo founders and small teams can run honest, verifiable B2B outbound and AI reply workflows without hitting a $30 card wall.</p><div class="ab-links" style="display:flex;gap:10px;flex-wrap:wrap;"><a href="mailto:carl@opengtm.online">carl@opengtm.online</a><a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book a 30-min call</a><a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">GitHub Repo</a><a href="../../index.html#waitlist">Join Waitlist</a></div></div></div>
+</body></html>

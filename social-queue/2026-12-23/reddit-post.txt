@@ -1,0 +1,60 @@
+**Title:** How I built a local‑first outbound prospecting engine with Python + SQLite (lessons learned)
+
+---
+
+When I needed a cheap, privacy‑first way to run outbound campaigns for a handful of B2B clients, I ended up building a tiny “local‑first” engine instead of signing up for a cloud CRM. Below are the concrete steps that got it working, plus the pitfalls I ran into. I’m sharing this in case anyone else is looking for a lightweight alternative that stays on‑prem.
+
+---
+
+### 1. Keep the data model as simple as possible  
+
+* **Schema:** I used three tables – `accounts`, `contacts`, and `activities`.  
+  * `accounts` stores the company name, industry, and a “score” you can tweak later.  
+  * `contacts` links to `accounts` and holds name, title, email, and LinkedIn URL.  
+  * `activities` records each touch (email, call, LinkedIn message) with a timestamp and a free‑form note.  
+
+* **Why SQLite:** It’s a single‑file DB, no server to manage, and it works fine for a few thousand rows. I used **SQLAlchemy Core** (not the ORM) to keep the codebase under 100 lines and avoid hidden queries.
+
+```python
+import sqlalchemy as sa
+
+engine = sa.create_engine('sqlite:///outbound.db')
+metadata = sa.MetaData()
+
+accounts = sa.Table(
+    'accounts', metadata,
+    sa.Column('id', sa.Integer, primary_key=True),
+    sa.Column('company_name', sa.String, nullable=False),
+    sa.Column('industry', sa.String),
+    sa.Column('score', sa.Integer, default=0)
+)
+
+contacts = sa.Table(
+    'contacts', metadata,
+    sa.Column('id', sa.Integer, primary_key=True),
+    sa.Column('account_id', sa.Integer, sa.ForeignKey('accounts.id')),
+    sa.Column('name', sa.String, nullable=False),
+    sa.Column('title', sa.String),
+    sa.Column('email', sa.String, unique=True),
+    sa.Column('linkedin', sa.String)
+)
+
+activities = sa.Table(
+    'activities', metadata,
+    sa.Column('id', sa.Integer, primary_key=True),
+    sa.Column('contact_id', sa.Integer, sa.ForeignKey('contacts.id')),
+    sa.Column('type', sa.String),          # email, call, etc.
+    sa.Column('timestamp', sa.DateTime),
+    sa.Column('notes', sa.Text)
+)
+
+metadata.create_all(engine)
+```
+
+**Lesson:** A lean schema makes it easy to export/import the DB, version‑control it with Git, and keep the whole stack portable.
+
+---
+
+### 2. Automate the outreach loop locally  
+
+* **Scheduler:** I used **APScheduler** to run a small “worker” script every hour. The script pulls the next contact based on `score` and `last_touch_timestamp`, sends an email via SMTP, and writes an activity row.
