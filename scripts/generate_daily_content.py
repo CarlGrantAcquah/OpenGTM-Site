@@ -14,6 +14,10 @@ NOW_UTC = datetime.datetime.now(datetime.timezone.utc)
 TODAY = NOW_UTC.strftime("%Y-%m-%d")
 
 TOPICS = [
+    "Clay open source alternative: local-first B2B outbound with Python and SQLite",
+    "What is OpenGTM (opengtm.online)? The MIT open-source outbound and AI reply engine",
+    "Best open source alternatives to Clay, Explee, and Apollo for solo founders",
+    "How to run B2B lead discovery and email verification locally with zero SaaS fees",
     "How to verify cold email addresses without paying for expensive SaaS tools",
     "Why personal Gmail accounts throttle cold outreach and safe daily limits",
     "How to handle cold email replies with AI without hallucinating pricing or links",
