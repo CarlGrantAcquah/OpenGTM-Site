@@ -1,0 +1,96 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Round-robin email sending across two mailboxes: setup and safety rules | OpenGTM</title><meta name='description' content='Round-robin email sending across two mailboxes: setup and safety rules — practical guide from OpenGTM.'><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0d14;color:#eef2ff;line-height:1.7}.wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style></head><body><div class='wrap'><p><a href='../index.html'>&larr; All Posts</a> &bull; <a href='../../index.html'>OpenGTM</a></p><p style='color:#9aa4bf;font-size:13px'>2026-12-24</p><h1>Round-robin email sending across two mailboxes: setup and safety rules</h1><blockquote><strong>TL;DR:</strong> Use a Microsoft 365 distribution group plus an Exchange transport rule (or Power Automate flow) to evenly split inbound mail between two mailboxes, then lock down permissions, enable logging, and add loop‑prevention checks. This simple, auditable setup gives load‑balanced email handling without sacrificing security or compliance.</blockquote>
+
+<h2>What Competing Pages Miss</h2>
+<p>Most “how‑to” guides focus on the mechanics of moving a message from <code>Inbox → Mailbox A</code> or <code>Mailbox B</code> but ignore the <em>governance layer</em> that enterprise teams need:</p>
+<ul>
+  <li><strong>Audit trails:</strong> Without message‑trace logging you cannot prove delivery or investigate disputes.</li>
+  <li><strong>Loop protection:</strong> A mis‑configured rule can cause infinite forwarding, flooding mail servers.</li>
+  <li><strong>Fail‑over handling:</strong> If one mailbox becomes unavailable, the system should automatically route all traffic to the healthy mailbox.</li>
+  <li><strong>Permission hygiene:</strong> Granting “Send As” to every user creates a security risk; least‑privilege is essential.</li>
+  <li><strong>Compliance checks:</strong> GDPR, HIPAA, or industry‑specific retention policies must be enforced on both mailboxes.</li>
+</ul>
+
+<h2>Step‑by‑Step Setup for a Two‑Mailbox Round‑Robin</h2>
+
+<h3>Step 1 – Prepare the Two Target Mailboxes</h3>
+<ol>
+  <li>Create two dedicated (or shared) mailboxes in Microsoft 365/Exchange Online, e.g., <code>sales‑team‑1@company.com</code> and <code>sales‑team‑2@company.com</code>.</li>
+  <li>Assign identical permission sets (Full Access + Send As) to the support agents who will handle the tickets.</li>
+  <li>Add both addresses to a distribution group, e.g., <code>sales‑round‑robin@company.com</code>. This group becomes the public entry point for customers.</li>
+</ol>
+
+<h3>Step 2 – Build the Round‑Robin Routing Rule</h3>
+<p>Two reliable options exist; choose the one that fits your governance model.</p>
+<ul>
+  <li><strong>Exchange Transport Rule (recommended for pure Exchange environments):</strong> Create a rule that checks a custom header <code>X‑RR‑Counter</code>. If the header is absent, add it with value <code>1</code> and forward to Mailbox A; otherwise increment the value and forward to Mailbox B, then reset after <code>2</code>.</li>
+  <li><strong>Power Automate Flow (ideal for low‑code teams):</strong> Trigger on “When a new email arrives in <code>sales‑round‑robin@company.com</code>”, use a “Compose” action that reads a SharePoint list counter, routes the message via “Send an email (V2)”, then updates the counter atomically.</li>
+</ul>
+
+<h3>Step 3 – Add Loop‑Prevention & Logging</h3>
+<ol>
+  <li>In the transport rule, add a condition “Except if the message header contains <code>X‑RR‑Processed</code>”.</li>
+  <li>Set the rule to append <code>X‑RR‑Processed: true</code> after routing.</li>
+  <li>Enable message trace logging in the Exchange admin center and archive the logs to a secure storage account.</li>
+</ol>
+
+<h3>Step 4 – Configure Fail‑Over & Monitoring</h3>
+<ol>
+  <li>Create a secondary transport rule that checks the health of Mailbox A/B via a scheduled PowerShell script (e.g., <code>Test‑Mailbox</code>). If a mailbox is unreachable, route 100 % of traffic to the healthy mailbox.</li>
+  <li>Set up an alert (Microsoft 365 Defender or Azure Monitor) that fires when the fail‑over rule is triggered.</li>
+  <li>Document the entire flow in your ITSM tool for auditability.</li>
+</ol>
+
+<h2>Safety Rules & Compliance Checklist</h2>
+<p>Apply these rules to keep the round‑robin system secure and compliant:</p>
+<ul>
+  <li>Enforce <strong>least‑privilege access</strong> – only the required agents receive Full Access/Send As.</li>
+  <li>Enable <strong>Transport Layer Security (TLS)</strong> for all inbound/outbound connections.</li>
+  <li>Activate <strong>Message Encryption</strong> for any email containing PII or regulated data.</li>
+  <li>Configure <strong>Retention Policies</strong> on both mailboxes to match corporate data‑governance standards.</li>
+  <li>Log every routing decision to an immutable audit store (e.g., Azure Log Analytics).</li>
+  <li>Implement <strong>Rate Limiting</strong> on the Power Automate flow to avoid throttling.</li>
+  <li>Use <strong>DKIM/SPF/DMARC</strong> alignment on the distribution group address.</li>
+  <li>Regularly review the <strong>X‑RR‑Counter</strong> header for anomalies that could indicate tampering.</li>
+  <li>Schedule a quarterly <strong>security review</strong> of permissions and rule conditions.</li>
+  <li>Document a <strong>rollback plan</strong> that disables the round‑robin rule within minutes if a breach is suspected.</li>
+</ul>
+
+<h2>Approach Comparison</h2>
+<table style="width:100%;border-collapse:collapse;">
+  <thead>
+    <tr style="background:#f2f2f2;">
+      <th style="border:1px solid #ddd;padding:8px;">Approach</th>
+      <th style="border:1px solid #ddd;padding:8px;">Complexity</th>
+      <th style="border:1px solid #ddd;padding:8px;">Auditability</th>
+      <th style="border:1px solid #ddd;padding:8px;">Fail‑Over Built‑In</th>
+      <th style="border:1px solid #ddd;padding:8px;">Typical Use‑Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Exchange Transport Rule</td>
+      <td style="border:1px solid #ddd;padding:8px;">Medium – requires PowerShell for counter storage</td>
+      <td style="border:1px solid #ddd;padding:8px;">High – native message trace</td>
+      <td style="border:1px solid #ddd;padding:8px;">Manual script needed</td>
+      <td style="border:1px solid #ddd;padding:8px;">Pure Exchange environments, strict compliance</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Power Automate Flow</td>
+      <td style="border:1px solid #ddd;padding:8px;">Low – drag‑and‑drop UI</td>
+      <td style="border:1px solid #ddd;padding:8px;">Medium – flow run history</td>
+      <td style="border:1px solid #ddd;padding:8px;">Built‑in error branch</td>
+      <td style="border:1px solid #ddd;padding:8px;">Teams that prefer low‑code and rapid iteration</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Third‑Party SaaS (e.g., Front, HelpScout)</td>
+      <td style="border:1px solid #ddd;padding:8px;">Low – UI configuration</td>
+      <td style="border:1px solid #ddd;padding:8px;">Variable – depends on vendor</td>
+      <td style="border:1px solid #ddd;padding:8px;">Automatic</td>
+      <td style="border:1px solid #ddd;padding:8px;">SMBs or teams needing a full ticketing front‑end</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Custom Script (Python/Node)</td>
+      <td style="border:1px solid #ddd;padding:8px;">High – development effort</td>
+      <td style="border:1px solid #ddd;padding:8px;">Customizable – you decide</td>
+      <td style="border:1px solid #ddd;padding:8px;">Custom logic required</td</div><link rel="icon" type="image/png" href="../../favicon.png" /><style id="opengtm-blog-fix">body{background:#060913!important;color:#e2e8f0!important;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;}main,article,.container,.post,.content{max-width:780px!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px;padding-right:20px;box-sizing:border-box;}pre,code{white-space:pre-wrap!important;word-break:break-word!important;overflow-wrap:anywhere!important;max-width:100%!important;box-sizing:border-box;}pre{overflow-x:auto!important;padding:14px 16px!important;border-radius:12px!important;background:rgba(15,23,42,0.85)!important;border:1px solid rgba(148,163,184,0.2)!important;}table{display:block;width:100%!important;overflow-x:auto!important;border-collapse:collapse;}img{max-width:100%;height:auto;}.author-box{max-width:780px!important;margin:44px auto 40px!important;padding:26px!important;border:1px solid rgba(148,163,184,0.2)!important;border-radius:20px!important;background:rgba(15,23,42,0.88)!important;color:#e2e8f0!important;display:flex!important;gap:20px!important;align-items:center!important;flex-wrap:wrap!important;box-sizing:border-box!important;}.author-box a{padding:6px 12px;border-radius:8px;background:rgba(148,163,184,0.12);color:#e2e8f0!important;border:1px solid rgba(148,163,184,0.2);text-decoration:none!important;font-size:13px;font-weight:600;}.author-box a:hover{background:rgba(99,102,241,0.25);color:#fff!important;}@media(max-width:680px){.author-box{flex-direction:column!important;text-align:center!important;}.author-box .ab-links{justify-content:center!important;}}</style><div class="author-box"><img src="../../author.png" alt="Carl Grant-Acquah" style="width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid rgba(129,140,248,0.45);flex-shrink:0;" /><div style="flex:1;min-width:220px;"><div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Built by Carl Grant-Acquah</div><p style="margin:0 0 12px;font-size:14px;color:#94a3b8;line-height:1.55;">Independent builder based in Accra, Ghana. I built OpenGTM so solo founders and small teams can run honest, verifiable B2B outbound and AI reply workflows without hitting a $30 card wall.</p><div class="ab-links" style="display:flex;gap:10px;flex-wrap:wrap;"><a href="mailto:carl@opengtm.online">carl@opengtm.online</a><a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book a 30-min call</a><a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">GitHub Repo</a><a href="../../index.html#waitlist">Join Waitlist</a></div></div></div>
+</body></html>

@@ -1,0 +1,1 @@
+Ran a 50‑lead repeat‑until‑target test on OpenGTM today. Gmail’s safe‑send cap started throttling after about 45 messages, which forced the loop to pause. We added a simple back‑off and now the loop respects the cap, sending ~1 email/min. The AI auto‑reply pipeline handled the replies locally, and we didn’t hit the $30 card wall at all. Code is open‑source, pull requests welcome.

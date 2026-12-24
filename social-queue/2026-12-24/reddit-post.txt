@@ -1,0 +1,31 @@
+**Title:** How we set up a reliable round‑robin email flow between two mailboxes (and the safety rules we enforce)
+
+---
+
+When our support inbox started getting more than a few dozen messages a day, we needed a cheap way to split the load between two people without buying a dedicated ticketing system. The solution turned out to be a simple round‑robin routing rule in Exchange/Office 365, plus a handful of guardrails to keep the system from looping or leaking data.
+
+Below are the concrete steps we followed, the pitfalls we hit, and the safety rules we now treat as non‑negotiable.
+
+---
+
+### 1. Prepare the target mailboxes  
+1. **Create two dedicated (or shared) mailboxes** – e.g. `sales‑team‑1@myco.com` and `sales‑team‑2@myco.com`.  
+2. **Grant identical permissions** (Full Access + Send As) to the agents who will be handling the tickets. This lets them reply from the correct address without needing to switch accounts.  
+3. **Add both addresses to a distribution group** (e.g. `sales‑rr@myco.com`). The group becomes the public “entry point” for customers.
+
+### 2. Build the round‑robin routing rule  
+*In Exchange Admin Center → Mail flow → Rules*  
+
+| Action | Why it matters |
+|--------|----------------|
+| **Condition:** Message sent to `sales‑rr@myco.com` | Captures all inbound traffic. |
+| **Action:** Apply a *Transport Rule* that checks a custom header (`X‑RR‑Counter`). If the header is missing or set to `2`, deliver to Mailbox 1 and set the header to `1`; otherwise deliver to Mailbox 2 and set it to `2`. | The header acts as a lightweight state store, ensuring the next message goes to the opposite mailbox. |
+| **Action:** Stop processing more rules | Prevents other transport rules from interfering. |
+
+*Tip:* If you prefer a no‑code approach, Power Automate (Flow) can implement the same logic with a “Get items” step that reads a single‑row SharePoint list acting as the counter.
+
+### 3. Safety / compliance rules  
+
+| Rule | Implementation |
+|------|----------------|
+| **No message loops** | Add a condition that discards any

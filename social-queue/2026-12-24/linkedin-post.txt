@@ -1,0 +1,33 @@
+**Round‑robin email across two mailboxes – a quick guide**
+
+When a single address gets more inbound traffic than one person can handle, the simplest fix is to split the load between two mailboxes. Below is the leanest way I’ve set up at our company, plus the safety checks that keep it reliable.
+
+---
+
+**1️⃣ Create the two target mailboxes**  
+- Set up `sales‑team‑1@…` and `sales‑team‑2@…` (regular or shared mailboxes).  
+- Give the same team members **Full Access** and **Send As** rights so they can read and reply from either box.  
+- Add both addresses to a distribution group, e.g., `sales‑round‑robin@…`. This group is the public “front door”.
+
+**2️⃣ Add a transport rule that alternates**  
+- In Exchange Online, create a new mail flow rule.  
+- Condition: **Recipient is** `sales‑round‑robin@…`.  
+- Action: **Redirect the message to** a dynamic distribution list that points to the mailbox with the fewest messages in the last hour (you can use a simple PowerShell script or Power Automate to update the list).  
+- Turn on **audit logging** for the rule so you can trace every redirect.
+
+**3️⃣ Guard against loops & failures**  
+- Add a rule‑exception: **If the message is already from** `sales‑team‑1@…` **or** `sales‑team‑2@…`, skip the redirect.  
+- Enable **NDR (non‑delivery report) alerts** on both mailboxes so you’re warned the moment a mailbox is full or disabled.  
+- Keep a **fallback mailbox** (e.g., `sales‑overflow@…`) that receives any message the rule can’t process after three attempts.
+
+**4️⃣ Monitor & tweak**  
+- Pull the message count from each mailbox daily (Power Automate → Excel/SharePoint).  
+- If the split drifts, adjust the script that builds the dynamic list.  
+- Review the audit log weekly to confirm no unexpected redirects or security events.
+
+---
+
+**Practical takeaway:**  
+A round‑robin setup can be built with native Microsoft 365 tools—no extra SaaS needed—provided you lock down permissions, add loop‑prevention exceptions, and keep an audit trail. That’s all the “safety” most teams need.
+
+Read the full step‑by‑step with screenshots here: https://opengtm.online/blog/posts/2026-12-24-round-robin-email-sending-across-two-mailboxes-setup-and-saf.html

@@ -1,0 +1,16 @@
+1/ Round‑robin email routing lets you balance inbound messages between two mailboxes (e.g., sales‑team‑1 & sales‑team‑2) while keeping delivery reliable and auditable. Below is a no‑fluff, step‑by‑step guide for Microsoft 365/Exchange Online.  
+
+2/ **Step 1 – Prepare the mailboxes**  
+- Create two dedicated (or shared) mailboxes: `sales‑team‑1@company.com` & `sales‑team‑2@company.com`.  
+- Grant the same permission set (Full Access + Send As) to the support agents.  
+- Add both addresses to a distribution group, e.g., `sales‑round‑robin@company.com`; this will be the public address customers use.  
+
+3/ **Step 2‑4 – Routing & safety**  
+- **Transport rule**: In Exchange admin center, add a rule on the distribution group that runs a PowerShell script to toggle a hidden “last‑used” flag stored in a mailbox custom attribute.  
+- **Power Automate flow**: Trigger on new mail to the group, read the flag, forward the message to the mailbox not flagged, then update the flag.  
+- **Safety checks**:  
+  • Enable “Message trace” logging for every forward.  
+  • Add a loop‑prevention condition (if the message already has an X‑RoundRobin header, stop processing).  
+  • Set mailbox size alerts and enforce MFA for all users with access.  
+
+4/ Full walkthrough, script snippets, and compliance tips: https://opengtm.online/blog/posts/2026-12-24-round-robin-email-sending-across-two-mailboxes-setup-and-saf.html

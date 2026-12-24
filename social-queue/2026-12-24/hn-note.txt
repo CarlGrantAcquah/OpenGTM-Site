@@ -1,0 +1,14 @@
+**Round‑Robin Email Sending Across Two Mailboxes – Setup & Safety Rules**  
+
+- Create two dedicated (or shared) mailboxes (e.g., sales‑1@corp.com, sales‑2@corp.com) and give the same “Full Access + Send As” rights to the handling team.  
+- Add both addresses to a single distribution group (sales‑rr@corp.com) that external senders use as the public address.  
+- Implement the routing logic with an Exchange transport rule or a Power Automate flow that alternates the target mailbox on each incoming message (store the last‑used mailbox in a hidden attribute or a small Azure Table to avoid state loss).  
+- Enforce safety measures:  
+  * Prevent loops by checking the X‑Redirected‑From header before re‑routing.  
+  * Log every assignment (mailbox, timestamp, message‑ID) to a central audit store.  
+  * Apply rate‑limiting and size caps in the rule to avoid denial‑of‑service.  
+  * Monitor the flow health (failed deliveries, queue depth) and alert on anomalies.  
+
+The guide walks through each step with screenshots and PowerShell snippets, plus a checklist for compliance and fail‑over.  
+
+https://opengtm.online/blog/posts/2026-12-24-round-robin-email-sending-across-two-mailboxes-setup-and-saf.html
