@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://opengtm.online/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
-  <url><loc>https://opengtm.online/blog/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
-  <url><loc>https://opengtm.online/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://opengtm.online/blog/posts/2026-12-20-dns-mx-vs-smtp-verification-what-actually-lowers-bounce-rate.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://opengtm.online/blog/posts/2026-12-21-how-to-write-a-day-5-cold-email-follow-up-that-gets-replies-.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://opengtm.online/blog/posts/2026-12-22-natural-language-unsubscribe-detection-protecting-sender-rep.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://opengtm.online/blog/posts/2026-12-23-building-a-local-first-b2b-outbound-engine-with-python-and-s.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://opengtm.online/blog/posts/2026-12-24-round-robin-email-sending-across-two-mailboxes-setup-and-saf.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://opengtm.online/</loc><lastmod>2026-12-25</lastmod><priority>1.0</priority></url>
+  <url><loc>https://opengtm.online/blog/</loc><lastmod>2026-12-25</lastmod><priority>0.9</priority></url>
+  <url><loc>https://opengtm.online/clay-open-source-alternative/</loc><lastmod>2026-12-25</lastmod><priority>0.9</priority></url>
+  <url><loc>https://opengtm.online/open-gtm/</loc><lastmod>2026-12-25</lastmod><priority>0.9</priority></url>
+  <url><loc>https://opengtm.online/opengtm/</loc><lastmod>2026-12-25</lastmod><priority>0.9</priority></url>
+  <url><loc>https://opengtm.online/blog/posts/2026-12-18-how-to-handle-cold-email-replies-with-ai-without-hallucinati.html</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://opengtm.online/blog/posts/2026-12-20-dns-mx-vs-smtp-verification-what-actually-lowers-bounce-rate.html</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://opengtm.online/blog/posts/2026-12-21-how-to-write-a-day-5-cold-email-follow-up-that-gets-replies-.html</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://opengtm.online/blog/posts/2026-12-22-natural-language-unsubscribe-detection-protecting-sender-rep.html</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://opengtm.online/blog/posts/2026-12-23-building-a-local-first-b2b-outbound-engine-with-python-and-s.html</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://opengtm.online/blog/posts/2026-12-24-round-robin-email-sending-across-two-mailboxes-setup-and-saf.html</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
 </urlset>
