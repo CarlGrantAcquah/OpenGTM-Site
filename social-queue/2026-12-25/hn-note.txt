@@ -1,0 +1,14 @@
+**Why generic mailboxes (info@, sales@, support@, etc.) hurt cold‑email deliverability**
+
+- Role‑based addresses are often shared, so complaints, bounces, and authentication failures accumulate on a single mailbox and drag down the domain’s reputation.
+- ESPs treat person‑based or sub‑domain‑scoped addresses as higher‑trust signals because they can be linked to a real identity and have cleaner historical metrics.
+- Forwarding or aliasing generic mailboxes frequently breaks SPF/DKIM/DMARC alignment, causing messages to be flagged as spoofed.
+- The net effect is higher spam‑score, lower inbox placement, and reduced response rates for cold‑outreach campaigns.
+
+**What to do instead**  
+1. Audit each sending address with a reputation tool (e.g., OpenGTM, MXToolbox).  
+2. Replace role‑based mailboxes with unique first.last@yourcompany.com addresses, or isolate them on dedicated sub‑domains.  
+3. Ensure strict SPF/DKIM/DMARC alignment per address/sub‑domain.  
+4. Monitor per‑address engagement and automatically pause any address that exceeds a low spam‑report threshold.
+
+Full write‑up: https://opengtm.online/blog/posts/2026-12-25-why-invented-email-patterns-like-info-and-sales-hurt-cold-em.html

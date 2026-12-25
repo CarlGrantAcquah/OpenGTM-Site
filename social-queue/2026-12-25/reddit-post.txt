@@ -1,0 +1,42 @@
+**Title:**  
+Why using generic mailboxes like info@ or sales@ can tank your cold‑email deliverability  
+
+**Post:**  
+
+I’ve been digging into why a lot of cold‑email campaigns stall in the spam folder, and the answer often comes down to the “from” address. Generic role‑based mailboxes (info@, sales@, support@, etc.) look convenient, but they can actually hurt inbox placement. Below are the concrete things I’ve found that help fix the problem without any gimmicks.
+
+---
+
+### 1. Audit the reputation of every sending address  
+
+**What to do:** Run each address through a reputation checker (MXToolbox, Google Postmaster Tools, or the open‑source **OpenGTM** audit tool).  
+
+**Why it works:** Generic mailboxes tend to be shared across many use‑cases, so any spam complaints, bounces, or authentication failures accumulate on that single address and drag down the domain’s overall score.  
+
+**Tip:** Export the results, flag any address with a spam‑complaint rate above 0.5 % or authentication failures, and remove those from your cold‑outreach rotation.
+
+---
+
+### 2. Switch to person‑based or sub‑domain addresses  
+
+**What to do:** Instead of `info@yourcompany.com`, use `firstname.lastname@yourcompany.com` for each outbound rep or campaign. If a role‑based address is required, isolate it on a dedicated sub‑domain (e.g., `sales@outreach.yourcompany.com`).  
+
+**Why it works:** ESPs (Gmail, Outlook, Yahoo, etc.) treat person‑based addresses as higher‑trust signals because they can be linked to a real identity and usually have a cleaner complaint history. Sub‑domains keep any reputation damage separate from your main corporate domain.  
+
+**Tip:** Keep a simple spreadsheet that maps each list segment to its dedicated sending address so you don’t accidentally mix high‑risk and low‑risk traffic.
+
+---
+
+### 3. Tighten SPF/DKIM/DMARC alignment for each address  
+
+**What to do:** Generate a unique DKIM selector for every sending address or sub‑domain and publish the corresponding DNS TXT record. Make sure SPF includes only the IPs you actually send from for that address, and set DMARC to “reject” or “quarantine” for mis‑aligned messages.  
+
+**Why it works:** Generic addresses that forward or alias often break alignment, causing ESPs to flag the message as spoofed. Proper alignment proves the email really comes from you.  
+
+**Tip:** Use OpenGTM’s “auth‑check” module to validate SPF/DKIM/DMARC before each campaign launch; it will surface mis‑aligned selectors instantly.
+
+---
+
+### 4. Track engagement per address and pause the under‑performers  
+
+**What to do:** Build a real‑time dashboard (

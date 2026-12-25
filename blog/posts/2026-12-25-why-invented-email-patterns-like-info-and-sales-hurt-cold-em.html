@@ -1,0 +1,80 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Why invented email patterns like info@ and sales@ hurt cold email deliverability | OpenGTM</title><meta name='description' content='Why invented email patterns like info@ and sales@ hurt cold email deliverability — practical guide from OpenGTM.'><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0d14;color:#eef2ff;line-height:1.7}.wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style></head><body><div class='wrap'><p><a href='../index.html'>&larr; All Posts</a> &bull; <a href='../../index.html'>OpenGTM</a></p><p style='color:#9aa4bf;font-size:13px'>2026-12-25</p><h1>Why invented email patterns like info@ and sales@ hurt cold email deliverability</h1><blockquote><strong>TL;DR:</strong> Generic role‑based addresses like info@ or sales@ accumulate spam complaints and break authentication, dragging down your domain’s reputation. Switch to person‑based or sub‑domain‑isolated addresses, verify SPF/DKIM/DMARC alignment, and continuously audit performance to rescue cold‑email deliverability.</blockquote>
+
+<h2>What Competing Pages Miss</h2>
+<p>Most “how‑to” guides stop at “use a personal address” without explaining <em>why</em> generic prefixes are a hidden spam trigger. They also ignore the <strong>reputation bleed</strong> that occurs when a single mailbox handles both inbound support and outbound outreach, nor do they provide a concrete, open‑source audit workflow. This article fills those gaps with data‑driven steps, a side‑by‑side comparison table, and a ready‑to‑use checklist.</p>
+
+<h2>Why Generic Email Patterns Hurt Cold‑Email Deliverability</h2>
+<ul>
+  <li><strong>Shared complaint pool:</strong> Every spam report against <code>info@yourcompany.com</code> lowers the reputation of the entire <code>yourcompany.com</strong> domain, not just the address.</li>
+  <li><strong>Authentication mis‑alignment:</strong> Role‑based mailboxes often forward or alias, breaking SPF/DKIM alignment that ESPs (Gmail, Outlook, Yahoo) use to flag spoofed mail.</li>
+  <li><strong>Low‑trust signal:</strong> ESPs treat “info@” or “sales@” as automated senders, which historically have higher bounce and complaint rates than person‑based addresses.</li>
+  <li><strong>Domain‑wide impact:</strong> A single bad‑reputation address can cause <em>inbox placement</em> failures for all other campaigns, even those sent from perfectly clean addresses.</li>
+</ul>
+
+<h2>Four Concrete Operational Steps to Fix the Problem</h2>
+
+<h3>Step 1 – Audit Your Sending Addresses with a Reputation Lookup</h3>
+<p><strong>What to do:</strong> Run every outbound “from” address through a reputation checker such as MXToolbox, Google Postmaster Tools, or the open‑source <a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank">OpenGTM</a> audit.</p>
+<p><strong>Why it works:</strong> Reputation services surface spam‑complaint rates, bounce percentages, and authentication failures per address. Generic prefixes usually show higher complaint rates because they serve both inbound and outbound traffic.</p>
+<p><strong>Tip:</strong> Export the CSV from OpenGTM and flag any address with a spam‑complaint rate > 0.5 % or authentication failures; remove those from your cold‑outreach rotation.</p>
+
+<h3>Step 2 – Replace Generic Mailboxes with Person‑Based Addresses</h3>
+<p><strong>What to do:</strong> Assign a unique <code>firstname.lastname@yourcompany.com</code> address to each sales rep or campaign. If a role‑based address is unavoidable, isolate it on a dedicated sub‑domain (e.g., <code>sales@outreach.yourcompany.com</code>).</p>
+<p><strong>Why it works:</strong> Person‑based addresses are linked to a real identity, yielding lower historical complaint rates and higher trust scores in ESP algorithms. Sub‑domains protect your main domain’s reputation.</p>
+<p><strong>Tip:</strong> Keep a mapping sheet that ties each outbound list segment to its dedicated sending address to avoid mixing high‑risk and low‑risk traffic.</p>
+
+<h3>Step 3 – Implement Strict SPF/DKIM/DMARC Alignment per Sending Address</h3>
+<p><strong>What to do:</strong> Generate a unique DKIM selector for each sending address or sub‑domain and publish the corresponding DNS TXT record. Limit SPF to only the IPs you actually use for that address, and set DMARC to “reject” or “quarantine” for mis‑aligned messages.</p>
+<p><strong>Why it works:</strong> ESPs run pattern‑matching on authentication headers; any break in alignment (common with forwarded role‑based mailboxes) flags the message as spoofed.</p>
+<p><strong>Tip:</strong> Use OpenGTM’s <code>auth‑check</code> module to validate SPF/DKIM/DMARC for every address before a campaign launch; the tool will surface mis‑aligned selectors instantly.</p>
+
+<h3>Step 4 – Monitor Engagement & Auto‑Pause Low‑Performing Addresses</h3>
+<p><strong>What to do:</strong> Build a real‑time dashboard (Google Data Studio, Power BI, or a simple spreadsheet) that tracks opens, clicks, bounces, and spam‑report rates per sending address. Define an auto‑pause rule: if <code>spam‑report > 0.2 %</code> or <code>bounce > 2 %</code> for three consecutive days, suspend that address.</p>
+<p><strong>Why it works:</strong> Continuous monitoring catches reputation decay early, preventing a single bad address from contaminating the entire domain.</p>
+<p><strong>Tip:</strong> Pair the dashboard with OpenGTM’s webhook integration to receive instant alerts when thresholds are breached.</p>
+
+<h2>Approach Comparison</h2>
+<table style="width:100%;border-collapse:collapse;">
+  <thead>
+    <tr style="background:#f2f2f2;">
+      <th style="border:1px solid #ddd;padding:8px;">Approach</th>
+      <th style="border:1px solid #ddd;padding:8px;">Deliverability Impact</th>
+      <th style="border:1px solid #ddd;padding:8px;">Reputation Risk</th>
+      <th style="border:1px solid #ddd;padding:8px;">Setup Complexity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;"><code>info@yourcompany.com</code> (generic)</td>
+      <td style="border:1px solid #ddd;padding:8px;">Low – frequent spam folder placement</td>
+      <td style="border:1px solid #ddd;padding:8px;">High – shared complaint pool</td>
+      <td style="border:1px solid #ddd;padding:8px;">Very low (no changes needed)</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;"><code>john.doe@yourcompany.com</code> (person‑based)</td>
+      <td style="border:1px solid #ddd;padding:8px;">High – better inbox placement</td>
+      <td style="border:1px solid #ddd;padding:8px;">Low – isolated complaint history</td>
+      <td style="border:1px solid #ddd;padding:8px;">Low – create mailbox + DKIM</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;"><code>sales@outreach.yourcompany.com</code> (sub‑domain)</td>
+      <td style="border:1px solid #ddd;padding:8px;">Medium‑High – sub‑domain isolation improves trust</td>
+      <td style="border:1px solid #ddd;padding:8px;">Medium – still role‑based but isolated</td>
+      <td style="border:1px solid #ddd;padding:8px;">Medium – DNS changes + separate DKIM</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Before You Launch: 10‑Point Checklist</h2>
+<ul>
+  <li>✅ Verify SPF includes only the sending IPs for each address.</li>
+  <li>✅ Generate a unique DKIM selector per address or sub‑domain.</li>
+  <li>✅ Publish DMARC with “p=reject” (or “quarantine”) and enable aggregate reports.</li>
+  <li>✅ Run every “from” address through OpenGTM’s reputation lookup.</li>
+  <li>✅ Replace any remaining generic mailboxes with person‑based or sub‑domain addresses.</li>
+  <li>✅ Add a clear, personalized “reply‑to” header that matches the “from” address.</li>
+  <li>✅ Test email rendering and spam‑score using tools like Mail‑Tester.com.</li>
+  <li>✅ Set up a real‑time engagement dashboard (opens, clicks, bounces, spam reports).</li>
+  <li>✅ Define auto‑pause thresholds (spam‑report > 0.2 %, bounce > 2 %).</li>
+  <li>✅ Document every address in a central “sending‑address registry”</div><link rel="icon" type="image/png" href="../../favicon.png" /><style id="opengtm-blog-fix">body{background:#060913!important;color:#e2e8f0!important;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;}main,article,.container,.post,.content{max-width:780px!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px;padding-right:20px;box-sizing:border-box;}pre,code{white-space:pre-wrap!important;word-break:break-word!important;overflow-wrap:anywhere!important;max-width:100%!important;box-sizing:border-box;}pre{overflow-x:auto!important;padding:14px 16px!important;border-radius:12px!important;background:rgba(15,23,42,0.85)!important;border:1px solid rgba(148,163,184,0.2)!important;}table{display:block;width:100%!important;overflow-x:auto!important;border-collapse:collapse;}img{max-width:100%;height:auto;}.author-box{max-width:780px!important;margin:44px auto 40px!important;padding:26px!important;border:1px solid rgba(148,163,184,0.2)!important;border-radius:20px!important;background:rgba(15,23,42,0.88)!important;color:#e2e8f0!important;display:flex!important;gap:20px!important;align-items:center!important;flex-wrap:wrap!important;box-sizing:border-box!important;}.author-box a{padding:6px 12px;border-radius:8px;background:rgba(148,163,184,0.12);color:#e2e8f0!important;border:1px solid rgba(148,163,184,0.2);text-decoration:none!important;font-size:13px;font-weight:600;}.author-box a:hover{background:rgba(99,102,241,0.25);color:#fff!important;}@media(max-width:680px){.author-box{flex-direction:column!important;text-align:center!important;}.author-box .ab-links{justify-content:center!important;}}</style><div class="author-box"><img src="../../author.png" alt="Carl Grant-Acquah" style="width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid rgba(129,140,248,0.45);flex-shrink:0;" /><div style="flex:1;min-width:220px;"><div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Built by Carl Grant-Acquah</div><p style="margin:0 0 12px;font-size:14px;color:#94a3b8;line-height:1.55;">Independent builder based in Accra, Ghana. I built OpenGTM so solo founders and small teams can run honest, verifiable B2B outbound and AI reply workflows without hitting a $30 card wall.</p><div class="ab-links" style="display:flex;gap:10px;flex-wrap:wrap;"><a href="mailto:carl@opengtm.online">carl@opengtm.online</a><a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book a 30-min call</a><a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">GitHub Repo</a><a href="../../index.html#waitlist">Join Waitlist</a></div></div></div>
+</body></html>

@@ -1,0 +1,20 @@
+Why invented email patterns like info@ and sales@ hurt cold‑email deliverability  
+
+When we started sending cold outreach from generic mailboxes (info@, sales@, support@) we noticed a steady drop in inbox placement. The reason isn’t magic – it’s reputation.
+
+**What happens:**  
+A role‑based address is often shared by many people, forwards to other inboxes, and accumulates bounces and spam complaints. ESPs see that activity as a signal that the address is low‑trust, and they push the messages into the spam folder – sometimes for the entire domain.
+
+**What works instead:**  
+
+1️⃣ **Audit every sending address.** Run them through a reputation checker (MXToolbox, Google Postmaster Tools, or the open‑source OpenGTM). Flag any address with a high complaint or authentication‑failure rate and pull it out of your cold‑outreach rotation.
+
+2️⃣ **Use person‑based addresses.** Create first‑name.last‑name@yourcompany.com for each rep, or isolate a role‑based address on a dedicated sub‑domain (sales@outreach.yourcompany.com). This gives ESPs a clearer identity and protects your main domain’s reputation.
+
+3️⃣ **Align SPF/DKIM/DMARC per address.** Generate a unique DKIM selector for each sending address or sub‑domain, keep SPF tight, and set DMARC to “reject” or “quarantine” for mis‑aligned mail. Proper authentication removes a common spam trigger.
+
+4️⃣ **Monitor engagement per address and pause the weak ones.** A simple dashboard that tracks opens, clicks, bounces and spam reports lets you automatically stop using any address that exceeds a tiny complaint threshold (e.g., 0.2 %).  
+
+**Takeaway:** If you’re still sending cold emails from generic mailboxes, switch to individual or sub‑domain addresses, verify authentication, and keep a close eye on each address’s health. It’s a small change that can lift your inbox placement dramatically.
+
+Read the full breakdown here: https://opengtm.online/blog/posts/2026-12-25-why-invented-email-patterns-like-info-and-sales-hurt-cold-em.html
