@@ -1,0 +1,36 @@
+**Title:** Open‑source replacements for Clay, Explee, and Apollo that actually work for solo founders  
+
+---
+
+When you’re the only person wearing every hat in a startup, every dollar (and every minute) counts. The three SaaS tools that often end up on a solo founder’s wish list are:
+
+* **Clay** – data enrichment & spreadsheet‑style CRM  
+* **Explee** – quick explainer‑video/animation creation  
+* **Apollo** – prospect‑search, enrichment, and outbound sequencing  
+
+All three have solid paid plans, but there are mature, free‑or‑open‑source projects that can cover the same ground with a bit of DIY. Below are the concrete steps I followed to replace each service without sacrificing the core functionality I needed.
+
+---
+
+### 1. Start with a feature‑by‑feature map  
+
+| Core need | Clay | Explee | Apollo |
+|-----------|------|--------|--------|
+| Structured data enrichment (e.g., company size, tech stack) | ✔️ | – | ✔️ |
+| Spreadsheet‑style UI for bulk editing | ✔️ | – | – |
+| Interactive video/animation export | – | ✔️ | – |
+| Prospect search & filtering | – | – | ✔️ |
+| Automated outreach sequencing | – | – | ✔️ |
+| API / webhook integration | ✔️ | ✔️ | ✔️ |
+
+Writing this matrix forces you to see *what* you actually rely on, not just the brand name.
+
+---
+
+### 2. Find the open‑source equivalents  
+
+| Feature | Open‑source tool(s) that cover it | Quick start notes |
+|---------|-----------------------------------|-------------------|
+| Data enrichment & bulk editing | **OpenGTM** (self‑hosted enrichment engine) + **NocoDB** (Airtable‑like UI) | Both run on Docker; OpenGTM pulls from public APIs (Clearbit, Crunchbase) and writes back to a Postgres table that NocoDB can display. |
+| Video/animation creation | **Manim** (Python animation library) • **Synfig Studio** (2‑D vector animation) • **OpenShot** (simple video editor) | Manim is script‑driven – great for data‑driven explainer clips. Synfig offers a GUI if you prefer drag‑and‑drop. |
+| Prospect search & enrichment | **Scrapy** + custom pipelines (e.g., OpenCage, Hunter.io free tier) • **Mautic** (lead management) | Scrapy spiders can pull Linked

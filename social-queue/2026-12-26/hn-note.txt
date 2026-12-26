@@ -1,0 +1,10 @@
+**TL;DR:**  
+A solo founder can replace Clay, Explee, and Apollo with fully open‑source stacks:
+
+- **Data enrichment / spreadsheet UI:** OpenGTM + NocoDB (self‑hosted Airtable clone) or Metabase + dbt.  
+- **Explainer‑video / animation:** OpenShot, Shotcut, Manim, or Synfig Studio (MIT‑licensed).  
+- **Sales intelligence / prospect search:** Mautic for lead scoring, custom Scrapy pipelines for enrichment, or self‑hosted Apollo‑style DB built on Postgres + Hasura.
+
+All three workflows can be glued together with lightweight automation (e.g., n8n or Huginn) and run on a single VPS, keeping costs near zero.
+
+Read the full guide: https://opengtm.online/blog/posts/2026-12-26-best-open-source-alternatives-to-clay-explee-and-apollo-for-.html

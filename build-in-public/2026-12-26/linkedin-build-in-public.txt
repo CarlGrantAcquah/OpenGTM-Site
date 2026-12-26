@@ -1,0 +1,1 @@
+I was offered a $30 credit card wall for free credits on a hosted service. I refused and built OpenGTM locally, keeping it open‑source and free of any payment barriers. Now we have a local‑first B2B outbound engine with a Resource‑Aware AI Auto‑Reply Pipeline that anyone can run on their own hardware.

@@ -1,0 +1,13 @@
+When you’re the only person wearing every hat, every dollar counts.  
+I’ve been looking for free, self‑hosted tools that can do what Clay, Explee, and Apollo do for larger teams – and I found a handful that work surprisingly well for a solo founder.
+
+**Data enrichment & spreadsheet‑style workflows** – OpenGTM (self‑hosted) + NocoDB give you a spreadsheet UI with API‑first enrichment, no recurring SaaS fees.  
+
+**Explainer‑video & animation** – OpenShot, Shotcut, or the Python‑based Manim let you create short animated clips without a pricey subscription.  
+
+**Sales‑intelligence & prospecting** – A lightweight stack of Scrapy (for web scraping), an OpenCage geocoder, and Mautic for lead scoring can replace Apollo’s prospect search and sequencing.
+
+**Practical takeaway:** Pick one open‑source piece for each need, host it on a cheap VPS, and connect them with simple webhooks or Zapier‑like open‑source alternatives (n8n, Huginn). You end up with a functional stack that costs almost nothing and scales as you grow.
+
+If you want the full comparison, the feature matrix, and step‑by‑step wiring instructions, check out the article here:  
+https://opengtm.online/blog/posts/2026-12-26-best-open-source-alternatives-to-clay-explee-and-apollo-for-.html

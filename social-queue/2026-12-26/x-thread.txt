@@ -1,0 +1,22 @@
+**1/4**  
+Solo founder? You need free tools that cover the three SaaS you’re replacing: data enrichment (Clay), visual storytelling (Explee) and sales‑intelligence (Apollo). Below are the open‑source pieces that can be self‑hosted with minimal ops.
+
+**2/4**  
+**Clay → data enrichment & spreadsheet UI**  
+- **OpenGTM** – self‑hosted enrichment engine, API‑first, works with CSV/Sheets.  
+- **NocoDB** – Airtable‑style UI on any SQL DB; perfect for cleaning and enriching rows.  
+- **Metabase + dbt** – quick visual query builder + transformation layer for bulk enrichment.  
+All run on a cheap VPS and integrate via webhooks or Zapier‑like open‑source alternatives (e.g., **n8n**).
+
+**3/4**  
+**Explee → video/animation**  
+- **OpenShot** or **Shotcut** – full‑featured video editors, MIT‑licensed, export to MP4/WebM.  
+- **Manim** – Python library for programmatic animations (great for data‑driven explainer clips).  
+- **Synfig Studio** – vector‑based 2D animation, no watermark, ideal for simple motion graphics.  
+Combine with **OBS** for screen‑capture tutorials if you need live‑recorded walkthroughs.
+
+**4/4**  
+**Apollo → sales‑intelligence & outreach**  
+- **Mautic** – open‑source marketing automation, lead scoring, email sequencing.  
+- **EspoCRM** – lightweight CRM with built‑in prospect search and activity tracking.  
+- **Custom Scrapy + OpenC

@@ -1,0 +1,1 @@
+I turned down a $30 credit card wall that promised free usage. Instead I set up OpenGTM on my own laptop, keeping everything local and open‑source. The result is a B2B outbound engine that runs without any hidden fees and respects the user's data.

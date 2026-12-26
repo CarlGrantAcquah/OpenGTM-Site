@@ -1,0 +1,1 @@
+I said no to a $30 credit card wall that would have given me free credits. I pulled the code for OpenGTM and ran it on my own machine, making it truly local‑first and open‑source. The engine now works without any payment gate, and the AI auto‑reply pipeline only uses the resources you give it.
