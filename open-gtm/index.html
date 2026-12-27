@@ -73,6 +73,37 @@
   <li><a href="/blog/">Daily OpenGTM Deliverability &amp; Outbound Blog</a></li>
 </ul>
 
+<h2>Compact Stack Comparison: Closed SaaS vs. Open GTM</h2>
+    <table>
+      <tr><th>Layer</th><th>Closed SaaS Stack</th><th>OpenGTM (Open GTM)</th></tr>
+      <tr><td>Data ownership</td><td>Vendor cloud tables</td><td>Local SQLite database</td></tr>
+      <tr><td>Verification</td><td>Per-credit add-on</td><td>Built-in DNS MX + SMTP checks</td></tr>
+      <tr><td>Sending limits</td><td>Opaque / extra seat fees</td><td>Round-robin up to 20 SMTP accounts with per-inbox caps</td></tr>
+      <tr><td>Reply safety</td><td>Risk of hallucinated links</td><td>Resource Vault grounded AI replies + auto <code>550</code> suppression</td></tr>
+    </table>
+
+    <h2>10-Point Before You Launch Checklist</h2>
+    <ul>
+      <li>Keep <code>.env</code> secrets private and excluded from Git commits.</li>
+      <li>Use dedicated App Passwords with 2-Step Verification on each sending mailbox.</li>
+      <li>Warm new or quiet mailboxes slowly at 20–30 cold emails/day before raising caps.</li>
+      <li>Send a single test email to yourself before launching any full batch.</li>
+      <li>Check scraped page descriptions so zero navigation text leaks into drafts.</li>
+      <li>Separate cold sending mailboxes from your main brand inbox (<code>carl@opengtm.online</code>).</li>
+      <li>Exclude already-contacted domains across discovery waves.</li>
+      <li>Fill in your local Resource Vault before turning on 1-click AI reply drafts.</li>
+      <li>Keep IMAP watcher running to catch natural-language opt-outs and hard bounces.</li>
+      <li>Inspect reply quality after every batch before expanding daily volume.</li>
+    </ul>
+
+    <h2>Limits and Human Verification</h2>
+    <p>Open-source tooling gives you visibility and lower software costs, not automatic inbox placement. Bad targeting, weak copy, or aggressive daily volume will still hurt deliverability. Always verify lead relevance, test drafts manually, and keep human sign-off on high-value replies.</p>
+
+    <h2>FAQ</h2>
+    <p><strong>Is Open GTM only for developers?</strong> No—once cloned and configured with <code>.env</code>, OpenGTM runs through a clean local web dashboard at <code>localhost:4317</code>.</p>
+    <p><strong>Where is the official OpenGTM GitHub repo?</strong> Clone the clean MIT repository at <a href="https://github.com/CarlGrantAcquah/OpenGTM">github.com/CarlGrantAcquah/OpenGTM</a>.</p>
+    <p><strong>Can I use OpenGTM alongside paid tools later?</strong> Yes—because your leads live in SQLite, you can export or pair them with any CRM whenever you scale.</p>
+
     <div>
       <a class="cta" href="https://github.com/CarlGrantAcquah/OpenGTM">Clone OpenGTM on GitHub (MIT)</a>
       <a class="cta alt" href="/blog/">More GTM Guides</a>

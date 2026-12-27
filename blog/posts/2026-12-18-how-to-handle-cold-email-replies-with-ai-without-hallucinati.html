@@ -137,6 +137,11 @@
 
 
 
+<h2>FAQ</h2>
+<p><strong>Can I run OpenGTM locally with free-tier tools?</strong> Yes—the repository is MIT-licensed and runs on Python 3 + SQLite using your own search/LLM keys and SMTP mailboxes.</p>
+<p><strong>How does OpenGTM prevent sending to bounced or unsubscribed leads?</strong> It runs DNS MX/SMTP checks before sending and polls IMAP replies to auto-suppress natural-language opt-outs and <code>550</code> hard bounces.</p>
+<p><strong>How many mailboxes can OpenGTM rotate across?</strong> Up to 20 configured SMTP accounts in <code>.env</code>, each governed by your per-inbox daily cap.</p>
+
 <div class="author-box">
   <img src="../../author.png" alt="Carl Grant-Acquah" style="width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid rgba(129,140,248,0.45);flex-shrink:0;" />
   <div style="flex:1;min-width:220px;">
