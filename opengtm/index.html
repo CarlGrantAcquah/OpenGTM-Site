@@ -20,6 +20,7 @@
     li { margin:8px 0; }
     a { color:#a78bfa; }
     pre { background:#0f172a; border:1px solid rgba(148,163,184,.2); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:14px; color:#e2e8f0; }
+    blockquote { margin:18px 0 26px; padding:16px 20px; border-left:3px solid #7c3aed; background:rgba(15,23,42,.85); border-radius:10px; color:#e2e8f0; }
     code { background:#0f172a; padding:2px 6px; border-radius:5px; font-size:14px; color:#e2e8f0; }
     table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; display:block; overflow-x:auto; }
     th, td { border:1px solid rgba(148,163,184,.2); padding:10px 12px; text-align:left; }
@@ -41,6 +42,8 @@
     </nav>
     <h1>OpenGTM: What It Is, How It Works, and How It Differs</h1>
     <div class="meta">Updated 2026-12-23 · By Carl Grant-Acquah · OpenGTM</div>
+
+    <blockquote><strong>TL;DR:</strong> OpenGTM (opengtm.online) is a local-first, MIT-licensed B2B outbound and AI reply engine built in Python and SQLite—distinct from unrelated GTM projects sharing the same name. Run discovery, MX/SMTP verification, round-robin sending, and grounded replies locally with zero $30 card wall.</blockquote>
     
 <p><strong>OpenGTM</strong> (hosted at <a href="https://opengtm.online/">opengtm.online</a>) is a free, open-source (MIT) B2B outbound and AI reply engine built by Carl Grant-Acquah in Accra, Ghana. If you searched for “OpenGTM,” note that several unrelated projects share similar names—this page explains the local-first Python + SQLite outbound tool at <strong>opengtm.online</strong>.</p>
 
@@ -62,7 +65,34 @@
   <li><strong>Privacy:</strong> your leads, suppression list, and campaign history stay inside your own local SQLite file.</li>
 </ul>
 
-<h2>FAQ</h2>
+<h2>OpenGTM vs. Typical Paid Outbound SaaS</h2>
+    <table>
+      <tr><th>Attribute</th><th>Paid Outbound SaaS</th><th>OpenGTM (opengtm.online)</th></tr>
+      <tr><td>Minimum card wall</td><td>Often $30+/mo upfront</td><td>$0 (MIT license, BYO keys)</td></tr>
+      <tr><td>Database &amp; privacy</td><td>Hosted vendor servers</td><td>Local SQLite on your laptop</td></tr>
+      <tr><td>Multi-inbox rotation</td><td>Seat/mailbox add-on fees</td><td>Up to 20 SMTP/Gmail accounts built in</td></tr>
+      <tr><td>Unsubscribe &amp; bounce</td><td>Basic lists</td><td>Auto <code>550</code> bounce &amp; natural-language opt-out suppression</td></tr>
+    </table>
+
+    <h2>10-Point Before You Launch Checklist</h2>
+    <ul>
+      <li>Confirm you cloned the official repo (<code>CarlGrantAcquah/OpenGTM</code>).</li>
+      <li>Keep your <code>.env</code> file outside Git and never paste App Passwords publicly.</li>
+      <li>Enable 2-Step Verification and App Passwords on each connected Gmail account.</li>
+      <li>Start at 20–50 emails/day per aged mailbox rather than spiking volume immediately.</li>
+      <li>Run a 1-lead test draft and verify the sender name and target URL.</li>
+      <li>Confirm <code>scrape_text()</code> strips navigation/header/footer noise properly.</li>
+      <li>Verify MX/SMTP checks complete before launching sends.</li>
+      <li>Fill in your local Resource Vault (pricing, demo URL, booking link).</li>
+      <li>Keep IMAP reply polling active for automatic opt-out and <code>550</code> bounce handling.</li>
+      <li>Review first replies manually before scaling lead batch sizes to 500–1,000.</li>
+    </ul>
+
+    <h2>Limits and Human Verification</h2>
+    <p>OpenGTM is intentionally local-first: it requires Python 3, your own API keys, and reliable internet for SMTP/IMAP polling. ISP port-25 blocks can defer live SMTP verification (<code>mx_valid_port25_blocked</code>), and free Gmail accounts enforce rate limits. Always inspect your drafts and replies before scaling.</p>
+
+    <h2>FAQ</h2>
+    <p><strong>Does opengtm.online offer a hosted version?</strong> A hosted beta waitlist is available on the homepage for teams that prefer not to self-host API keys.</p>
 <p><strong>Is OpenGTM really free to run?</strong> Yes—the repository is MIT-licensed. You only bring your own search/LLM keys and SMTP accounts (free tiers work for small tests).</p>
 <p><strong>How is opengtm.online different from other OpenGTM projects?</strong> <code>opengtm.online</code> is specifically the local-first Python + SQLite outbound and AI reply engine with round-robin Gmail caps and grounded Resource Vault replies.</p>
 

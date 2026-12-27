@@ -20,6 +20,7 @@
     li { margin:8px 0; }
     a { color:#a78bfa; }
     pre { background:#0f172a; border:1px solid rgba(148,163,184,.2); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:14px; color:#e2e8f0; }
+    blockquote { margin:18px 0 26px; padding:16px 20px; border-left:3px solid #7c3aed; background:rgba(15,23,42,.85); border-radius:10px; color:#e2e8f0; }
     code { background:#0f172a; padding:2px 6px; border-radius:5px; font-size:14px; color:#e2e8f0; }
     table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; display:block; overflow-x:auto; }
     th, td { border:1px solid rgba(148,163,184,.2); padding:10px 12px; text-align:left; }
@@ -41,6 +42,8 @@
     </nav>
     <h1>Clay Open Source Alternative: How to Run B2B Outbound Locally for Free</h1>
     <div class="meta">Updated 2026-12-23 · By Carl Grant-Acquah · OpenGTM</div>
+
+    <blockquote><strong>TL;DR:</strong> Clay excels for RevOps teams with a budget for 50+ cloud enrichment providers. If you want a free, MIT-licensed Clay open source alternative that runs locally in Python + SQLite with built-in MX/SMTP verification, round-robin Gmail caps, and grounded AI replies, OpenGTM covers the full loop on your own laptop.</blockquote>
     
 <p>If you are searching for a <strong>Clay open source alternative</strong>, you probably ran into the same wall most solo founders and small agencies hit: paid GTM platforms lock basic lead discovery, enrichment, and outreach behind expensive monthly credits and credit-card paywalls.</p>
 <p>You do not need a complex enterprise spreadsheet or a recurring SaaS subscription just to find real businesses, verify their email addresses, send small targeted campaigns, and answer interested replies.</p>
@@ -77,7 +80,25 @@
 <p><strong>Choose Clay</strong> if you have a dedicated RevOps budget and need 50+ commercial data providers chained together inside one cloud table.</p>
 <p><strong>Choose OpenGTM</strong> if you want a transparent, MIT-licensed, local-first outbound engine where you own your SQLite database, protect your sender reputation with automatic <code>550</code> bounce and opt-out suppression, and avoid paying for monthly credits while testing offers.</p>
 
-<h2>FAQ</h2>
+<h2>10-Point Before You Launch Checklist</h2>
+    <ul>
+      <li>Confirm your <code>.env</code> file is gitignored before pushing any fork.</li>
+      <li>Add only clean, aged SMTP/Gmail accounts with 2-Step Verification and App Passwords enabled.</li>
+      <li>Start daily caps conservatively (20–50 cold emails/day per aged mailbox).</li>
+      <li>Run a 1-lead test send to your own inbox to verify subject, body, URL, and signature.</li>
+      <li>Verify <code>scrape_text()</code> pulled your real meta description (no navbar or CSS noise).</li>
+      <li>Keep your primary brand domain for inbound replies and partnerships—not cold blasts.</li>
+      <li>Always run DNS MX + SMTP verification before adding leads to a send queue.</li>
+      <li>Populate your local Resource Vault with real pricing, demo link, and booking URL.</li>
+      <li>Verify IMAP reply polling is active so unsubscribes and <code>550</code> bounces auto-suppress.</li>
+      <li>Review first-wave replies manually before scaling to larger batches (100–500+ leads).</li>
+    </ul>
+
+    <h2>Limits and Human Verification</h2>
+    <p>OpenGTM does not replace 50+ paid enrichment waterfalls or commercial intent databases. Port-25 blocks on home networks can defer live SMTP handshakes (<code>mx_valid_port25_blocked</code>), and personal Gmail accounts can still throttle high volume. Review every drafted campaign, lead list, and AI reply before sending.</p>
+
+    <h2>FAQ</h2>
+    <p><strong>Does OpenGTM require monthly Clay credits?</strong> No. OpenGTM is MIT-licensed and free to self-host with your own search and LLM API keys.</p>
 <p><strong>Does OpenGTM require Docker or a cloud server?</strong> No. It runs directly with Python 3 and SQLite on macOS, Linux, or Windows.</p>
 <p><strong>Can I use multiple Gmail accounts?</strong> Yes. OpenGTM supports round-robin rotation across up to 20 configured SMTP accounts with per-inbox daily caps.</p>
 
