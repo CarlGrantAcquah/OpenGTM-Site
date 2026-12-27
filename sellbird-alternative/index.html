@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sellbird Alternative: Open-Source MIT Outbound Without Paid AI Subscriptions (OpenGTM)</title>
-  <meta name="description" content="Looking for a Sellbird alternative? Compare Sellbird (AGPL-3.0, requires Claude Pro/Codex) vs OpenGTM (MIT, free-tier API keys, up to 20 round-robin SMTP accounts)." />
+  <title>Sellbird Alternative: OpenGTM (MIT, No Paid Claude or Codex Plan Required)</title>
+  <meta name="description" content="Looking for a Sellbird alternative? Compare Sellbird (AGPL-3.0, requires Claude Pro/Max or Codex) vs OpenGTM (MIT, free-tier API keys, up to 20 round-robin SMTP accounts) with a 10-point launch checklist." />
   <link rel="canonical" href="https://opengtm.online/sellbird-alternative/" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <style>
@@ -13,12 +13,13 @@
     nav a { color:#94a3b8; text-decoration:none; font-size:14px; margin-right:16px; }
     nav a:hover { color:#fff; }
     h1 { font-size:clamp(28px,5vw,40px); line-height:1.18; margin:26px 0 10px; color:#fff; }
-    .meta { color:#94a3b8; font-size:13px; margin-bottom:28px; }
+    .meta { color:#94a3b8; font-size:13px; margin-bottom:24px; }
     h2 { font-size:24px; color:#fff; margin:34px 0 12px; line-height:1.25; }
     p, li { color:#cbd5e1; font-size:16px; }
     ul, ol { padding-left:22px; }
     li { margin:8px 0; }
     a { color:#a78bfa; }
+    blockquote { margin:18px 0 26px; padding:16px 20px; border-left:3px solid #7c3aed; background:rgba(15,23,42,.85); border-radius:10px; color:#e2e8f0; }
     code { background:#0f172a; padding:2px 6px; border-radius:5px; font-size:14px; color:#e2e8f0; }
     table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; display:block; overflow-x:auto; }
     th, td { border:1px solid rgba(148,163,184,.2); padding:10px 12px; text-align:left; }
@@ -41,35 +42,61 @@
     <h1>Sellbird Alternative: OpenGTM (MIT, No Paid Claude or Codex Plan Required)</h1>
     <div class="meta">Updated 2026-12-27 · By Carl Grant-Acquah · OpenGTM</div>
 
-    <p>If you are looking for a <strong>Sellbird alternative</strong>, both Sellbird and <a href="https://opengtm.online/">OpenGTM</a> solve the same core problem: replacing expensive monthly AI SDR and outbound subscriptions with a local-first Python + SQLite tool you control.</p>
-    <p>The biggest differences come down to <strong>license terms</strong>, <strong>which AI plan you are required to pay for</strong>, and <strong>multi-inbox sending</strong>.</p>
+    <blockquote><strong>TL;DR:</strong> Sellbird (AGPL-3.0) is a solid open-source outbound agent if you already pay for Claude Pro/Max or ChatGPT Codex. If you want a permissive MIT license, free-tier API key support (like Groq), a local web UI, and round-robin rotation across up to 20 SMTP mailboxes, OpenGTM is the cleaner alternative.</blockquote>
+
+    <p>If you searched for a <strong>Sellbird alternative</strong>, you already know why founders are leaving expensive AI SDR subscriptions: you want to own your lead data, inspect how emails get verified, and send from your own inbox without paying monthly per-seat fees.</p>
+
+    <h2>What Competing Comparison Pages Miss About Sellbird</h2>
+    <p>Most alternative lists group Sellbird alongside closed SaaS platforms without noting the practical setup constraints that matter once you actually install it:</p>
+    <ul>
+      <li><strong>No free-tier AI support:</strong> Sellbird runs its AI workflow through the Claude Code CLI or Codex CLI, requiring a paid Claude Pro/Max or ChatGPT plan.</li>
+      <li><strong>AGPL-3.0 copyleft licensing:</strong> If you modify Sellbird and offer it as a hosted service or client app, AGPL-3.0 carries source-disclosure requirements.</li>
+      <li><strong>Built for single-user, single-inbox volume:</strong> Sellbird focuses on one person writing to a handful of companies per day rather than multi-inbox rotation with per-mailbox daily caps.</li>
+    </ul>
 
     <h2>Sellbird vs. OpenGTM: Honest Side-by-Side Comparison</h2>
     <table>
       <tr><th>Feature</th><th>Sellbird (AGPL-3.0)</th><th>OpenGTM (MIT)</th></tr>
       <tr><td>License</td><td>AGPL-3.0 (copyleft)</td><td>MIT (permissive, commercial-friendly)</td></tr>
-      <tr><td>AI requirement</td><td>Requires paid Claude Pro/Max (Claude Code CLI) or ChatGPT Codex plan</td><td>Works with standard API keys (including free-tier Groq)</td></tr>
-      <tr><td>Local database</td><td>SQLite + YAML config</td><td>SQLite + clean local web UI (<code>localhost:4317</code>)</td></tr>
+      <tr><td>AI requirement</td><td>Paid Claude Pro/Max (Claude Code CLI) or ChatGPT Codex plan</td><td>Standard API keys (including free-tier Groq)</td></tr>
+      <tr><td>Interface &amp; database</td><td>SQLite + YAML config</td><td>Local web UI (<code>localhost:4317</code>) + SQLite</td></tr>
       <tr><td>Email verification</td><td>Built-in contact checks</td><td>Same-domain extraction + DNS MX &amp; SMTP checks</td></tr>
-      <tr><td>Multi-inbox sending</td><td>Built for single-user, low daily volume</td><td>Round-robin across up to 20 SMTP/Gmail accounts with daily caps</td></tr>
+      <tr><td>Multi-inbox sending</td><td>Single-user, low daily volume</td><td>Round-robin across up to 20 SMTP/Gmail accounts with daily caps</td></tr>
       <tr><td>Reply &amp; bounce safety</td><td>Human-approved drafts</td><td>Auto <code>550</code> bounce &amp; opt-out suppression + Resource Vault grounded AI replies</td></tr>
     </table>
 
-    <h2>Why Founders Switch From Sellbird to OpenGTM</h2>
+    <h2>Actionable Setup: Switching to OpenGTM in 5 Minutes</h2>
+    <ol>
+      <li>Clone <a href="https://github.com/CarlGrantAcquah/OpenGTM">github.com/CarlGrantAcquah/OpenGTM</a> onto your Mac, Linux, or Windows machine.</li>
+      <li>Copy <code>.env.example</code> to <code>.env</code> and add your search key, LLM key (e.g., Groq free tier), and one or more Gmail App Passwords (<code>SMTP_USER</code>, <code>SMTP_PASS</code>, up to <code>SMTP_USER_20</code>).</li>
+      <li>Run <code>python3 -u app.py</code> and open <code>http://localhost:4317</code>.</li>
+      <li>Paste your target website URL, review the scraped summary, verify same-domain leads via MX/SMTP, and send a small 5–10 lead test batch first.</li>
+      <li>Add your approved pricing, demo link, and booking URL to the local <strong>Resource Vault</strong> so AI reply drafts never invent offers.</li>
+    </ol>
+
+    <h2>10-Point Before You Launch Checklist</h2>
     <ul>
-      <li><strong>No mandatory Claude Pro or ChatGPT Codex subscription:</strong> Sellbird is built to run through Claude Code CLI or Codex on a paid subscription—free-tier AI accounts are not supported. OpenGTM lets you plug in standard API keys (including free-tier Groq) so testing costs stay near zero.</li>
-      <li><strong>Permissive MIT license:</strong> Unlike AGPL-3.0, OpenGTM’s MIT license lets you fork, customize, and embed it freely into internal or client workflows.</li>
-      <li><strong>Built-in multi-inbox round-robin rotation:</strong> Rotate sends across up to 20 mailboxes with per-inbox daily safety caps and duplicate-send guards.</li>
-      <li><strong>Grounded AI replies:</strong> Every reply draft pulls approved pricing, demo URL, and booking links from your local Resource Vault so the model does not invent offers.</li>
+      <li>Confirm your <code>.env</code> file is excluded from Git before committing or sharing your fork.</li>
+      <li>Enable 2-Step Verification and create dedicated App Passwords for each Gmail mailbox you connect.</li>
+      <li>Start aged mailboxes conservatively (20–50 cold emails/day per inbox) instead of blasting 100+ on day one.</li>
+      <li>Send a 1-lead test campaign to your own secondary inbox to inspect the subject, body, link, and sender signature.</li>
+      <li>Verify that <code>scrape_text()</code> pulled your real meta description (no navbar or footer leakage).</li>
+      <li>Double-check that your primary brand domain is kept for inbound/warm replies—not high-volume cold blasts.</li>
+      <li>Run DNS MX/SMTP verification before launching any batch and skip rejected or missing-MX addresses.</li>
+      <li>Populate your local Resource Vault with real pricing, demo URL, and booking link before enabling AI reply drafts.</li>
+      <li>Confirm IMAP reply polling is active so natural-language unsubscribes and <code>550</code> hard bounces auto-suppress.</li>
+      <li>Review the first batch’s replies manually before scaling daily volume or adding more mailboxes.</li>
     </ul>
 
-    <h2>When Should You Pick Sellbird Instead?</h2>
-    <p><strong>Choose Sellbird</strong> if you already pay for Claude Pro/Max or ChatGPT Codex, prefer driving outbound through those agent CLIs, and only plan to email a handful of companies a day from one inbox.</p>
-    <p><strong>Choose OpenGTM</strong> if you want an MIT-licensed web UI on localhost, want to run with free-tier/standard API keys, or need round-robin rotation across multiple aged mailboxes with automatic hard-bounce and opt-out suppression.</p>
+    <h2>Limits and Human Verification</h2>
+    <p>Neither Sellbird nor OpenGTM eliminates deliverability fundamentals. SMTP checks can be deferred on ports blocked by home ISPs (<code>mx_valid_port25_blocked</code>), and free personal Gmail accounts can still throttle high-volume cold sends regardless of tool. Always review drafted campaign copy, lead relevance, and AI reply drafts yourself before sending—and keep your daily caps conservative as you test new offers.</p>
 
     <h2>FAQ</h2>
     <p><strong>Is OpenGTM free and open source?</strong> Yes—full source code is MIT-licensed on <a href="https://github.com/CarlGrantAcquah/OpenGTM">GitHub</a>. You bring your own search/LLM keys and SMTP mailboxes.</p>
-    <p><strong>Does OpenGTM support Docker?</strong> You can run it straight with Python 3 and SQLite on macOS, Windows, or Linux with zero Docker setup.</p>
+    <p><strong>Does Sellbird work without a paid Claude or ChatGPT subscription?</strong> No. Sellbird requires an active Claude Pro/Max plan (via Claude Code CLI) or a ChatGPT plan with Codex access—it does not support free-tier AI accounts.</p>
+    <p><strong>Can OpenGTM rotate across multiple Gmail accounts?</strong> Yes. OpenGTM supports round-robin sending across up to 20 SMTP accounts configured in <code>.env</code> with per-inbox daily safety caps and automatic opt-out/bounce suppression.</p>
+
+    <p>Ready to try a local-first MIT outbound engine without paid AI subscription lock-in? <a href="https://github.com/CarlGrantAcquah/OpenGTM">Clone OpenGTM on GitHub</a> and launch your first verified test batch in minutes.</p>
 
     <div>
       <a class="cta" href="https://github.com/CarlGrantAcquah/OpenGTM">Clone OpenGTM on GitHub (MIT)</a>
