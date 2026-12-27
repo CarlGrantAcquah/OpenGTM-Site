@@ -1,0 +1,25 @@
+How we stopped paying for “free” lead‑gen tools and built a fully local workflow  
+
+When I first tried to scale outbound, every “free” SaaS I found still required a credit‑card, imposed hidden limits, or stored our prospect data in the cloud. I decided to bring the whole stack in‑house – no subscriptions, no third‑party data leaks.
+
+**What we do, in four steps**
+
+1️⃣ **Harvest raw company data** – We scrape public sources (Google Maps, OpenStreetMap) with a simple Scrapy spider and store the results in a SQLite DB. The data layer is just a CSV‑compatible table, so it can be queried with any tool we already have.
+
+2️⃣ **Enrich with public profiles** – Using only publicly available LinkedIn company pages and the free Crunchbase API, we pull employee counts, headline keywords and funding stage. A lightweight headless‑Chrome scraper runs behind a rotating User‑Agent and a free residential proxy pool.
+
+3️⃣ **Generate email patterns** – For each domain we generate the usual permutations (first.last@, f.last@, first@, etc.) with a tiny Python script. We keep a per‑industry “best‑guess” pattern that we’ve learned from a few validation runs.
+
+4️⃣ **Validate locally** – Instead of sending every address to a paid verifier, we run an open‑source SMTP validator (mailchecker) behind our own mail server. It checks MX records, performs a RCPT‑TO handshake and flags hard bounces – all without exposing the list to a third party.
+
+**Why it matters**
+
+- **Zero recurring SaaS fees** – The whole pipeline runs on a modest VPS (2 vCPU, 4 GB RAM) or even a local laptop.  
+- **Full control of data** – No prospect information leaves your network, which simplifies GDPR compliance.  
+- **Scalable & repeatable** – Once the scripts are in place, you can rerun the pipeline weekly and keep your list fresh.
+
+**Practical takeaway:** If you’re comfortable with a bit of Python and a Linux shell, you can replace most “free” lead‑gen services with this self‑hosted stack in a day. The cost is just the compute time you already pay for.
+
+Curious about the exact scripts and configuration? The full walk‑through is in my latest blog post.
+
+https://opengtm.online/blog/posts/how-to-run-b2b-lead-discovery-and-email-verification-locally.html

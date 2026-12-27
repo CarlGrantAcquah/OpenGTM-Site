@@ -1,0 +1,1 @@
+While polishing OpenGTM we discovered a 4‑space indentation mistake in the code that filtered our search results. The bug silently dropped most of the leads, so our pipeline looked empty despite the traffic. Fixing the indentation restored the full lead flow and gave us a clear picture of where we stand.

@@ -1,0 +1,34 @@
+**Title:** How to run B2B lead discovery and email verification on‑premises without paying for a SaaS subscription  
+
+**Post:**  
+
+I’ve been pulling together a completely self‑hosted workflow for outbound teams that need a reliable lead list but don’t want to rely on “free” SaaS tools that quickly hit limits or expose data. Below is the stack I use today, the exact steps I follow, and a few pitfalls to watch out for. All of the components are open‑source or have a free tier that doesn’t require a credit‑card, and the whole pipeline can run on a modest Linux box (2 vCPU, 4 GB RAM) or a cheap VPS.
+
+---
+
+### 1. Collect raw company information (no paid API)
+
+1. **Google Maps / OpenStreetMap** – Use the public search UI to pull business names, addresses, and website URLs for a target geography or industry.  
+2. **Scrapy spider** – A tiny Python spider (≈30 lines) walks the “More info → Website” link for each result and writes the data to a SQLite DB (`companies.db`).  
+3. **Rate‑limit** to ≤1 request/second and respect `robots.txt` – this keeps the scrape from being blocked and stays within Google’s fair‑use limits.
+
+**Why it matters:** Public data is often more up‑to‑date than the “free” lead lists you’ll find on SaaS landing pages, and you keep full control over the raw dataset.
+
+---
+
+### 2. Enrich the records with publicly available employee data
+
+| Source | What you get | How to pull it |
+|--------|--------------|----------------|
+| **LinkedIn (public sections only)** | Employee count, headline keywords, “People also viewed” companies | `linkedin-scraper` (headless Chrome + stealth mode). Rotate user‑agents and use a free residential proxy pool (e.g., ProxyScrape) to avoid rate limits. |
+| **Crunchbase (free API key)** | Funding stage, tech stack, recent news | `crunchbase-python` wrapper. Cache each API response for 30 days to stay under the free quota. |
+
+**Lesson:** Only scrape what’s publicly visible; you don’t need a paid LinkedIn Sales Navigator subscription to get useful signals for segmentation.
+
+---
+
+### 3. Generate probable email addresses locally
+
+1. **Pattern generation** – For each domain, create the usual permutations (`first.last@domain`, `first_initiallast@domain`, `first@domain`, etc.).  
+2. **Industry‑specific heuristics** – Tech firms tend to use `first.last`, while finance often uses `first_initial.last`. Store the best‑performing pattern per NAICS code in a small lookup table.  
+3. **Tool** – `mailfinder` (Python) takes a list of names and a

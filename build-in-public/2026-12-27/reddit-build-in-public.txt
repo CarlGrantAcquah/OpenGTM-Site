@@ -1,0 +1,1 @@
+We hit a weird issue in OpenGTM where a simple 4‑space indent in the lead‑extraction script was causing the system to drop about 90% of the leads. It was hard to see because the code still ran, just with almost no output. Once we corrected the indentation, the leads came back and we finally have data to work with again.

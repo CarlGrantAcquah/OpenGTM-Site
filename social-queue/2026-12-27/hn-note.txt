@@ -1,0 +1,11 @@
+**How to run B2B lead discovery & email verification locally, with no SaaS fees**
+
+- Pull company names, domains, and basic metadata from public sources (Google Maps, OpenStreetMap) using a simple Scrapy spider; store in SQLite.  
+- Enrich each domain with publicly available LinkedIn company pages (headless Chrome + stealth) and Crunchbase’s free API for employee count, funding stage, and tech stack.  
+- Generate candidate email addresses with deterministic patterns (`first.last@domain`, `f.last@domain`, etc.) via a small Python utility; keep a per‑industry pattern cache to improve hit‑rate.  
+- Verify the candidates locally with an open‑source validator (e.g., `mailcheck` or `pyIsEmail`) that performs SMTP RCPT‑TO checks and DNS MX lookups; batch the checks and respect rate limits.  
+- Export the final list (company + verified email) as CSV for import into any outbound tool.
+
+All steps run on a modest Linux box (2 vCPU, 4 GB RAM) and require only free APIs and open‑source libraries—no recurring SaaS subscription.
+
+Read the full walkthrough: https://opengtm.online/blog/posts/how-to-run-b2b-lead-discovery-and-email-verification-locally.html

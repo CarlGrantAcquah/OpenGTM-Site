@@ -1,0 +1,1 @@
+We finally tracked down a silent 4‑space indentation bug in our search parser. It was discarding about 90% of the leads we thought we were collecting. After fixing it, the lead list jumped back to where it should be – a reminder that tiny formatting issues can have huge impact.
