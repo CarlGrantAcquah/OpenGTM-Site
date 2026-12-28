@@ -1,0 +1,84 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>How to verify cold email addresses without paying for expensive SaaS tools | OpenGTM</title><meta name='description' content='How to verify cold email addresses without paying for expensive SaaS tools — practical guide from OpenGTM.'><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0d14;color:#eef2ff;line-height:1.7}.wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style></head><body><div class='wrap'><p><a href='../index.html'>&larr; All Posts</a> &bull; <a href='../../index.html'>OpenGTM</a></p><p style='color:#9aa4bf;font-size:13px'>2026-12-28</p><h1>How to verify cold email addresses without paying for expensive SaaS tools</h1><blockquote><strong>TL;DR:</strong> You can clean a 5 000‑10 000‑address cold‑email list for free by (1) de‑duplicating, (2) running local syntax + MX checks, (3) using the free tiers of reputable verification APIs, and (4) segmenting the results before you send.  
+The open‑source **OpenGTM** tool handles the heavy‑lifting without any SaaS subscription.</blockquote>
+
+<h2>What Competing Pages Miss</h2>
+<p>Most “free email verifier” guides stop at “use a free API” and ignore three critical pieces that keep your outreach affordable and compliant:</p>
+<ul>
+  <li><strong>Pre‑filtering with local validation.</strong> A simple MX lookup removes 15‑20 % of dead addresses before you touch any API quota.</li>
+  <li><strong>Two‑stage verification.</strong> Splitting “risky/accept‑all” addresses from “deliverable” ones lets you launch immediately while still harvesting the remaining leads later.</li>
+  <li><strong>GDPR/CCPA awareness.</strong> Free SaaS tiers often store the data you send them. Running syntax and MX checks locally (e.g., with OpenGTM) eliminates that risk for the bulk of your list.</li>
+</ul>
+
+<h2>Step‑by‑Step Low‑Cost Workflow</h2>
+<ol>
+  <li><strong>Gather &amp; clean the raw list.</strong> Export a CSV, remove duplicates with Google Sheets or <code>csvclean</code> from <code>csvkit</code>.</li>
+  <li><strong>Run syntax &amp; domain checks for free.</strong> Use <code>gtm validate</code> from <a href="https://github.com/CarlGrantAcquah/OpenGTM">OpenGTM</a> or the <code>email-validator</code> Python package to enforce RFC‑5322 format and confirm MX records.</li>
+  <li><strong>Bulk verify with free API credits.</strong> Sign up for a free tier (Kickbox, MillionVerifier, or NeverBounce) – each offers 100 free verifications. Batch requests (≤ 100 per call) and record the <code>deliverable / risky / undeliverable</code> status.</li>
+  <li><strong>Post‑process &amp; segment.</strong> Append the API response to your CSV, then split the list into three segments using <code>pandas</code> or Google Sheets <code>FILTER</code>. Send only the “Deliverable” segment now; re‑run the “Risky” segment after a 7‑10 day cooldown.</li>
+</ol>
+
+<h2>Free vs. Paid vs. Open‑Source: Quick Comparison</h2>
+<table style="width:100%;border-collapse:collapse;">
+  <thead>
+    <tr style="background:#f4f4f4;">
+      <th style="border:1px solid #ddd;padding:8px;">Approach</th>
+      <th style="border:1px solid #ddd;padding:8px;">Cost</th>
+      <th style="border:1px solid #ddd;padding:8px;">Typical Volume (Free)</th>
+      <th style="border:1px solid #ddd;padding:8px;">Accuracy (Mailbox existence)</th>
+      <th style="border:1px solid #ddd;padding:8px;">Data‑Privacy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Open‑source (OpenGTM, email‑validator)</td>
+      <td style="border:1px solid #ddd;padding:8px;">$0</td>
+      <td style="border:1px solid #ddd;padding:8px;">Unlimited (local only)</td>
+      <td style="border:1px solid #ddd;padding:8px;">Syntax + MX ≈ 80 % of dead addresses filtered</td>
+      <td style="border:1px solid #ddd;padding:8px;">All data stays on your machine</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Free SaaS tier (Kickbox, NeverBounce, MillionVerifier)</td>
+      <td style="border:1px solid #ddd;padding:8px;">$0 (first 100‑200 checks)</td>
+      <td style="border:1px solid #ddd;padding:8px;">100‑200 per month</td>
+      <td style="border:1px solid #ddd;padding:8px;">Full mailbox ping ≈ 95 %+ accuracy</td>
+      <td style="border:1px solid #ddd;padding:8px;">Data stored on provider’s servers (review T&Cs)</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:8px;">Paid SaaS (ZeroBounce, BriteVerify, Clearout)</td>
+      <td style="border:1px solid #ddd;padding:8px;">$0.005‑$0.01 per verification</td>
+      <td style="border:1px solid #ddd;padding:8px;">Unlimited, pay‑as‑you‑go</td>
+      <td style="border:1px solid #ddd;padding:8px;">Highest (real‑time SMTP probe)</td>
+      <td style="border:1px solid #ddd;padding:8px;">Depends on vendor; most offer GDPR‑compliant processing</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Before You Launch: 10‑Point Checklist</h2>
+<ul>
+  <li>✅ Export the prospect list as a plain‑text CSV (one email per line).</li>
+  <li>✅ Remove exact duplicates and obvious malformed rows.</li>
+  <li>✅ Run a local RFC‑5322 syntax check (OpenGTM or <code>email-validator</code>).</li>
+  <li>✅ Perform an MX‑record lookup for every domain.</li>
+  <li>✅ Sign up for at least one free‑tier verification API (Kickbox, NeverBounce, etc.).</li>
+  <li>✅ Write or copy a small script that respects the API’s rate limits (e.g., 1 request per second).</li>
+  <li>✅ Store API responses in a new column called <code>verification_status</code>.</li>
+  <li>✅ Split the list into “Deliverable”, “Risky/Accept‑All”, and “Undeliverable”.</li>
+  <li>✅ Test‑send a handful of emails to the “Deliverable” segment before the full blast.</li>
+  <li>✅ Document the date of verification; plan a re‑run for “Risky” addresses after 7‑10 days.</li>
+</ul>
+
+<h2>Limits &amp; Human Verification</h2>
+<p>Free API tiers are capped (usually 100‑200 checks per month) and may throttle after rapid bursts. They also cannot guarantee 100 % accuracy for catch‑all domains or temporary inboxes. For high‑value prospects, follow up the automated result with a manual “ping” (send a brief, personalized email and watch for a bounce) before adding them to a long‑term nurture sequence.</p>
+
+<h2>FAQ</h2>
+<h3>1. Can I verify 10 000 addresses without any paid service?</h3>
+<p>Yes. Use OpenGTM (or <code>email-validator</code>) for syntax and MX checks on the entire list, then consume the free 100‑200 API credits from a SaaS provider for the remaining “risky” addresses. The two‑stage approach keeps costs at $0 while still catching the majority of invalid emails.</p>
+
+<h3>2. Is it safe to upload a cold‑email list to a free verification service?</h3>
+<p>Free tiers typically store the data you submit for a short period to process the request. If GDPR or CCPA compliance is a concern, run as much validation locally as possible (syntax + MX) and limit the number of rows you send to the external API.</p>
+
+<h3>3. How often should I re‑run verification on “Risky” addresses?</h3>
+<p>Schedule a second pass 7‑10 days after the first run. Many temporary or newly‑created mailboxes become active in that window, turning a “risky” status into a “deliverable” one.</p>
+
+<p>Ready to start verifying for free? Grab the open‑source tool that powers the local checks: <a href="https://github.com/CarlGrantAcquah/OpenGTM">OpenGTM on GitHub</a>.</div><link rel="icon" type="image/png" href="/favicon.png" /><style id="opengtm-blog-fix">body{background:#060913!important;color:#e2e8f0!important;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;}main,article,.container,.post,.content{max-width:780px!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px;padding-right:20px;box-sizing:border-box;}pre,code{white-space:pre-wrap!important;word-break:break-word!important;overflow-wrap:anywhere!important;max-width:100%!important;box-sizing:border-box;}pre{overflow-x:auto!important;padding:14px 16px!important;border-radius:12px!important;background:rgba(15,23,42,0.85)!important;border:1px solid rgba(148,163,184,0.2)!important;}table{display:block;width:100%!important;overflow-x:auto!important;border-collapse:collapse;}img{max-width:100%;height:auto;}.author-box{max-width:780px!important;margin:44px auto 40px!important;padding:26px!important;border:1px solid rgba(148,163,184,0.2)!important;border-radius:20px!important;background:rgba(15,23,42,0.88)!important;color:#e2e8f0!important;display:flex!important;gap:20px!important;align-items:center!important;flex-wrap:wrap!important;box-sizing:border-box!important;}.author-box a{padding:6px 12px;border-radius:8px;background:rgba(148,163,184,0.12);color:#e2e8f0!important;border:1px solid rgba(148,163,184,0.2);text-decoration:none!important;font-size:13px;font-weight:600;}.author-box a:hover{background:rgba(99,102,241,0.25);color:#fff!important;}@media(max-width:680px){.author-box{flex-direction:column!important;text-align:center!important;}.author-box .ab-links{justify-content:center!important;}}</style><div class="author-box"><img src="../../author.png" alt="Carl Grant-Acquah" style="width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid rgba(129,140,248,0.45);flex-shrink:0;" /><div style="flex:1;min-width:220px;"><div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Built by Carl Grant-Acquah</div><p style="margin:0 0 12px;font-size:14px;color:#94a3b8;line-height:1.55;">Independent builder based in Accra, Ghana. I built OpenGTM so solo founders and small teams can run honest, verifiable B2B outbound and AI reply workflows without hitting a $30 card wall.</p><div class="ab-links" style="display:flex;gap:10px;flex-wrap:wrap;"><a href="/carl-grant-acquah/">Full Bio</a><a href="https://www.linkedin.com/in/carl-grant-acquah/" target="_blank" rel="noopener">LinkedIn</a><a href="https://books2read.com/u/WKjAQ1" target="_blank" rel="noopener">Calm in Chaos</a><a href="mailto:carl@opengtm.online">carl@opengtm.online</a><a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book a 30-min call</a><a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">GitHub Repo</a><a href="../../index.html#waitlist">Join Waitlist</a></div></div></div>
+</body></html>

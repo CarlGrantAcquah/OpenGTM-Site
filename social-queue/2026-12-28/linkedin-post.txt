@@ -1,0 +1,16 @@
+When it comes to outbound, a clean list is half the battle.  
+I’ve spent a lot of time chasing bounce‑back reports, and the truth is you don’t need a pricey SaaS to keep your cold‑email list tidy.
+
+**What works for me:**
+
+1️⃣ **Start with a clean CSV** – export the list, strip duplicates and obvious typos in Google Sheets or with a quick `awk`/`sed` one‑liner.  
+
+2️⃣ **Run a syntax + MX check locally** – tools like the OpenGTM CLI or the Python `email‑validator` package will confirm RFC‑5322 format and that the domain actually has MX records. No network calls, no cost.
+
+3️⃣ **Leverage free API credits** – services such as Kickbox, MillionVerifier or NeverBounce each give ~100 free verifications. Batch your remaining addresses (≤ 100 per request) and log the response (`deliverable`, `risky`, `undeliverable`).  
+
+4️⃣ **Segment and act** – add the status back to your CSV, split into three groups, and send only the “deliverable” set on the first wave. Re‑run the “risky” batch after a week; many accept‑all domains will resolve by then.
+
+**Takeaway:** A combination of local validation and a handful of free API credits lets you verify 5‑10 k cold addresses without spending a dime on a subscription. It’s a simple, repeatable workflow that keeps bounce rates low and inboxes happy.
+
+Read the full step‑by‑step guide here: https://opengtm.online/blog/posts/how-to-verify-cold-email-addresses-without-paying-for-expens.html

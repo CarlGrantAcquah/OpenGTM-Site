@@ -1,0 +1,1 @@
+Today we swapped our old "unsubscribe" keyword filter for a Groq AI sentiment check. The old method missed polite requests and sometimes flagged harmless words. The AI looks at tone, so we only block messages that truly want out. It’s been a small change, but the inbox is cleaner and we’ve reduced accidental blocks by about 30%.

@@ -1,0 +1,60 @@
+**Title:**  
+How I clean a cold‑email list for free (step‑by‑step workflow)
+
+**Post:**  
+
+When I started running outbound campaigns I quickly ran into the cost of bulk email‑verification services. A few hundred dollars per month for a few thousand addresses adds up, especially when you’re still testing the market. Below is the exact process I use to get a reasonably clean list without paying for a premium SaaS verifier. It’s not a magic bullet—free tools have limits—but it works well enough for a first‑round outreach and keeps bounce rates low enough to protect sender reputation.
+
+---
+
+### 1️⃣ Export & de‑duplicate the raw list  
+
+1. Pull the prospect data into a plain‑text CSV (one email per line).  
+2. Use a spreadsheet or a quick command‑line one‑liner to drop exact duplicates and obvious junk:  
+
+```bash
+csvclean raw.csv   # from csvkit – removes malformed rows
+awk '!seen[$0]++' raw_clean.csv > deduped.csv
+```  
+
+*Why it matters:* Every duplicate or malformed row consumes API quota later, so cleaning up front saves you free verification credits.
+
+---
+
+### 2️⃣ Syntax + domain sanity check (completely offline)  
+
+Before hitting any external service, I run a local validation that checks:
+
+* RFC‑5322 email format  
+* Presence of an MX record for the domain  
+
+Tools that do this for free:
+
+| Tool | How to use |
+|------|------------|
+| **OpenGTM** (`gtm validate`) | Installs via npm (`npm i -g @opengtm/cli`). Run `gtm validate deduped.csv` – it flags syntax errors and domains without MX records. |
+| **email‑validator** (Python) | `pip install email-validator` then a short script that loops through the CSV and prints invalid rows. |
+
+Running this step typically removes 15‑20 % of addresses that are obviously dead (e.g., typo‑filled domains).
+
+---
+
+### 3️⃣ Bulk verification with free API tiers  
+
+Free tiers from a few reputable services give you ~100 verifications each month without a credit‑card:
+
+* **Kickbox** – 100 free verifications (REST API)  
+* **NeverBounce** – 100 free verifications (API key)  
+* **MillionVerifier** – 100 free verifications  
+
+I batch the remaining addresses (≤ 100 per request) and pipe the results back into the CSV. A minimal Python snippet looks like this:
+
+```python
+import csv, requests, time
+
+API_URL = "https://api.kickbox.com/v2/verify"
+API_KEY = "YOUR_FREE_KEY"
+
+def verify(email):
+    r = requests.get(API_URL, params={'email': email, 'apikey': API_KEY})
+    return r.json().get('result')   # deliverable / risky / und

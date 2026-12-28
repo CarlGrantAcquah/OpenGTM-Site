@@ -1,0 +1,8 @@
+**How to verify cold‑email addresses without paying for SaaS tools**
+
+- Export the list as a plain‑text CSV and remove duplicates/malformed rows (Google Sheets or `csvkit`).
+- Run a local syntax + MX‑record check (e.g., OpenGTM’s `gtm validate` or the `email-validator` Python package) to drop obvious dead domains.
+- Use the free tier of a verification API (Kickbox, MillionVerifier, NeverBounce – ~100 free checks each) in batches of ≤ 100 to confirm mailbox existence. Implement exponential back‑off for rate limits.
+- Append the API results to the CSV, split into *deliverable*, *risky/accept‑all*, and *undeliverable* segments, and send only the deliverable batch. Re‑run the risky segment after a week.
+
+Full walkthrough: https://opengtm.online/blog/posts/how-to-verify-cold-email-addresses-without-paying-for-expens.html
