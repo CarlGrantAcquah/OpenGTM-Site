@@ -1,0 +1,1 @@
+Working on the Resource Vault today. Instead of letting the AI guess missing pricing links, we’re teaching it to flag the gap and ask the user to add the correct URL. It’s a small change but saves a lot of back‑and‑forth and keeps the data clean.

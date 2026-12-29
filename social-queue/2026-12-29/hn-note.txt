@@ -1,0 +1,16 @@
+Gmail will throttle personal (free) accounts when they’re used for cold‑outreach because the same spam‑detection signals that protect users also limit high‑volume, low‑engagement mail.  
+
+**What the limits look like in practice**  
+- **Hard daily cap:** ~500 messages per 24 h (≈ 100 h⁻¹).  
+- **Per‑minute/second throttles:** sending > 20 msgs/min triggers “rate‑limit exceeded”.  
+- **Reputation checks:** high bounce (> 2 %) or low reply (< 10 %) rates cause immediate throttling, even if you’re under the numeric caps.
+
+**How to stay within the “safe” zone**  
+1. **Warm‑up** the account gradually (20 msg d⁻¹ → 80‑120 msg d⁻¹ over two weeks) while maintaining > 10 % reply and < 2 % bounce.  
+2. **Monitor** Gmail’s “Sending limits” banner and the “Recent activity” page for warnings.  
+3. **Limit burst size** to ≤ 20 msg/min and spread sends across the day.  
+4. **Consider Google Workspace** if you need > 500 msg/d; the paid tier raises the cap to ~2 000 msg/d and provides higher rate limits.
+
+The article walks through the underlying spam‑filter heuristics and gives a step‑by‑step warm‑up schedule.  
+
+https://opengtm.online/blog/posts/why-personal-gmail-accounts-throttle-cold-outreach-and-safe-.html

@@ -1,0 +1,14 @@
+1/ Why Gmail throttles cold‑outreach: it watches sending velocity, bounce‑rate, and reply‑rate. When any metric spikes, the system applies a temporary “rate‑limit” to protect users from spam.
+
+2/ Safe limits for a free Gmail account (as of 2026):  
+‑ ≤ 500 total emails per 24 h  
+‑ ≤ 100 emails per hour  
+‑ ≤ 10 % bounce rate  
+‑ ≥ 10 % reply/engagement rate.  
+Crossing these triggers the “you’ve reached your sending limit” warning.
+
+3/ Practical workflow:  
+✅ Check account health → Settings → See all settings → Accounts & Import → Recent activity. Resolve any security alerts first.  
+✅ Warm‑up: start 20‑30 genuine emails/day, increase gradually (see 4‑week table below) and keep bounce < 2 % and reply ≥ 10 %.
+
+4/ Keep the account healthy: stop sending if you see a throttle warning, pause 24 h, then resume at a lower rate. Full guide 👉 https://opengtm.online/blog/posts/why-personal-gmail-accounts-throttle-cold-outreach-and-safe-.html

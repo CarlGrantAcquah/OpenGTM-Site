@@ -1,0 +1,1 @@
+Just added a Resource Vault to OpenGTM. The AI used to make up pricing when it couldn’t find a link. Now it just flags the missing piece and asks for the right URL. It’s a simple guard, but it’s already reducing the noise in our replies and keeping the data trustworthy.

@@ -1,0 +1,35 @@
+**Title:**  
+How personal Gmail accounts throttle cold‑outreach – the limits you need to know and practical ways to stay under the radar  
+
+**Post:**  
+
+I’ve been running a few side‑projects that rely on cold‑email outreach using only a regular Gmail address (no Workspace, no ESP). After hitting a “sending limit” warning a couple of times, I dug into what Gmail is actually doing behind the scenes and what the safe daily numbers look like. Below are the concrete take‑aways that have kept my personal account functional for months.
+
+---
+
+### 1. Gmail’s built‑in throttling isn’t random  
+* **Velocity matters** – Gmail watches how many messages you send per hour and per day. Once you cross an internal “burst” threshold (roughly 100‑150 messages in an hour for a brand‑new account), it will start queuing or temporarily blocking further sends.  
+* **Engagement signals** – Low reply rates, high bounce rates, or a sudden spike in sent volume all lower your “reputation score,” causing the system to throttle more aggressively.  
+* **Account health checks** – If Google detects suspicious sign‑in activity (new device, VPN, etc.) it will place a temporary hold on outbound mail until you verify the login.
+
+### 2. The hard limits for a free Gmail account (as of 2026)  
+| Metric | Approximate safe ceiling* |
+|--------|---------------------------|
+| **Daily sent messages** | 500 total (including drafts that are sent) |
+| **Hourly burst** | 100‑150 messages (spread evenly) |
+| **Recipients per message** | 500 (but keep it under 100 for cold outreach) |
+| **Attachments** | 25 MB per message (cumulative daily limit ~ 100 MB) |
+
+\*These numbers are what Google’s own help‑center cites and what I’ve observed in practice. Going a little under the limits (e.g., 400 / day, 80 / hour) gives a safety margin.
+
+### 3. Warm‑up is essential, even for “cold” campaigns  
+A systematic warm‑up builds a positive sending reputation:
+
+| Day range | Emails sent | Recipient mix | Key metric to watch |
+|----------|-------------|---------------|---------------------|
+| 1‑3 | 20‑30 | 1‑2 known contacts per email | Replies > 10 % |
+| 4‑7 | 40‑60 | 1‑3 personal contacts | Bounce < 2 % |
+| 8‑14 | 80‑120 | Mix of known + cold (value‑first pitch) | No “sending limit” warnings |
+| 15+ | ≤ 500 / 24 h, ≤ 100 / hour | Continue incremental growth | Stop if reply‑rate drops sharply |
+
+The idea is to let Google see

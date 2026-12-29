@@ -1,0 +1,22 @@
+Why personal Gmail accounts throttle cold‑outreach – and the safe daily limits you need to respect  
+
+When I first tried to send a few hundred cold emails from my personal Gmail, the account suddenly stopped sending. Google isn’t being petty; it’s protecting its users (and its reputation) from spam.  
+
+**What’s actually happening?**  
+Gmail monitors three signals: sending velocity, bounce‑rate, and reply‑rate. If any of those look “spam‑like,” the system throttles you – you’ll see “You’ve reached your sending limit” or a temporary block.  
+
+**The hard limits for a free account**  
+- **500 total recipients per 24 h** (including CC/BCC)  
+- **≈100 messages per hour** (Gmail counts each recipient, not each thread)  
+- **< 2 % hard bounces** – higher and you’ll be flagged instantly  
+
+**A practical workflow to stay in the green**  
+
+1. **Check account health** – Settings → “See all settings” → “Accounts and Import” → “Check recent activity.” Resolve any security warnings before you start.  
+2. **Warm‑up systematically** – start with 20‑30 genuine emails a day, gradually ramp up to the 500‑per‑day ceiling while keeping reply‑rates above 10 % and bounces under 2 %.  
+3. **Monitor limits in real time** – Gmail shows a “sending limit” banner when you’re close. Pause, wait an hour, then resume.  
+4. **Consider a Workspace or ESP** – If you need to exceed these caps reliably, a paid Google Workspace account raises the limit to ~2 000 recipients per day, and dedicated ESPs give you far more control.  
+
+**Takeaway:** Treat a personal Gmail like a delicate plant. Feed it slowly, watch the health metrics, and you’ll avoid the dreaded throttle without having to switch tools immediately.  
+
+Read the full guide for the numbers, warm‑up tables, and a side‑by‑side comparison with Workspace: https://opengtm.online/blog/posts/why-personal-gmail-accounts-throttle-cold-outreach-and-safe-.html

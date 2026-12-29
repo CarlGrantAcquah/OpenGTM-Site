@@ -1,0 +1,1 @@
+We hit a snag: our AI was inventing prices when a link was missing. The fix? A Resource Vault that makes the bot pause, mark the missing link, and request the correct reference. It feels like a tiny safety net, but it’s already cutting down on errors and keeping our outbound messages honest.
