@@ -1,0 +1,7 @@
+1/ Capture the inbound reply, run a lightweight NER model to flag prices, currencies, URLs, and SKUs. Replace each flagged token with a placeholder like [PRICE] or [URL] before sending the text to the LLM.  
+
+2/ Prompt the LLM with a system instruction: “Never fabricate a price or link. If you need a value, ask the user or keep the placeholder unchanged.” The placeholders force the model to either request clarification or leave the field empty.  
+
+3/ After the draft is generated, run a validation script that scans for any remaining placeholders or raw numbers/links. Compare any found values against an approved price table or domain whitelist. If anything fails, route the email to a human reviewer.  
+
+4/ Only emails that pass validation are sent via your outbound service (SendGrid, Mailgun, etc.). Failed drafts create a review ticket in your CRM and alert a sales rep. Full workflow details: https://opengtm.online/blog/posts/how-to-handle-cold-email-replies-with-ai-without-hallucinati.html

@@ -1,0 +1,42 @@
+**Title:**  
+How to use AI for cold‑email replies without accidentally sending the wrong price or a bogus link  
+
+**Post:**  
+
+I’ve been working on a small outbound workflow that lets an LLM draft replies to inbound cold‑email responses. The biggest pain point we ran into was the model “hallucinating” – inserting a price we don’t offer, or a URL that doesn’t exist. Below are the concrete steps we settled on to keep the automation useful while guaranteeing that no incorrect pricing or links ever leave the outbox.
+
+---
+
+### 1. Pull the inbound email and flag anything that could be mis‑generated  
+
+* **Extract intent first.** Use a lightweight NER (named‑entity‑recognition) model or a simple regex pass to locate currency symbols, numbers that look like prices, URLs, and product SKUs.  
+* **Replace each match with a placeholder** (`[PRICE]`, `[URL]`, `[SKU]`). This gives the LLM a clean context and makes it clear that it shouldn’t guess a value.
+
+### 2. Give the LLM a strict system prompt  
+
+> “You are drafting a reply to a prospect. Do **not** fabricate a price, a link, or a product code. If you need a value, keep the placeholder unchanged or ask for clarification.”
+
+Because the placeholders are explicit, the model either leaves them as‑is or asks the user for more information, instead of inventing something that looks plausible.
+
+### 3. Validate the draft before it’s sent  
+
+* Run a post‑generation script that scans the output for any remaining placeholders or raw numbers/URLs.  
+* If a raw price appears, compare it against a **price‑lookup table** (e.g., a CSV or a small DB) that contains only the prices you actually sell.  
+* If a URL appears, check it against an **approved‑domains list**. Anything outside the list is flagged.
+
+When the script finds a problem, it routes the draft to a human reviewer; otherwise it moves on to the next step.
+
+### 4. Conditional send / escalation  
+
+* **Pass** – email is queued to your normal sending service (SendGrid, Mailgun, etc.).  
+* **Fail** – automatically create a ticket in your CRM (HubSpot, Salesforce) or drop a Slack notification so a sales rep can intervene.
+
+Because the validation layer catches the rare edge cases, the majority of replies stay fully automated, keeping response times low while protecting your brand from misinformation.
+
+---
+
+### Why this works better than “just let the AI write”
+
+* **Early sanitisation** stops the model from seeing raw numbers/links it could copy‑paste incorrectly.  
+* **Explicit prompts** give the model a clear rule set, reducing the chance of “creative” hallucinations.  
+* **A deterministic validation step** guarantees that nothing slips through, something most “prompt‑only

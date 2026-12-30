@@ -1,0 +1,20 @@
+When my team started using AI to answer cold‑email replies, we quickly ran into a nasty surprise: the model would sprinkle in prices it had never seen and links that didn’t exist. It looked polished, but it was wrong.
+
+We built a tiny, repeatable loop that stops that from happening. Here’s what works for us:
+
+**1️⃣ Pull the inbound email and flag anything that looks like a price, currency symbol, URL, or SKU.**  
+A quick NER step (OpenGTM or Azure Text Analytics) gives us a list of placeholders – `[PRICE]`, `[URL]`, etc.
+
+**2️⃣ Send the sanitized text to the LLM with a strict system prompt.**  
+“Never fabricate a price or link. If you need a value, ask the user or keep the placeholder unchanged.” The model now either asks for clarification or leaves the placeholder as‑is.
+
+**3️⃣ Run a validation script on the draft.**  
+We scan for any remaining placeholders or raw numbers/URLs. If a value appears, we compare it against a price‑lookup table or an approved‑domains list. Anything that doesn’t match is routed for human review.
+
+**4️⃣ Conditional send or escalation.**  
+If validation passes, the email goes straight to SendGrid/Mailgun. If it fails, a ticket is created in HubSpot and a Slack alert notifies the rep. Humans only intervene on edge cases, keeping volume high while protecting accuracy.
+
+**Practical takeaway:**  
+Treat AI as a *drafting assistant*, not a final author. By inserting placeholders early and validating after generation, you eliminate hallucinated pricing and bogus links without slowing down your outbound cadence.
+
+If you’re curious about the exact workflow or the open‑source tools we used, the full write‑up is here: https://opengtm.online/blog/posts/how-to-handle-cold-email-replies-with-ai-without-hallucinati.html

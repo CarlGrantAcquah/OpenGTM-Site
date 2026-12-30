@@ -1,0 +1,10 @@
+How to handle cold‑email replies with AI without hallucinating pricing or links  
+
+- Pull inbound replies via webhook/CRM, run a lightweight NER model to flag prices, currencies, URLs, SKUs.  
+- Replace each flagged token with a placeholder (`[PRICE]`, `[URL]`) and send the sanitized context to the LLM with a system prompt: “Never fabricate a price or link; if you need a value, ask or keep the placeholder.”  
+- After generation, run a validation script that checks for any remaining placeholders or raw numbers/URLs. If a raw value appears, compare it against an approved price table or domain whitelist; if a placeholder remains, route to a human reviewer.  
+- Only drafts that pass validation are sent via your outbound service (SendGrid, Mailgun). Failed drafts create a review ticket in your CRM and alert a sales rep.  
+
+All steps can be wired together in a serverless workflow (AWS Lambda, GCP Cloud Functions) to keep latency low while ensuring no fabricated pricing or links leave the outbox.  
+
+Source: https://opengtm.online/blog/posts/how-to-handle-cold-email-replies-with-ai-without-hallucinati.html
