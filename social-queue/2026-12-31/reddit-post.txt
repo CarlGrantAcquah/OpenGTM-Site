@@ -1,0 +1,40 @@
+**Title:**  
+Open‑source tools that can replace Explee for solo founders and small agencies – what actually works
+
+**Post:**  
+
+I’ve been looking for a way to drop the monthly fees of Explee without losing the core workflow (lead discovery → verification → personalized sequencing → analytics). After testing a few options on a $5‑$10 VPS, I put together a short “what‑to‑do” guide that might save you some time and money.
+
+---
+
+### 1. Clarify the exact pieces you need
+
+Explee bundles several stages into one UI, but you can usually split them into smaller, purpose‑built components:
+
+| Stage | What you need to do | Typical open‑source option |
+|-------|--------------------|----------------------------|
+| **Lead discovery** | Scrape LinkedIn, Crunchbase, or public directories | *OpenExplee* (self‑hosted lead scraper) or *Scrapy‑Lead* on GitHub |
+| **Email verification** | Remove invalid addresses before you send | *MailboxValidator‑OSS* (MIT) or *Verifalia‑CLI* |
+| **Personalization / copy generation** | Insert dynamic fields, optionally use a small LLM | *OpenGTM* – a lightweight template engine that can call local LLMs |
+| **Sequencing & sending** | Schedule follow‑ups, track opens/replies | *Mautic* (marketing automation) or *Mailtrain* (self‑hosted newsletter) |
+| **Analytics** | Dashboard for open‑rate, click‑rate, bounce | Built‑in reporting in Mautic / Mailtrain |
+
+By listing the stages first you avoid chasing a “single‑tool” claim that often ends up missing a feature you actually need.
+
+---
+
+### 2. Pick the components that fit your budget and skill set
+
+1. **Lead scraper** – If you only need a few hundred leads per month, *OpenExplee* (Docker‑ready) is the closest analogue to Explee’s discovery engine. For more custom crawling, the *Scrapy‑Lead* repo gives you a Python‑based spider you can tweak.
+
+2. **Verification** – *MailboxValidator‑OSS* runs locally, so you stay GDPR‑compliant. It’s a simple CLI that you can pipe into a CSV.
+
+3. **Template rendering** – *OpenGTM* lets you store Jinja‑style templates and replace placeholders (`{{first_name}}`, `{{company}}`, etc.) at send‑time. It also has a tiny wrapper to call a local LLM if you want AI‑generated snippets.
+
+4. **Sequencing** – *Mautic* is the most feature‑complete open‑source marketing automation platform. It handles multi‑step campaigns, A/B testing, and webhook integrations. If you prefer something lighter, *Mailtrain* works well for pure SMTP‑based sequences.
+
+All of these projects provide Docker images and a `docker‑compose.yml` that can spin up the whole stack with a single command.
+
+---
+
+### 3. Deploy on a cheap VPS (≈ $5‑

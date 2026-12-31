@@ -1,0 +1,104 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Open-source alternatives to Explee for solo founders and small agencies | OpenGTM</title><meta name='description' content='Open-source alternatives to Explee for solo founders and small agencies — practical guide from OpenGTM.'><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0d14;color:#eef2ff;line-height:1.7}.wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style></head><body><div class='wrap'><p><a href='../index.html'>&larr; All Posts</a> &bull; <a href='../../index.html'>OpenGTM</a></p><p style='color:#9aa4bf;font-size:13px'>2026-12-31</p><h1>Open-source alternatives to Explee for solo founders and small agencies</h1><blockquote><strong>TL;DR:</strong> Replace Explee with a self‑hosted, open‑source stack (Mautic + OpenGTM + lead‑scraper) on a cheap VPS, and you’ll keep full control while paying $0 for the software.</blockquote>
+
+<h2>What Competing Pages Miss</h2>
+<p>Most top‑ranking articles either:</p>
+<ul>
+  <li>Promote a <em>single‑tool</em> myth (e.g., “OpenExplee is a complete Explee clone”) without acknowledging that Explee bundles four distinct functions: lead discovery, email verification, AI‑driven personalization, and sequencing.</li>
+  <li>Skip the <strong>deployment & security checklist</strong>, leaving solo founders to guess how to host, secure, and scale the solution on a low‑budget VPS.</li>
+</ul>
+<p>Our guide fills those gaps by breaking the workflow into modular, open‑source components, providing a step‑by‑step deployment plan, and highlighting the human verification steps that keep deliverability high.</p>
+
+<h2>Open‑Source vs. Explee – Quick Comparison</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Explee (SaaS)</th>
+      <th>Open‑Source Stack</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Lead discovery</td>
+      <td>Built‑in scraper with proprietary databases</td>
+      <td><a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank">OpenExplee</a> or Scrapy‑Lead (self‑hosted)</td>
+    </tr>
+    <tr>
+      <td>Email verification</td>
+      <td>Integrated, paid per‑check</td>
+      <td>MailboxValidator‑OSS (MIT) or Verifalia‑CLI (free tier)</td>
+    </tr>
+    <tr>
+      <td>Personalization & AI copy</td>
+      <td>One‑click AI writer</td>
+      <td>OpenGTM template engine + optional LLM API (e.g., OpenAI, locally hosted Llama)</td>
+    </tr>
+    <tr>
+      <td>Sequencing & sending</td>
+      <td>Unlimited sequences, multi‑inbox</td>
+      <td>Mautic or Mailtrain (SMTP‑based)</td>
+    </tr>
+    <tr>
+      <td>Pricing</td>
+      <td>From $49 /mo per seat</td>
+      <td>Free software; only VPS cost ($5‑$10 /mo)</td>
+    </tr>
+    <tr>
+      <td>Data ownership</td>
+      <td>Hosted on Explee’s cloud</td>
+      <td>Fully self‑hosted – you own every lead & email</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Four Concrete Operational Steps</h2>
+<ol>
+  <li><strong>Define your workflow requirements.</strong> List the exact stages you need – lead discovery, verification, personalization, sequencing, analytics – and decide if you prefer a single‑tool or modular stack.</li>
+  <li><strong>Select the appropriate open‑source components.</strong>
+    <ul>
+      <li>Lead discovery: <a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank">OpenExplee</a> or Scrapy‑Lead.</li>
+      <li>Email verification: MailboxValidator‑OSS or Verifalia‑CLI.</li>
+      <li>Personalization: OpenGTM (lightweight template engine).</li>
+      <li>Sequencing & sending: Mautic or Mailtrain.</li>
+    </ul>
+  </li>
+  <li><strong>Deploy the stack on a low‑cost VPS.</strong> Spin up a $5‑$10 /mo instance (DigitalOcean, Linode, Hetzner), clone the repos, and run <code>docker compose up -d</code>. Secure with Let’s Encrypt HTTPS and restrict API keys to internal IPs.</li>
+  <li><strong>Run a pilot campaign and iterate.</strong> Import ≤ 200 contacts, test the full flow, review open‑/reply‑rates in Mautic, then tweak OpenGTM templates, sequencing delays, or add webhooks.</li>
+</ol>
+
+<h2>Before You Launch – 10‑Point Checklist</h2>
+<ul>
+  <li>✅ Verify VPS OS compatibility (Ubuntu 22.04 LTS recommended).</li>
+  <li>✅ Install Docker & Docker‑Compose (latest stable).</li>
+  <li>✅ Clone each component’s repo into a dedicated directory.</li>
+  <li>✅ Create a <code>.env</code> file with strong, unique passwords for each service.</li>
+  <li>✅ Obtain a domain name and configure DNS A‑record to your VPS IP.</li>
+  <li>✅ Run Let’s Encrypt certbot (or use Docker‑based <code>nginx-proxy</code>) for HTTPS.</li>
+  <li>✅ Set up SPF, DKIM, and DMARC records for your sending domain.</li>
+  <li>✅ Test email verification on a sample list (≤ 50 contacts).</li>
+  <li>✅ Enable Mautic’s “Do Not Contact” and bounce handling features.</li>
+  <li>✅ Document API keys and webhook URLs in a secure password manager.</li>
+</ul>
+
+<h2>Limits and Human Verification</h2>
+<p>Open‑source tools give you freedom, but they also require manual safeguards:</p>
+<ul>
+  <li><strong>Deliverability limits:</strong> Free SMTP relays (e.g., Gmail, Mailgun free tier) have daily caps; upgrade or self‑host Postfix for higher volume.</li>
+  <li><strong>Human verification:</strong> Use a lightweight CAPTCHA (e.g., hCaptcha) on any sign‑up forms generated by Mautic to keep bots out of your lead database.</li>
+  <li><strong>Compliance:</strong> Ensure GDPR/CCPA opt‑in handling in Mautic’s contact fields; the software won’t enforce it for you.</li>
+</ul>
+
+<h2>FAQ</h2>
+<dl>
+  <dt>Can I replace Explee with a single open‑source app?</dt>
+  <dd>Not entirely. Explee bundles four functions; the most reliable open‑source replacement is a modular stack (lead scraper + verification + OpenGTM + Mautic).</dd>
+
+  <dt>Do I need programming skills to set up the stack?</dt>
+  <dd>Basic command‑line familiarity is enough. All components provide Docker‑Compose files; you can launch them with a single <code>docker compose up -d</code> command.</dd>
+
+  <dt>Is the solution truly free?</dt>
+  <dd>The software is MIT/Apache licensed at $0, but you’ll still pay for the VPS, domain, and any paid email‑sending service you choose.</dd>
+</dl>
+
+<p><a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank">Get started with OpenGTM now →</a></p></div><link rel="icon" type="image/png" href="/favicon.png" /><style id="opengtm-blog-fix">body{background:#060913!important;color:#e2e8f0!important;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;}main,article,.container,.post,.content{max-width:780px!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px;padding-right:20px;box-sizing:border-box;}pre,code{white-space:pre-wrap!important;word-break:break-word!important;overflow-wrap:anywhere!important;max-width:100%!important;box-sizing:border-box;}pre{overflow-x:auto!important;padding:14px 16px!important;border-radius:12px!important;background:rgba(15,23,42,0.85)!important;border:1px solid rgba(148,163,184,0.2)!important;}table{display:block;width:100%!important;overflow-x:auto!important;border-collapse:collapse;}img{max-width:100%;height:auto;}.author-box{max-width:780px!important;margin:44px auto 40px!important;padding:26px!important;border:1px solid rgba(148,163,184,0.2)!important;border-radius:20px!important;background:rgba(15,23,42,0.88)!important;color:#e2e8f0!important;display:flex!important;gap:20px!important;align-items:center!important;flex-wrap:wrap!important;box-sizing:border-box!important;}.author-box a{padding:6px 12px;border-radius:8px;background:rgba(148,163,184,0.12);color:#e2e8f0!important;border:1px solid rgba(148,163,184,0.2);text-decoration:none!important;font-size:13px;font-weight:600;}.author-box a:hover{background:rgba(99,102,241,0.25);color:#fff!important;}@media(max-width:680px){.author-box{flex-direction:column!important;text-align:center!important;}.author-box .ab-links{justify-content:center!important;}}</style><div class="author-box"><img src="../../author.png" alt="Carl Grant-Acquah" style="width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid rgba(129,140,248,0.45);flex-shrink:0;" /><div style="flex:1;min-width:220px;"><div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Built by Carl Grant-Acquah</div><p style="margin:0 0 12px;font-size:14px;color:#94a3b8;line-height:1.55;">Independent builder based in Accra, Ghana. I built OpenGTM so solo founders and small teams can run honest, verifiable B2B outbound and AI reply workflows without hitting a $30 card wall.</p><div class="ab-links" style="display:flex;gap:10px;flex-wrap:wrap;"><a href="/carl-grant-acquah/">Full Bio</a><a href="https://www.linkedin.com/in/carl-grant-acquah/" target="_blank" rel="noopener">LinkedIn</a><a href="https://books2read.com/u/WKjAQ1" target="_blank" rel="noopener">Calm in Chaos</a><a href="mailto:carl@opengtm.online">carl@opengtm.online</a><a href="https://calendly.com/acquahgrantcarl/30min" target="_blank" rel="noopener">Book a 30-min call</a><a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener">GitHub Repo</a><a href="../../index.html#waitlist">Join Waitlist</a></div></div></div>
+</body></html>

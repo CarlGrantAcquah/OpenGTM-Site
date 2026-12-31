@@ -1,0 +1,13 @@
+1/ If you’re a solo founder or a tiny agency, you don’t need a pricey SaaS to run lead‑gen. Start by mapping your workflow: lead discovery → verification → personalization → sequencing → analytics. Knowing exactly which stage you need will guide the tool choices.
+
+2/ Pick open‑source pieces that fit each stage:  
+- **Lead discovery:** OpenExplee or Scrapy‑Lead  
+- **Verification:** MailboxValidator‑OSS or Verifalia‑CLI  
+- **Personalization:** OpenGTM template engine  
+- **Sequencing/sending:** Mautic or Mailtrain  
+
+All are free, self‑hosted, and have Docker images.
+
+3/ Deploy on a cheap VPS (≈ $5‑$10/mo). Pull the repos, run `docker compose up -d`, secure with Let’s Encrypt, and lock API keys to internal IPs. This gives you a full stack without a monthly subscription.
+
+4/ Test with a pilot (≤ 200 contacts): scrape leads, verify them, render emails via OpenGTM, and send through Mautic. Review open‑/reply‑rates, adjust templates or sequencing, then scale. Full guide 👉 https://opengtm.online/blog/posts/open-source-alternatives-to-explee-for-solo-founders-and-sma.html

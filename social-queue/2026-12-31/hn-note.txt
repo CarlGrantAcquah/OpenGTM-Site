@@ -1,0 +1,19 @@
+**Open‑source alternatives to Explee for solo founders and small agencies**  
+A practical rundown of self‑hosted tools that can replace Explee’s lead‑gen / cold‑email stack without a SaaS subscription.
+
+- **Lead discovery** – OpenExplee (self‑hosted) or Scrapy‑Lead.  
+- **Email verification** – MailboxValidator‑OSS (MIT) or Verifalia‑CLI.  
+- **Template rendering / personalization** – OpenGTM, a lightweight Go‑based engine that injects dynamic fields into email bodies.  
+- **Sequencing & sending** – Mautic or Mailtrain (both run on a cheap VPS, Docker‑compose‑able).  
+
+**Typical workflow**  
+1. List required stages (scrape → verify → personalize → sequence → analytics).  
+2. Pick the component that fits each stage.  
+3. Deploy on a $5‑$10/month VPS; bring up all services with a single `docker compose up -d`.  
+4. Run a pilot (≤ 200 contacts), monitor open/reply/bounce rates in Mautic, and iterate on templates or sequencing delays.
+
+The guide also points out two common gaps in existing “single‑tool” posts:  
+1. They claim a one‑size‑fits‑all replacement, ignoring that Explee bundles multiple functions.  
+2. They omit deployment‑security steps (HTTPS, API‑key restrictions) that are essential for a production‑grade stack.
+
+Full write‑up: https://opengtm.online/blog/posts/open-source-alternatives-to-explee-for-solo-founders-and-sma.html
