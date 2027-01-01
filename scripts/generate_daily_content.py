@@ -171,10 +171,10 @@ def main():
         ".wrap{max-width:780px;margin:0 auto;padding:40px 20px}a{color:#a5b4fc}"
         "blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #6366f1;background:#131724;border-radius:8px}"
         "table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}"
-        "th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style>  <link rel="icon" type="image/png" href="favicon.png" />
+        "th,td{border:1px solid rgba(255,255,255,.12);padding:10px;text-align:left}th{background:#131724}</style>  <link rel="icon" href="/favicon.png" />
   <style id="og-layout-guard">body{background:#0b1020;color:#e5e7eb}body > section, body > div.og-extra-wrap, body > h2, body > h3, body > p, body > ul, body > details, body > .author-box{max-width:780px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px;box-sizing:border-box;}</style>
 </head>"
-        "<body><div class='wrap'><nav class="og-crumb" aria-label="Breadcrumb" style="font-size:13px;margin:0 0 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:#9aa4bf"><a href="/blog/" style="color:#a78bfa;text-decoration:none">&larr; All Posts</a><span aria-hidden="true">&middot;</span><a href="/" style="color:#a78bfa;text-decoration:none">Home</a><span aria-hidden="true">&middot;</span><a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener" style="color:#a78bfa;text-decoration:none">OpenGTM (MIT)</a></nav>"
+        "<body><div class='wrap'><nav class="og-crumb" aria-label="Breadcrumb" style="font-size:13px;margin:0 0 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:#9aa4bf"><a href="/blog/" style="color:#a78bfa;text-decoration:none">&larr; All Posts</a><span aria-hidden="true">&middot;</span><a href="/" style="color:#a78bfa;text-decoration:none">OpenGTM Home</a><span aria-hidden="true">&middot;</span><a href="https://github.com/CarlGrantAcquah/OpenGTM" target="_blank" rel="noopener" style="color:#a78bfa;text-decoration:none">GitHub (MIT)</a></nav>"
         "<p style='color:#9aa4bf;font-size:13px'>" + TODAY + "</p>"
         "<h1>" + topic + "</h1>" + article_html + "</div></body></html>"
     )
@@ -182,7 +182,7 @@ def main():
     if 'class="author-box"' not in page:
         page = page.replace('</body>', AUTHOR_BOX_HTML + '\n</body>', 1) if '</body>' in page else (page + AUTHOR_BOX_HTML)
     with open(post_path, "w", encoding="utf-8") as f:
-        f.write(page)
+        f.write(_enforce_post_standards(page))
 
     # Update blog/index.html
     idx_path = os.path.join(ROOT, "blog", "index.html")
@@ -234,3 +234,21 @@ if __name__ == "__main__":
     main()
     import subprocess, sys
     subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "update_sitemap.py")], check=False)
+
+
+def _enforce_post_standards(html_txt):
+    import re as _re
+    # Remove duplicate second <h1> generated inside body
+    h1s = list(_re.finditer(r'<h1\b[^>]*>.*?</h1>', html_txt, _re.S | _re.I))
+    if len(h1s) >= 2:
+        s = h1s[1]
+        html_txt = html_txt[:s.start()] + html_txt[s.end():]
+    # Convert stray **bold** markdown inside body
+    if "<body" in html_txt:
+        bi = html_txt.find("<body")
+        html_txt = html_txt[:bi] + _re.sub(r'\*\*([^*\n]{2,120})\*\*', r'<strong>\1</strong>', html_txt[bi:])
+    # Guarantee root-relative favicon
+    fav = '<link rel="icon" type="image/png" href="/favicon.png" />'
+    if "</head>" in html_txt and 'rel="icon"' not in html_txt:
+        html_txt = html_txt.replace("</head>", "  " + fav + "\n</head>", 1)
+    return html_txt
